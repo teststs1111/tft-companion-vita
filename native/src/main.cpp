@@ -9,6 +9,7 @@
 #include <cctype>
 #include <map>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -252,8 +253,6 @@ std::string pop_last_utf8(std::string& value) {
 
 void transform_last_kana(std::string& value, const std::vector<std::pair<std::string, std::string>>& table) {
     if (value.empty()) return;
-    const std::size_t start = value.find_last_not_of("");
-    (void)start;
     std::string last = pop_last_utf8(value);
     for (const auto& pair : table) {
         if (last == pair.first) {
