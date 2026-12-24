@@ -57,11 +57,16 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
         if not name:
             continue
         cost = value.get("cost") or value.get("tier") or 0
+        ability_data = value.get("ability")
+        if isinstance(ability_data, dict):
+            ability_text = ability_data.get("desc") or ability_data.get("name") or ""
+        else:
+            ability_text = ability_data or value.get("desc") or ""
         champions.append({
             "id": champion_id,
             "name": name,
             "cost": int(cost) if isinstance(cost, (int, float)) else 0,
-            "ability": str((value.get("ability") or {}).get("desc") or (value.get("ability") or {}).get("name") or value.get("desc") or ""),
+            "ability": str(ability_text),
             "traits": [str(trait) for trait in (value.get("traits") or []) if isinstance(trait, str) and trait],
             "recommended_items": [],
         })
