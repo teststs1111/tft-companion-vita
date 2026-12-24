@@ -100,8 +100,8 @@ The current build is a Japanese SDL2/VitaSDK application with touch and gamepad 
 ## Implemented vertical slice (current)
 
 - Japanese rendering uses SDL2_ttf with Noto Sans JP. The font and its SIL Open Font License text are fetched during CI and bundled into the VPK.
-- The UI has a six-section home screen and list/detail panels for compositions, items, augments, and champions.
-- Touch input, SDL game-controller button mapping, D-pad navigation, and text-input search are wired.
+- The UI has a seven-entry home menu and list/detail panels for compositions, items, augments, champions, and traits.
+- Touch input, SDL game-controller button mapping, D-pad navigation, and a built-in Japanese kana keyboard for Vita-only search are wired.
 - Composition lists can be sorted by average placement, top-four rate, first-place rate, and pick rate.
 - Catalog data is loaded from a versioned JSON package. A clearly labelled demo catalog is used until approved live data sources are integrated.
 - Favorites and comparison selections are persisted through SDL's per-app preference directory.
@@ -110,10 +110,9 @@ The current build is a Japanese SDL2/VitaSDK application with touch and gamepad 
 ## Remaining implementation work
 
 - Replace demo catalog values with current-set data from approved sources.
-- Add a complete on-screen search keyboard suitable for Vita-only use.
 - Complete item recipe graph and composition board/level progression visualization.
 - Add composition/augment synergy sorting and filtering with rank/patch/sample provenance.
-- Finish two/three-composition comparison layout and favorite management controls.
+- Finish favorite management controls and composition comparison details such as board positions and level-by-level transitions.
 - Implement safe data-package update/download and rollback.
 - Test the VPK on a physical Vita and tune memory, font rendering, and input behaviour.
 
