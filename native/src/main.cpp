@@ -658,10 +658,15 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                         const int px = board_x + column * cell_w + 3;
                         const int py = board_y + row * cell_h + 3;
                         rect(renderer, px, py, cell_w - 9, cell_h - 9, SDL_Color{54, 77, 105, 255});
-                        drawText(renderer, px + 3, py + 3, name, 10, kText);
+                        if (!unit.role.empty())
+                            drawTextWrapped(renderer, px + 3, py + 3,
+                                name + "・" + unit.role, cell_w - 14, 8, kText, 1);
+                        else
+                            drawTextWrapped(renderer, px + 3, py + 3,
+                                name, cell_w - 14, 9, kText, 1);
                         if (!unit.item_ids.empty())
                             drawTextWrapped(renderer, px + 3, py + 15,
-                                join_names(data, unit.item_ids, 0), cell_w - 14, 8, kAccent, 2);
+                                join_names(data, unit.item_ids, 0), cell_w - 14, 7, kAccent, 2);
                     }
                     if (!comp->level_progression.empty()) {
                         drawText(renderer, 492, 418, "レベル別進行", 13, kAccent);
