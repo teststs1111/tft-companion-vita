@@ -21,6 +21,12 @@ jobs:
           -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake"
           -DCMAKE_BUILD_TYPE=Release
 
+      - name: Inspect available VitaSDK graphics and font libraries
+        run: |
+          echo "VITASDK=$VITASDK"
+          find "$VITASDK/arm-vita-eabi" -iname '*SDL*ttf*' -o -iname '*vita2d*' | head -80
+          find "$VITASDK/arm-vita-eabi/include" -iname '*vita2d*' -o -iname '*SDL_ttf*' | head -80
+
       - name: Build VPK
         run: cmake --build build --parallel 2
 
