@@ -50,7 +50,7 @@ target_link_libraries(tft_companion PRIVATE
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/data/fonts")
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/data")
 configure_file(
-    "${CMAKE_SOURCE_DIR}/data/demo/catalog.json"
+    "${CMAKE_SOURCE_DIR}/data/catalog.json"
     "${CMAKE_BINARY_DIR}/data/catalog.json"
     COPYONLY
 )
