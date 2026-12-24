@@ -25,6 +25,13 @@ def main(path: str) -> None:
             catalog = json.loads(archive.read("data/catalog.json").decode("utf-8"))
             if catalog.get("schema_version") != 1:
                 raise SystemExit("VPK catalog schema_version is not supported")
+            if not str(catalog.get("set_id", "")).startswith("SET"):
+                raise SystemExit("VPK does not contain a live-set catalog")
+            if catalog.get("locale") != "ja_JP":
+                raise SystemExit("VPK catalog is not Japanese")
+            for key in ("champions", "traits", "items", "augments"):
+                if not isinstance(catalog.get(key), list) or not catalog[key]:
+                    raise SystemExit(f"VPK catalog has no {key}")
             font_size = archive.getinfo("data/fonts/NotoSansJP-Regular.otf").file_size
             if font_size < 1_000_000:
                 raise SystemExit("Japanese font payload looks incomplete")
