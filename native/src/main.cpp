@@ -13,12 +13,12 @@ struct MenuEntry {
 };
 
 constexpr std::array<MenuEntry, 6> kMenu{{
-    {{{42, 132, 278, 104}}, {83, 156, 230, 255}},
-    {{{341, 132, 278, 104}}, {237, 177, 73, 255}},
-    {{{640, 132, 278, 104}}, {178, 119, 235, 255}},
-    {{{42, 252, 278, 104}}, {87, 190, 145, 255}},
-    {{{341, 252, 278, 104}}, {225, 112, 126, 255}},
-    {{{640, 252, 278, 104}}, {100, 164, 220, 255}},
+    {{42, 132, 278, 104}, {83, 156, 230, 255}},
+    {{341, 132, 278, 104}, {237, 177, 73, 255}},
+    {{640, 132, 278, 104}, {178, 119, 235, 255}},
+    {{42, 252, 278, 104}, {87, 190, 145, 255}},
+    {{341, 252, 278, 104}, {225, 112, 126, 255}},
+    {{640, 252, 278, 104}, {100, 164, 220, 255}},
 }};
 
 void fill(SDL_Renderer* renderer, const SDL_Rect& rect, SDL_Color color) {
@@ -33,8 +33,8 @@ void drawMenu(SDL_Renderer* renderer, int selected) {
     const SDL_Rect header{0, 0, kScreenWidth, 92};
     fill(renderer, header, {27, 36, 54, 255});
 
-    // Six large touch targets; labels and Japanese font rendering are added
-    // in the next UI milestone after the Vita font backend is integrated.
+    // Six large touch targets. Text rendering and Japanese font support are
+    // the next UI milestone.
     for (int i = 0; i < static_cast<int>(kMenu.size()); ++i) {
         const auto& entry = kMenu[static_cast<std::size_t>(i)];
         SDL_Rect card = entry.bounds;
