@@ -135,7 +135,10 @@ Catalog load_catalog_file(const std::string& path) {
                 synergy.sample_size = value.value("sample_size", 0U);
                 synergy.patch = value.value("patch", std::string{});
                 synergy.rank_filter = value.value("rank_filter", std::string{});
+                synergy.region = value.value("region", std::string{});
+                synergy.set_id = value.value("set_id", std::string{});
                 synergy.source = value.value("source", std::string{});
+                synergy.updated_at = value.value("updated_at", std::string{});
                 if (!synergy.composition_id.empty() && !synergy.augment_id.empty())
                     data.synergies.push_back(std::move(synergy));
             }
