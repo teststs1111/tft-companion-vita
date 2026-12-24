@@ -423,15 +423,25 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     const auto* comp = composition_by_id(data, id);
                     if (!comp || column >= 3) continue;
                     const int x = 490 + column * column_width;
-                    drawText(renderer, x, 205, comp->name, 13, kText);
-                    drawText(renderer, x, 237, "平均 " + std::to_string(comp->statistics.average_placement), 13, kMuted);
-                    drawText(renderer, x, 261, "TOP4 " + std::to_string(static_cast<int>(comp->statistics.top_four_rate * 100)) + "%", 13, kMuted);
-                    drawText(renderer, x, 285, "1位 " + std::to_string(static_cast<int>(comp->statistics.first_rate * 100)) + "%", 13, kMuted);
-                    drawText(renderer, x, 309, "使用 " + std::to_string(static_cast<int>(comp->statistics.pick_rate * 100)) + "%", 13, kMuted);
-                    drawText(renderer, x, 333, "人数 " + std::to_string(comp->units.size()), 13, kMuted);
-                    drawText(renderer, x, 357, "主軸 " + comp->carry, 12, kMuted);
-                    drawText(renderer, x, 385, "特性 " + join_names(data, comp->traits, 1), 12, kMuted);
-                    drawText(renderer, x, 425, "試合 " + std::to_string(comp->statistics.sample_size), 12, kMuted);
+                    drawText(renderer, x, 205, comp->name, 12, kText);
+                    drawText(renderer, x, 229, "主軸 " + comp->carry, 10, kMuted);
+                    drawText(renderer, x, 250, "特性 " + join_names(data, comp->traits, 1), 10, kMuted);
+                    drawText(renderer, x, 278, "盤面・装備", 11, kAccent);
+                    int unit_y = 300;
+                    for (std::size_t unit_index = 0; unit_index < comp->units.size() && unit_index < 5; ++unit_index) {
+                        const auto& unit = comp->units[unit_index];
+                        const auto* champion = champion_by_id(data, unit.champion_id);
+                        const std::string unit_name = champion ? champion->name : unit.champion_id;
+                        drawText(renderer, x, unit_y, unit_name, 10, kMuted);
+                        drawText(renderer, x, unit_y + 13, "装備 " + std::to_string(unit.item_ids.size()) + "個", 9, kAccent);
+                        unit_y += 29;
+                    }
+                    const auto& stats = comp->statistics;
+                    drawText(renderer, x, 450, "平均 " + std::to_string(stats.average_placement) +
+                        " / TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) + "%", 10, kMuted);
+                    drawText(renderer, x, 468, "1位 " + std::to_string(static_cast<int>(stats.first_rate * 100)) +
+                        "% / 試合 " + std::to_string(stats.sample_size), 10, kMuted);
+                    drawText(renderer, x, 486, stats.patch + " / " + stats.rank_filter, 9, kMuted);
                     column++;
                 }
                 if (state.compare_composition_ids.size() < 2)
