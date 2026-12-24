@@ -116,3 +116,7 @@ The first commit establishes a minimal SDL2 application shell and a GitHub Actio
 - Finish two/three-composition comparison layout and favorite management controls.
 - Implement safe data-package update/download and rollback.
 - Test the VPK on a physical Vita and tune memory, font rendering, and input behaviour.
+
+- The encyclopedia includes a dedicated trait page with activation breakpoints.
+- Item details show both required components and completed items that use the selected component.
+- Augment detail pages separate standalone statistics from composition/augment synergy and show patch/rank provenance. The data validator rejects standalone augment metrics unless the source adapter explicitly marks them eligible.
