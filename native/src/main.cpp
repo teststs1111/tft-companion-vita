@@ -341,11 +341,11 @@ void draw_search_keyboard(SDL_Renderer* renderer, const tft::AppState& state) {
     }
 }
 
-void draw_header(SDL_Renderer* renderer, const tft::AppState& state, const tft::Catalog& data) {
+void draw_header(SDL_Renderer* renderer, const tft::AppState& state, const tft::Catalog& data, bool using_user_data) {
     rect(renderer, 0, 0, kWidth, 82, kPanel);
     drawText(renderer, 26, 17, "TFT コンパニオン", 28, kText);
     drawText(renderer, 760, 27, page_name(state.page), 20, kAccent);
-    drawText(renderer, 26, 55, "データ： " + data.set_id + " / " + data.patch, 13, kMuted);
+    drawText(renderer, 26, 55, "データ： " + data.set_id + " / " + data.patch + (using_user_data ? "  (更新)" : "  (内蔵)"), 13, kMuted);
     rect(renderer, 0, 82, kWidth, 3, kAccent);
 }
 
@@ -795,7 +795,7 @@ int main(int, char**) {
 
         SDL_SetRenderDrawColor(renderer, kBackground.r, kBackground.g, kBackground.b, 255);
         SDL_RenderClear(renderer);
-        draw_header(renderer, state, catalog);
+        draw_header(renderer, state, catalog, using_user_data);
         if (state.page == tft::Page::Home) draw_home(renderer, state);
         else draw_list(renderer, catalog, state);
         SDL_RenderPresent(renderer);
