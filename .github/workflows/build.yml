@@ -15,6 +15,18 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Download Japanese font (SIL Open Font License)
+        run: |
+          mkdir -p assets/fonts
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/JP/NotoSansJP-Regular.otf" \
+            -o assets/fonts/NotoSansJP-Regular.otf
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt" \
+            -o assets/fonts/OFL.txt
+          test -s assets/fonts/NotoSansJP-Regular.otf
+          test -s assets/fonts/OFL.txt
+
       - name: Configure
         run: >-
           cmake -S . -B build
