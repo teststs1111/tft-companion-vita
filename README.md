@@ -14,7 +14,7 @@
 
 ## Project status
 
-The repository currently contains the first SDL2 Vita application shell, an initial VitaSDK GitHub Actions workflow, and the product/data specification. The current screen is only a navigation scaffold. Japanese text rendering and gameplay reference features are still under development.
+The repository now contains a VitaSDK/SDL2 application shell, Japanese text rendering through SDL2_ttf, a catalog-driven navigation UI, normalized C++ data models, demo catalog records, and an automated VPK build. The included catalog values are explicitly illustrative placeholders, not live TFT data. Composition statistics, production data ingestion, persistent favorites, and final device validation remain under development.
 
 See [the specification](docs/SPECIFICATION.md).
 
