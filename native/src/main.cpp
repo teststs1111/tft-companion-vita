@@ -446,8 +446,10 @@ int main(int, char**) {
     }
 
     const tft::Catalog loaded_catalog = tft::load_catalog_file("app0:/data/catalog.json");
-    const tft::Catalog catalog = loaded_catalog.compositions.empty()
-        ? tft::make_demo_catalog() : loaded_catalog;
+    const bool has_static_data = !loaded_catalog.set_id.empty() &&
+        (!loaded_catalog.champions.empty() || !loaded_catalog.traits.empty() ||
+         !loaded_catalog.items.empty() || !loaded_catalog.augments.empty());
+    const tft::Catalog catalog = has_static_data ? loaded_catalog : tft::make_demo_catalog();
     tft::AppState state;
     tft::load_user_state(state);
     SDL_Event event{};
