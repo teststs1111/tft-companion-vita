@@ -389,7 +389,8 @@ int main(int, char**) {
                     case SDL_CONTROLLER_BUTTON_A: translated = SDLK_RETURN; break;
                     case SDL_CONTROLLER_BUTTON_B: translated = SDLK_b; break;
                     case SDL_CONTROLLER_BUTTON_X: translated = SDLK_f; break;
-                    case SDL_CONTROLLER_BUTTON_Y: translated = SDLK_SLASH; break;
+                    case SDL_CONTROLLER_BUTTON_Y: translated = SDLK_c; break;
+                    case SDL_CONTROLLER_BUTTON_BACK: translated = SDLK_SLASH; break;
                     case SDL_CONTROLLER_BUTTON_DPAD_UP: translated = SDLK_UP; break;
                     case SDL_CONTROLLER_BUTTON_DPAD_DOWN: translated = SDLK_DOWN; break;
                     case SDL_CONTROLLER_BUTTON_DPAD_LEFT: translated = SDLK_LEFT; break;
