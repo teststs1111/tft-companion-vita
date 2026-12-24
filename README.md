@@ -14,7 +14,7 @@
 
 ## Project status
 
-The repository now contains a VitaSDK/SDL2 application with Japanese text rendering (Noto Sans JP + SDL2_ttf), touch/gamepad navigation, composition/item/augment/champion reference screens, composition sorting, JSON catalog loading, locally persisted favorites/comparison selections, and an automated VPK build plus package validation. The bundled catalog is explicitly demo-only; it is not live TFT data. Production data ingestion, complete comparison UI, and on-device validation remain under development.
+The repository now contains a VitaSDK/SDL2 application with Japanese text rendering (Noto Sans JP + SDL2_ttf), touch/gamepad navigation, composition/item/augment/champion/trait reference screens, composition sorting, JSON catalog loading, locally persisted favorites/comparison selections, and an automated VPK build plus package validation. The bundled catalog is explicitly demo-only; it is not live TFT data. Production data ingestion, complete comparison UI, and on-device validation remain under development.
 
 See [the specification](docs/SPECIFICATION.md).
 
