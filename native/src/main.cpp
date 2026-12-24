@@ -144,6 +144,40 @@ const tft::Composition* selected_composition(const tft::Catalog& data,
     return nullptr;
 }
 
+const tft::Item* item_by_id(const tft::Catalog& data, const std::string& id) {
+    for (const auto& item : data.items) if (item.id == id) return &item;
+    return nullptr;
+}
+const tft::Champion* champion_by_id(const tft::Catalog& data, const std::string& id) {
+    for (const auto& champion : data.champions) if (champion.id == id) return &champion;
+    return nullptr;
+}
+const tft::Trait* trait_by_id(const tft::Catalog& data, const std::string& id) {
+    for (const auto& trait : data.traits) if (trait.id == id) return &trait;
+    return nullptr;
+}
+const tft::Augment* augment_by_id(const tft::Catalog& data, const std::string& id) {
+    for (const auto& augment : data.augments) if (augment.id == id) return &augment;
+    return nullptr;
+}
+const tft::Composition* composition_by_id(const tft::Catalog& data, const std::string& id) {
+    for (const auto& comp : data.compositions) if (comp.id == id) return &comp;
+    return nullptr;
+}
+std::string join_names(const tft::Catalog& data, const std::vector<std::string>& ids, int kind) {
+    std::string result;
+    for (const auto& id : ids) {
+        std::string name;
+        if (kind == 0) { const auto* v = item_by_id(data, id); if (v) name = v->name; }
+        if (kind == 1) { const auto* v = trait_by_id(data, id); if (v) name = v->name; }
+        if (kind == 2) { const auto* v = augment_by_id(data, id); if (v) name = v->name; }
+        if (name.empty()) continue;
+        if (!result.empty()) result += "、";
+        result += name;
+    }
+    return result.empty() ? "なし" : result;
+}
+
 void toggle_id(std::vector<std::string>& values, const std::string& id) {
     const auto it = std::find(values.begin(), values.end(), id);
     if (it == values.end()) values.push_back(id);
@@ -213,30 +247,66 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
         if (state.page == tft::Page::Compositions ||
             state.page == tft::Page::Favorites ||
             state.page == tft::Page::Compare) {
-            const auto* comp = selected_composition(data, entries, state.selected_index);
-            if (comp) {
-                drawText(renderer, 492, y, "キャリー： " + comp->carry, 17, kMuted); y += 30;
-                drawText(renderer, 492, y, "ユニット数： " + std::to_string(comp->units.size()), 17, kMuted); y += 30;
-                drawText(renderer, 492, y, "平均順位： " + std::to_string(comp->statistics.average_placement), 17, kMuted); y += 30;
-                drawText(renderer, 492, y, "TOP4率： " + std::to_string(static_cast<int>(comp->statistics.top_four_rate * 100)) + "%", 17, kMuted); y += 30;
-                drawText(renderer, 492, y, "1位率： " + std::to_string(static_cast<int>(comp->statistics.first_rate * 100)) + "%", 17, kMuted); y += 30;
-                drawText(renderer, 492, y, "試合数： " + std::to_string(comp->statistics.sample_size), 17, kMuted);
-                drawText(renderer, 492, 415, "※ これは画面確認用の仮データです", 15, kWarning);
+            if (state.page == tft::Page::Compare) {
+                int column = 0;
+                for (const auto& id : state.compare_composition_ids) {
+                    const auto* comp = composition_by_id(data, id);
+                    if (!comp || column >= 2) continue;
+                    const int x = 492 + column * 210;
+                    drawText(renderer, x, y, comp->name, 17, kText); y += 28;
+                    drawText(renderer, x, y, "平均 " + std::to_string(comp->statistics.average_placement), 15, kMuted); y += 24;
+                    drawText(renderer, x, y, "TOP4 " + std::to_string(static_cast<int>(comp->statistics.top_four_rate * 100)) + "%", 15, kMuted); y += 24;
+                    drawText(renderer, x, y, "1位 " + std::to_string(static_cast<int>(comp->statistics.first_rate * 100)) + "%", 15, kMuted); y += 24;
+                    drawText(renderer, x, y, "人数 " + std::to_string(comp->units.size()), 15, kMuted);
+                    column++;
+                    y = 208;
+                }
+                if (state.compare_composition_ids.size() < 2)
+                    drawText(renderer, 492, 330, "構成一覧で C を押して比較対象を追加", 15, kMuted);
+                drawText(renderer, 492, 415, "※ 数値は仮データです", 14, kWarning);
+            } else {
+                const auto* comp = selected_composition(data, entries, state.selected_index);
+                if (comp) {
+                    drawText(renderer, 492, y, "キャリー： " + comp->carry, 16, kMuted); y += 25;
+                    drawText(renderer, 492, y, "特性： " + join_names(data, comp->traits, 1), 15, kMuted); y += 25;
+                    for (const auto& unit : comp->units) {
+                        const auto* champion = champion_by_id(data, unit.champion_id);
+                        const std::string name = champion ? champion->name : unit.champion_id;
+                        drawText(renderer, 492, y, unit.role + "： " + name, 14, kMuted); y += 22;
+                        if (!unit.item_ids.empty()) {
+                            drawText(renderer, 510, y, "装備： " + join_names(data, unit.item_ids, 0), 13, kMuted); y += 20;
+                        }
+                    }
+                    drawText(renderer, 492, y, "平均順位 " + std::to_string(comp->statistics.average_placement) +
+                        " / TOP4 " + std::to_string(static_cast<int>(comp->statistics.top_four_rate * 100)) + "%", 14, kMuted); y += 23;
+                    drawText(renderer, 492, y, "試合数 " + std::to_string(comp->statistics.sample_size), 14, kMuted);
+                    drawText(renderer, 492, 415, "※ 画面確認用の仮データです", 14, kWarning);
+                }
             }
         } else if (state.page == tft::Page::Items && state.selected_index < data.items.size()) {
             const auto& item = data.items[state.selected_index];
-            drawText(renderer, 492, y, item.description, 17, kMuted); y += 34;
-            drawText(renderer, 492, y, "素材数： " + std::to_string(item.components.size()), 17, kMuted);
+            drawText(renderer, 492, y, item.description, 16, kMuted); y += 34;
+            drawText(renderer, 492, y, "合成素材： " + join_names(data, item.components, 0), 15, kMuted);
         } else if (state.page == tft::Page::Augments && state.selected_index < data.augments.size()) {
             const auto& augment = data.augments[state.selected_index];
-            drawText(renderer, 492, y, "ティア： " + augment.tier, 17, kMuted); y += 34;
-            drawText(renderer, 492, y, augment.description, 16, kMuted);
-            drawText(renderer, 492, 415, "統計は提供元・利用条件を確認して追加", 15, kWarning);
+            drawText(renderer, 492, y, "ティア： " + augment.tier, 16, kMuted); y += 30;
+            drawText(renderer, 492, y, augment.description, 15, kMuted); y += 38;
+            for (const auto& synergy : data.synergies) {
+                if (synergy.augment_id != augment.id) continue;
+                const auto* comp = composition_by_id(data, synergy.composition_id);
+                if (!comp) continue;
+                drawText(renderer, 492, y, "相性構成： " + comp->name, 14, kMuted); y += 22;
+                drawText(renderer, 492, y, "平均 " + std::to_string(synergy.average_placement) +
+                    " / TOP4 " + std::to_string(static_cast<int>(synergy.top_four_rate * 100)) + "%", 14, kMuted); y += 22;
+                drawText(renderer, 492, y, "試合数 " + std::to_string(synergy.sample_size), 14, kMuted); y += 22;
+            }
+            drawText(renderer, 492, 415, "※ 統計・相性値は仮データです", 14, kWarning);
         } else if (state.page == tft::Page::Champions && state.selected_index < data.champions.size()) {
             const auto& champion = data.champions[state.selected_index];
-            drawText(renderer, 492, y, "コスト： " + std::to_string(champion.cost), 17, kMuted); y += 34;
-            drawText(renderer, 492, y, champion.ability, 16, kMuted); y += 34;
-            drawText(renderer, 492, y, "特性数： " + std::to_string(champion.traits.size()), 17, kMuted);
+            drawText(renderer, 492, y, "コスト： " + std::to_string(champion.cost), 16, kMuted); y += 30;
+            drawText(renderer, 492, y, champion.ability, 15, kMuted); y += 35;
+            drawText(renderer, 492, y, "特性： " + join_names(data, champion.traits, 1), 15, kMuted); y += 30;
+            drawText(renderer, 492, y, "推奨装備： " + join_names(data, champion.recommended_items, 0), 14, kMuted);
         }
     }
 
