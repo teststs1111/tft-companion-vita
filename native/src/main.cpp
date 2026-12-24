@@ -272,7 +272,9 @@ int main(int, char**) {
         SDL_DestroyWindow(window); TTF_Quit(); SDL_Quit(); return 1;
     }
 
-    const tft::Catalog catalog = tft::make_demo_catalog();
+    const tft::Catalog loaded_catalog = tft::load_catalog_file("app0:/data/catalog.json");
+    const tft::Catalog catalog = loaded_catalog.compositions.empty()
+        ? tft::make_demo_catalog() : loaded_catalog;
     tft::AppState state;
     SDL_Event event{};
 
