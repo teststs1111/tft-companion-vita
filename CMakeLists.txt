@@ -70,9 +70,9 @@ vita_create_self(eboot.bin tft_companion UNSAFE)
 vita_create_vpk(tft-companion.vpk
     "TFTC00001"
     eboot.bin
-    data/catalog.json
-    data/fonts/NotoSansJP-Regular.otf
-    data/fonts/OFL.txt
     VERSION "01.00"
     NAME "TFT Companion"
+    FILE "${CMAKE_BINARY_DIR}/data/catalog.json" "data/catalog.json"
+    FILE "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf" "data/fonts/NotoSansJP-Regular.otf"
+    FILE "${CMAKE_BINARY_DIR}/data/fonts/OFL.txt" "data/fonts/OFL.txt"
 )
