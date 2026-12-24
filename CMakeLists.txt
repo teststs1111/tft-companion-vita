@@ -63,6 +63,7 @@ configure_file(
 configure_file("${CMAKE_SOURCE_DIR}/assets/tft/splash.bmp" "${CMAKE_BINARY_DIR}/data/splash.bmp" COPYONLY)
 configure_file("${CMAKE_SOURCE_DIR}/assets/tft/icon0.png" "${CMAKE_BINARY_DIR}/assets/icon0.png" COPYONLY)
 configure_file("${CMAKE_SOURCE_DIR}/assets/tft/pic0.png" "${CMAKE_BINARY_DIR}/assets/pic0.png" COPYONLY)
+configure_file("${CMAKE_SOURCE_DIR}/assets/tft/startup.png" "${CMAKE_BINARY_DIR}/assets/startup.png" COPYONLY)
 configure_file(
     "${CMAKE_SOURCE_DIR}/assets/fonts/OFL.txt"
     "${CMAKE_BINARY_DIR}/data/fonts/OFL.txt"
@@ -78,6 +79,7 @@ vita_create_vpk(tft-companion.vpk
     NAME "TFT Companion"
     FILE "${CMAKE_BINARY_DIR}/assets/icon0.png" "sce_sys/icon0.png"
     FILE "${CMAKE_BINARY_DIR}/assets/pic0.png" "sce_sys/pic0.png"
+    FILE "${CMAKE_BINARY_DIR}/assets/startup.png" "sce_sys/livearea/contents/startup.png"
     FILE "${CMAKE_BINARY_DIR}/data/catalog.json" "data/catalog.json"
     FILE "${CMAKE_BINARY_DIR}/data/splash.bmp" "data/splash.bmp"
     FILE "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf" "data/fonts/NotoSansJP-Regular.otf"
