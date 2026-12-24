@@ -16,16 +16,13 @@ from typing import Any
 BASE = "https://ddragon.leagueoflegends.com"
 
 
-def fetch_json(url: str) -> dict[str, Any]:
+def fetch_json(url: str) -> Any:
     request = urllib.request.Request(
         url,
         headers={"User-Agent": "TFT-Companion-Vita/0.1 (static-data-import)"},
     )
     with urllib.request.urlopen(request, timeout=45) as response:
-        payload = json.load(response)
-    if not isinstance(payload, dict):
-        raise ValueError(f"Expected a JSON object from {url}")
-    return payload
+        return json.load(response)
 
 
 def data_entries(payload: dict[str, Any], label: str) -> list[tuple[str, dict[str, Any]]]:
@@ -122,7 +119,9 @@ def main() -> None:
     args = parser.parse_args()
 
     versions = fetch_json(f"{BASE}/api/versions.json") if args.version == "latest" else None
-    version = str(versions[0]) if versions else args.version
+    if versions is not None and (not isinstance(versions, list) or not versions):
+        raise ValueError("Data Dragon versions endpoint did not return a non-empty version list")
+    version = str(versions[0]) if versions is not None else args.version
     files = {}
     for key, filename in (
         ("champion", "tft-champion.json"),
@@ -131,7 +130,10 @@ def main() -> None:
         ("augment", "tft-augment.json"),
     ):
         url = f"{BASE}/cdn/{version}/data/{args.locale}/{filename}"
-        files[key] = fetch_json(url)
+        payload = fetch_json(url)
+        if not isinstance(payload, dict):
+            raise ValueError(f"Expected a JSON object from {url}")
+        files[key] = payload
 
     catalog = normalize(version, args.locale, files)
     output = Path(args.output)
