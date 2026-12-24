@@ -22,6 +22,21 @@ add_executable(tft_companion
     native/src/user_store.cpp
 )
 
+target_compile_options(tft_companion PRIVATE
+    -Os
+    -ffunction-sections
+    -fdata-sections
+)
+
+target_link_options(tft_companion PRIVATE
+    -Wl,--gc-sections
+)
+
+add_custom_command(TARGET tft_companion POST_BUILD
+    COMMAND arm-vita-eabi-size $<TARGET_FILE:tft_companion>
+    COMMENT "Report Vita executable section sizes"
+)
+
 target_include_directories(tft_companion PRIVATE
     native/include
     third_party
