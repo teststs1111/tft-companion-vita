@@ -19,7 +19,7 @@ def main(path):
             for name,(width,height,max_size) in PNG_LIMITS.items():
                 data=z.read(name)
                 if len(data)>max_size: raise SystemExit(f"{name}: {len(data)} bytes exceeds {max_size}")
-                if data[:8]!=(bytes([137])+b"PNG\\r\\n\\x1a\\n"): raise SystemExit(f"{name}: invalid PNG")
+                if data[:8]!=bytes([137,80,78,71,13,10,26,10]): raise SystemExit(f"{name}: invalid PNG")
                 depth,ctype=struct.unpack(">BB",data[24:26]); dims=struct.unpack(">II",data[16:24])
                 if depth!=8 or ctype!=3: raise SystemExit(f"{name}: must be 8-bit indexed PNG (depth={depth}, type={ctype})")
                 if dims!=(width,height): raise SystemExit(f"{name}: expected {width}x{height}, got {dims}")
