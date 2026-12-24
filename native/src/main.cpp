@@ -347,11 +347,12 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             const auto& augment = *augment_it;
             drawText(renderer, 492, y, "ティア： " + augment.tier, 16, kMuted); y += 28;
             drawText(renderer, 492, y, augment.description, 15, kMuted); y += 32;
-            if (augment.statistics.sample_size > 0) {
+            if (augment.statistics_allowed && augment.statistics.sample_size > 0) {
                 drawText(renderer, 492, y, "平均順位： " + std::to_string(augment.statistics.average_placement) +
                     " / TOP4： " + std::to_string(static_cast<int>(augment.statistics.top_four_rate * 100)) + "%", 14, kMuted); y += 22;
                 drawText(renderer, 492, y, "1位率： " + std::to_string(static_cast<int>(augment.statistics.first_rate * 100)) +
                     "% / 試合数： " + std::to_string(augment.statistics.sample_size), 14, kMuted); y += 22;
+                drawText(renderer, 492, y, "対象： " + augment.statistics.patch + " / " + augment.statistics.rank_filter, 13, kMuted); y += 20;
             }
             for (const auto& synergy : data.synergies) {
                 if (synergy.augment_id != augment.id) continue;
