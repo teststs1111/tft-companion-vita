@@ -608,7 +608,10 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                         const auto* champion = champion_by_id(data, unit.champion_id);
                         const std::string unit_name = champion ? champion->name : unit.champion_id;
                         drawText(renderer, x, unit_y, unit_name, 10, kMuted);
-                        drawText(renderer, x, unit_y + 13, "装備 " + std::to_string(unit.item_ids.size()) + "個", 9, kAccent);
+                        if (!unit.item_ids.empty())
+                            drawTextWrapped(renderer, x, unit_y + 13,
+                                "装備 " + join_names(data, unit.item_ids, 0),
+                                column_width - 8, 8, kAccent, 1);
                         unit_y += 29;
                     }
                     const auto& stats = comp->statistics;
