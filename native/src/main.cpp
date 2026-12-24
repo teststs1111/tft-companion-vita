@@ -560,7 +560,7 @@ int main(int, char**) {
 
         SDL_SetRenderDrawColor(renderer, kBackground.r, kBackground.g, kBackground.b, 255);
         SDL_RenderClear(renderer);
-        draw_header(renderer, state);
+        draw_header(renderer, state, catalog);
         if (state.page == tft::Page::Home) draw_home(renderer, state);
         else draw_list(renderer, catalog, state);
         SDL_RenderPresent(renderer);
