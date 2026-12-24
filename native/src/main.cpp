@@ -374,7 +374,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
         }
         drawText(renderer, x + 28, y + 34, labels[static_cast<std::size_t>(i)], 23, kText);
     }
-    drawText(renderer, 32, 500, "十字キー：選択   ○：決定   ×：戻る   START：戻る", 16, kMuted);
+    drawText(renderer, 32, 500, "十字キー：選択   ○：決定   ×：戻る   START：終了/ホーム", 16, kMuted);
 }
 
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
@@ -568,7 +568,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
         }
     }
 
-    drawText(renderer, 492, 466, "並び順： " + sort_label(state.sort_mode) + "  Q/Eで変更", 15, kAccent);
+    drawText(renderer, 492, 466, "並び順： " + sort_label(state.sort_mode) + "  L/Rで変更", 15, kAccent);
     drawText(renderer, 35, 510, "↑↓：選択   □：お気に入り   △：比較   SELECT：検索   ×：戻る", 16, kMuted);
     if (state.search_active) {
         rect(renderer, 230, 8, 500, 60, SDL_Color{45,62,87,255});
