@@ -88,6 +88,7 @@ Catalog load_catalog_file(const std::string& path) {
                 augment.description = value.value("description", std::string{});
                 augment.tier = value.value("tier", std::string{});
                 augment.statistics_allowed = value.value("statistics_allowed", false);
+                if (value.contains("statistics")) augment.statistics = read_statistics(value["statistics"]);
                 if (!augment.id.empty() && !augment.name.empty()) data.augments.push_back(std::move(augment));
             }
         }
@@ -178,6 +179,7 @@ Catalog make_demo_catalog() {
     sample.region = "全地域";
     sample.source = "画面確認用の仮データ";
     sample.updated_at = "実データではありません";
+    for (auto& augment : data.augments) augment.statistics = sample;
 
     Composition comp;
     comp.id = "composition_demo";
