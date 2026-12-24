@@ -14,7 +14,7 @@
 
 ## Project status
 
-The repository now contains a VitaSDK/SDL2 application with Japanese text rendering (Noto Sans JP + SDL2_ttf), touch/gamepad navigation, composition/item/augment/champion/trait reference screens, composition sorting, JSON catalog loading, locally persisted favorites/comparison selections, and an automated VPK build plus package validation. The bundled catalog is explicitly demo-only; it is not live TFT data. Production data ingestion, complete comparison UI, and on-device validation remain under development.
+The repository now contains a VitaSDK/SDL2 application with Japanese text rendering, touch/gamepad navigation, composition/item/augment/champion/trait reference screens, three-way composition comparison, long-list navigation, JSON catalog loading, locally persisted favorites, and automated VPK builds. A scheduled importer refreshes Japanese static champion/trait/item/augment metadata from Riot Data Dragon. Composition recommendations and ranking statistics are separate and are not fabricated by the static-data importer.
 
 See [the specification](docs/SPECIFICATION.md).
 
