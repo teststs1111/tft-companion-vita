@@ -21,3 +21,9 @@ The C++ model is defined in `native/include/tft/catalog.hpp`.
 5. Demo records are only for UI development and must never be presented as live/current TFT statistics.
 6. Do not infer or fabricate missing statistics.
 7. A source adapter must be approved for redistribution before its data is bundled.
+
+## JSON package example
+
+The current UI package is `data/demo/catalog.json`. It is intentionally labelled DEMO and all metrics are illustrative. The runtime reads `app0:/data/catalog.json`; if loading fails, it falls back to the compiled demo catalog so the application remains launchable.
+
+The production data pipeline must replace this demo package with a validated, attributable package for the selected set and patch. Never ship the demo values as real TFT recommendations.
