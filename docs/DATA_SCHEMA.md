@@ -8,14 +8,14 @@ The C++ model is defined in `native/include/tft/catalog.hpp`.
 - `Trait`: stable ID, localized name/description, activation breakpoints.
 - `Item`: stable ID, localized name/description, component IDs.
 - `Augment`: stable ID, localized name/description, tier, and a policy/provider eligibility flag for statistics.
-- `Composition`: roster, unit roles, trait IDs, carry, summary, and aggregate statistics.
+- `Composition`: roster, unit roles, optional 7×4 board coordinates (`board_x`, `board_y`), trait IDs, carry, summary, optional level progression (`level_progression` with level and champion IDs), and aggregate statistics.
 - `CompositionAugmentSynergy`: composition/augment pair, metrics, sample size, patch and rank filter.
 - `Statistics`: average placement, top-four rate, first-place rate, pick rate, sample size, set/patch, rank, region, provider and update timestamp.
 
 ## Data integrity rules
 
 1. IDs are stable source identifiers, not translated display names.
-2. References must resolve before a package is accepted.
+2. References must resolve before a package is accepted.\n3. Board coordinates, when supplied, must be within columns 0–6 and rows 0–3.\n4. Level progression entries must use positive levels and valid champion IDs.
 3. Synergy metrics are separate from standalone augment statistics.
 4. All statistics carry their patch and filter metadata.
 5. Demo records are only for UI development and must never be presented as live/current TFT statistics.
