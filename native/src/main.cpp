@@ -163,13 +163,21 @@ std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState&
             if (matches(comp.name)) result.push_back(comp.name);
         }
     } else if (state.page == tft::Page::Items) {
-        for (const auto& item : data.items) if (matches(item.name)) result.push_back(item.name);
+        for (const auto& item : data.items)
+            if (matches(item.name) || matches(item.description) || matches(item.id))
+                result.push_back(item.name);
     } else if (state.page == tft::Page::Augments) {
-        for (const auto& augment : data.augments) if (matches(augment.name)) result.push_back(augment.name);
+        for (const auto& augment : data.augments)
+            if (matches(augment.name) || matches(augment.description) || matches(augment.tier))
+                result.push_back(augment.name);
     } else if (state.page == tft::Page::Champions) {
-        for (const auto& champion : data.champions) if (matches(champion.name)) result.push_back(champion.name);
+        for (const auto& champion : data.champions)
+            if (matches(champion.name) || matches(champion.ability) || matches(champion.id))
+                result.push_back(champion.name);
     } else if (state.page == tft::Page::Traits) {
-        for (const auto& trait : data.traits) if (matches(trait.name)) result.push_back(trait.name);
+        for (const auto& trait : data.traits)
+            if (matches(trait.name) || matches(trait.description) || matches(trait.id))
+                result.push_back(trait.name);
     }
 
     if (state.page == tft::Page::Compositions ||
@@ -445,8 +453,8 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     column++;
                 }
                 if (state.compare_composition_ids.size() < 2)
-                    drawText(renderer, 492, 330, "構成一覧で C を押して追加（最大3構成）", 15, kMuted);
-                drawText(renderer, 492, 455, "C：選択中の比較対象を解除", 13, kAccent);
+                    drawText(renderer, 492, 330, "構成一覧で △ を押して追加（最大3構成）", 15, kMuted);
+                drawText(renderer, 492, 455, "△：選択中の比較対象を解除", 13, kAccent);
                 drawText(renderer, 492, 478, "※ 数値は仮データです", 13, kWarning);
             } else {
                 const auto* comp = selected_composition(data, entries, state.selected_index);
