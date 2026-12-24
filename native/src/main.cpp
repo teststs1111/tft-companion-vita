@@ -176,6 +176,11 @@ std::string sort_label(tft::SortMode mode) {
     return "平均順位";
 }
 
+const tft::Item* item_by_id(const tft::Catalog& data, const std::string& id);
+const tft::Champion* champion_by_id(const tft::Catalog& data, const std::string& id);
+const tft::Trait* trait_by_id(const tft::Catalog& data, const std::string& id);
+const tft::Composition* composition_by_id(const tft::Catalog& data, const std::string& id);
+
 std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState& state) {
     std::vector<std::string> result;
     std::string query = state.search_query;
