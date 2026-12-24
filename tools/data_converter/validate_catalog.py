@@ -70,6 +70,21 @@ def main(path: str) -> None:
             for item in unit.get("item_ids", []):
                 if item not in item_ids:
                     fail(f"composition {comp['id']} references missing item {item}")
+            x, y = unit.get("board_x"), unit.get("board_y")
+            if (x is None) != (y is None):
+                fail(f"composition {comp['id']} board position must include both coordinates")
+            if x is not None and (not isinstance(x, int) or not isinstance(y, int) or
+                                  x < 0 or x > 6 or y < 0 or y > 3):
+                fail(f"composition {comp['id']} has an invalid 7x4 board position")
+        progression = comp.get("level_progression", [])
+        if not isinstance(progression, list):
+            fail(f"composition {comp['id']} level_progression must be an array")
+        for stage in progression:
+            if not isinstance(stage, dict) or not isinstance(stage.get("level"), int) or stage["level"] < 1:
+                fail(f"composition {comp['id']} has an invalid progression level")
+            for champion_id in stage.get("champion_ids", []):
+                if champion_id not in champion_ids:
+                    fail(f"composition {comp['id']} progression references missing champion")
         stats = comp.get("statistics", {})
         if stats:
             for key in ("set_id", "patch", "rank_filter", "source", "updated_at"):
