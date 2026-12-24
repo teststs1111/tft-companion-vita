@@ -349,6 +349,30 @@ void draw_header(SDL_Renderer* renderer, const tft::AppState& state, const tft::
     rect(renderer, 0, 82, kWidth, 3, kAccent);
 }
 
+std::string user_catalog_path() {
+    char* base = SDL_GetPrefPath("TFTCompanion", "TFTCompanion");
+    if (!base) return {};
+    std::string path(base);
+    SDL_free(base);
+    return path + "catalog.json";
+}
+
+tft::Catalog load_preferred_catalog(bool& using_user_data) {
+    using_user_data = false;
+    const std::string writable_path = user_catalog_path();
+    if (!writable_path.empty()) {
+        tft::Catalog user_catalog = tft::load_catalog_file(writable_path);
+        const bool usable = !user_catalog.set_id.empty() &&
+            (!user_catalog.champions.empty() || !user_catalog.traits.empty() ||
+             !user_catalog.items.empty() || !user_catalog.augments.empty());
+        if (usable) {
+            using_user_data = true;
+            return user_catalog;
+        }
+    }
+    return tft::load_catalog_file("app0:/data/catalog.json");
+}
+
 SDL_Texture* gSplashTexture = nullptr;
 
 void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
@@ -637,7 +661,8 @@ int main(int, char**) {
         if (gSplashTexture) SDL_SetTextureBlendMode(gSplashTexture, SDL_BLENDMODE_BLEND);
     }
 
-    const tft::Catalog loaded_catalog = tft::load_catalog_file("app0:/data/catalog.json");
+    bool using_user_data = false;
+    const tft::Catalog loaded_catalog = load_preferred_catalog(using_user_data);
     const bool has_static_data = !loaded_catalog.set_id.empty() &&
         (!loaded_catalog.champions.empty() || !loaded_catalog.traits.empty() ||
          !loaded_catalog.items.empty() || !loaded_catalog.augments.empty());
