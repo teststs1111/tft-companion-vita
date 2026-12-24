@@ -99,6 +99,16 @@ std::string page_name(tft::Page page) {
     return "TFT コンパニオン";
 }
 
+std::string sort_label(tft::SortMode mode) {
+    switch (mode) {
+        case tft::SortMode::AveragePlacement: return "平均順位";
+        case tft::SortMode::TopFourRate: return "TOP4率";
+        case tft::SortMode::FirstPlaceRate: return "1位率";
+        case tft::SortMode::PickRate: return "使用率";
+    }
+    return "平均順位";
+}
+
 std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState& state) {
     std::vector<std::string> result;
     std::string query = state.search_query;
@@ -310,6 +320,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
         }
     }
 
+    drawText(renderer, 492, 466, "並び順： " + sort_label(state.sort_mode) + "  Q/Eで変更", 15, kAccent);
     drawText(renderer, 35, 510, "↑↓ 選択   F お気に入り   C 比較   / 検索   B 戻る", 16, kMuted);
     if (state.search_active) {
         rect(renderer, 230, 8, 500, 60, SDL_Color{45,62,87,255});
@@ -376,6 +387,13 @@ int main(int, char**) {
                     }
                     if (key == SDLK_SELECT) state.running = false;
                 } else {
+                    if (key == SDLK_q || key == SDLK_e) {
+                        const int count = 4;
+                        int mode = static_cast<int>(state.sort_mode);
+                        mode = (mode + (key == SDLK_e ? 1 : count - 1)) % count;
+                        state.sort_mode = static_cast<tft::SortMode>(mode);
+                        state.selected_index = 0;
+                    }
                     const auto entries = list_for(catalog, state);
                     if (key == SDLK_UP && !entries.empty()) state.selected_index = (state.selected_index + entries.size() - 1) % entries.size();
                     if (key == SDLK_DOWN && !entries.empty()) state.selected_index = (state.selected_index + 1) % entries.size();
