@@ -293,12 +293,18 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     drawText(renderer, 492, 415, "※ 画面確認用の仮データです", 14, kWarning);
                 }
             }
-        } else if (state.page == tft::Page::Items && state.selected_index < data.items.size()) {
-            const auto& item = data.items[state.selected_index];
-            drawText(renderer, 492, y, item.description, 16, kMuted); y += 34;
-            drawText(renderer, 492, y, "合成素材： " + join_names(data, item.components, 0), 15, kMuted);
-        } else if (state.page == tft::Page::Augments && state.selected_index < data.augments.size()) {
-            const auto& augment = data.augments[state.selected_index];
+        } else if (state.page == tft::Page::Items) {
+            const auto item_it = std::find_if(data.items.begin(), data.items.end(),
+                [&](const tft::Item& item) { return item.name == selected; });
+            if (item_it != data.items.end()) {
+                drawText(renderer, 492, y, item_it->description, 16, kMuted); y += 34;
+                drawText(renderer, 492, y, "合成素材： " + join_names(data, item_it->components, 0), 15, kMuted);
+            }
+        } else if (state.page == tft::Page::Augments) {
+            const auto augment_it = std::find_if(data.augments.begin(), data.augments.end(),
+                [&](const tft::Augment& augment) { return augment.name == selected; });
+            if (augment_it != data.augments.end()) {
+            const auto& augment = *augment_it;
             drawText(renderer, 492, y, "ティア： " + augment.tier, 16, kMuted); y += 30;
             drawText(renderer, 492, y, augment.description, 15, kMuted); y += 38;
             for (const auto& synergy : data.synergies) {
@@ -311,12 +317,17 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                 drawText(renderer, 492, y, "試合数 " + std::to_string(synergy.sample_size), 14, kMuted); y += 22;
             }
             drawText(renderer, 492, 415, "※ 統計・相性値は仮データです", 14, kWarning);
-        } else if (state.page == tft::Page::Champions && state.selected_index < data.champions.size()) {
-            const auto& champion = data.champions[state.selected_index];
+            }
+        } else if (state.page == tft::Page::Champions) {
+            const auto champion_it = std::find_if(data.champions.begin(), data.champions.end(),
+                [&](const tft::Champion& champion) { return champion.name == selected; });
+            if (champion_it != data.champions.end()) {
+            const auto& champion = *champion_it;
             drawText(renderer, 492, y, "コスト： " + std::to_string(champion.cost), 16, kMuted); y += 30;
             drawText(renderer, 492, y, champion.ability, 15, kMuted); y += 35;
             drawText(renderer, 492, y, "特性： " + join_names(data, champion.traits, 1), 15, kMuted); y += 30;
             drawText(renderer, 492, y, "推奨装備： " + join_names(data, champion.recommended_items, 0), 14, kMuted);
+            }
         }
     }
 
