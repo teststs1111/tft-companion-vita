@@ -675,8 +675,8 @@ int main(int, char**) {
                 const int x = static_cast<int>(event.tfinger.x * kWidth);
                 const int y = static_cast<int>(event.tfinger.y * kHeight);
                 for (int i = 0; i < 7; ++i) {
-                    const int bx = 35 + (i % 3) * 300, by = 105 + (i / 3) * 116;
-                    if (x >= bx && x < bx + 275 && y >= by && y < by + 98) {
+                    const int bx = 35 + (i % 3) * 300, by = 166 + (i / 3) * 108;
+                    if (x >= bx && x < bx + 275 && y >= by && y < by + 92) {
                         state.selected_index = static_cast<std::size_t>(i);
                         state.page = page_for_index(state.selected_index);
                         state.selected_index = 0;
