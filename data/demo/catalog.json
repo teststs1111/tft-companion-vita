@@ -23,7 +23,7 @@
     {"id":"champion_demo_3","name":"デモサポート","cost":2,"ability":"補助系スキル（仮データ）","traits":["trait_demo_carry"],"recommended_items":["item_rageblade"]}
   ],
   "augments": [
-    {"id":"augment_demo_1","name":"戦闘強化（サンプル）","description":"戦闘向けのボーナスを獲得する（仮説明）。","tier":"ゴールド","statistics_allowed":true},
+    {"id":"augment_demo_1","name":"戦闘強化（サンプル）","description":"戦闘向けのボーナスを獲得する（仮説明）。","tier":"ゴールド","statistics_allowed":true,"statistics":{"average_placement":4.2,"top_four_rate":0.54,"first_rate":0.12,"pick_rate":0.065,"sample_size":12000,"set_id":"DEMO","patch":"DEMO","rank_filter":"全ランク","region":"全地域","source":"画面確認用の仮データ","updated_at":"実データではありません"}},
     {"id":"augment_demo_2","name":"成長促進（サンプル）","description":"進行を助けるボーナスを獲得する（仮説明）。","tier":"シルバー","statistics_allowed":true},
     {"id":"augment_demo_3","name":"プリズマティックの王冠（サンプル）","description":"チーム全体に強力なボーナスを獲得する（仮説明）。","tier":"プリズマティック","statistics_allowed":true}
   ],
