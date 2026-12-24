@@ -278,10 +278,16 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
         drawText(renderer, 52, 178, message, 18, kMuted);
     }
 
-    for (std::size_t i = 0; i < entries.size() && i < 9; ++i) {
-        const int y = 164 + static_cast<int>(i) * 35;
+    const std::size_t first_visible = state.selected_index >= 9 ? state.selected_index - 8 : 0;
+    const std::size_t last_visible = std::min(entries.size(), first_visible + 9);
+    for (std::size_t i = first_visible; i < last_visible; ++i) {
+        const int row = static_cast<int>(i - first_visible);
+        const int y = 164 + row * 35;
         if (i == state.selected_index) rect(renderer, 42, y - 7, 390, 31, SDL_Color{54,77,105,255});
         drawText(renderer, 55, y, entries[i], 17, i == state.selected_index ? kText : kMuted);
+    }
+    if (entries.size() > 9) {
+        drawText(renderer, 365, 120, std::to_string(state.selected_index + 1) + "/" + std::to_string(entries.size()), 13, kMuted);
     }
 
     if (!entries.empty() && state.selected_index < entries.size()) {
@@ -293,21 +299,26 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             state.page == tft::Page::Compare) {
             if (state.page == tft::Page::Compare) {
                 int column = 0;
+                const int column_width = 144;
                 for (const auto& id : state.compare_composition_ids) {
                     const auto* comp = composition_by_id(data, id);
-                    if (!comp || column >= 2) continue;
-                    const int x = 492 + column * 210;
-                    drawText(renderer, x, y, comp->name, 17, kText); y += 28;
-                    drawText(renderer, x, y, "平均 " + std::to_string(comp->statistics.average_placement), 15, kMuted); y += 24;
-                    drawText(renderer, x, y, "TOP4 " + std::to_string(static_cast<int>(comp->statistics.top_four_rate * 100)) + "%", 15, kMuted); y += 24;
-                    drawText(renderer, x, y, "1位 " + std::to_string(static_cast<int>(comp->statistics.first_rate * 100)) + "%", 15, kMuted); y += 24;
-                    drawText(renderer, x, y, "人数 " + std::to_string(comp->units.size()), 15, kMuted);
+                    if (!comp || column >= 3) continue;
+                    const int x = 490 + column * column_width;
+                    drawText(renderer, x, 205, comp->name, 13, kText);
+                    drawText(renderer, x, 237, "平均 " + std::to_string(comp->statistics.average_placement), 13, kMuted);
+                    drawText(renderer, x, 261, "TOP4 " + std::to_string(static_cast<int>(comp->statistics.top_four_rate * 100)) + "%", 13, kMuted);
+                    drawText(renderer, x, 285, "1位 " + std::to_string(static_cast<int>(comp->statistics.first_rate * 100)) + "%", 13, kMuted);
+                    drawText(renderer, x, 309, "使用 " + std::to_string(static_cast<int>(comp->statistics.pick_rate * 100)) + "%", 13, kMuted);
+                    drawText(renderer, x, 333, "人数 " + std::to_string(comp->units.size()), 13, kMuted);
+                    drawText(renderer, x, 357, "主軸 " + comp->carry, 12, kMuted);
+                    drawText(renderer, x, 385, "特性 " + join_names(data, comp->traits, 1), 12, kMuted);
+                    drawText(renderer, x, 425, "試合 " + std::to_string(comp->statistics.sample_size), 12, kMuted);
                     column++;
-                    y = 208;
                 }
                 if (state.compare_composition_ids.size() < 2)
-                    drawText(renderer, 492, 330, "構成一覧で C を押して比較対象を追加", 15, kMuted);
-                drawText(renderer, 492, 415, "※ 数値は仮データです", 14, kWarning);
+                    drawText(renderer, 492, 330, "構成一覧で C を押して追加（最大3構成）", 15, kMuted);
+                drawText(renderer, 492, 455, "C：選択中の比較対象を解除", 13, kAccent);
+                drawText(renderer, 492, 478, "※ 数値は仮データです", 13, kWarning);
             } else {
                 const auto* comp = selected_composition(data, entries, state.selected_index);
                 if (comp) {
@@ -338,7 +349,15 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     if (std::find(candidate.components.begin(), candidate.components.end(), item_it->id) != candidate.components.end())
                         outputs.push_back(candidate.name);
                 }
-                drawText(renderer, 492, y, "合成先： " + (outputs.empty() ? std::string("なし") : outputs.front()), 15, kMuted);
+                drawText(renderer, 492, y, "この素材を使う完成品：", 15, kMuted); y += 24;
+                if (outputs.empty()) {
+                    drawText(renderer, 510, y, "なし", 14, kMuted);
+                } else {
+                    for (std::size_t i = 0; i < outputs.size() && i < 5; ++i) {
+                        drawText(renderer, 510, y, outputs[i], 14, kMuted); y += 21;
+                    }
+                    if (outputs.size() > 5) drawText(renderer, 510, y, "ほか " + std::to_string(outputs.size() - 5) + " 件", 13, kMuted);
+                }
             }
         } else if (state.page == tft::Page::Augments) {
             const auto augment_it = std::find_if(data.augments.begin(), data.augments.end(),
@@ -504,11 +523,18 @@ int main(int, char**) {
                     if (key == SDLK_DOWN && !entries.empty()) state.selected_index = (state.selected_index + 1) % entries.size();
                     const auto* comp = selected_composition(catalog, entries, state.selected_index);
                     if (comp && key == SDLK_f) { toggle_id(state.favorite_composition_ids, comp->id); tft::save_user_state(state); }
-                    if (comp && key == SDLK_c) { toggle_id(state.compare_composition_ids, comp->id); tft::save_user_state(state); }
-                    if (key == SDLK_RETURN || key == SDLK_KP_ENTER) {
-                        if (state.page == tft::Page::Compositions && comp)
-                            toggle_id(state.favorite_composition_ids, comp->id);
+                    if (comp && key == SDLK_c) {
+                        const bool already_selected = std::find(state.compare_composition_ids.begin(),
+                            state.compare_composition_ids.end(), comp->id) != state.compare_composition_ids.end();
+                        if (already_selected || state.compare_composition_ids.size() < 3) {
+                            toggle_id(state.compare_composition_ids, comp->id);
                             tft::save_user_state(state);
+                        }
+                    }
+                    if ((key == SDLK_RETURN || key == SDLK_KP_ENTER) &&
+                        state.page == tft::Page::Compositions && comp) {
+                        toggle_id(state.favorite_composition_ids, comp->id);
+                        tft::save_user_state(state);
                     }
                 }
             }
