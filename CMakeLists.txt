@@ -23,6 +23,7 @@ add_executable(tft_companion
 
 target_include_directories(tft_companion PRIVATE
     native/include
+    third_party
 )
 
 target_link_libraries(tft_companion PRIVATE
@@ -31,6 +32,12 @@ target_link_libraries(tft_companion PRIVATE
 )
 
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/data/fonts")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/data")
+configure_file(
+    "${CMAKE_SOURCE_DIR}/data/demo/catalog.json"
+    "${CMAKE_BINARY_DIR}/data/catalog.json"
+    COPYONLY
+)
 configure_file(
     "${CMAKE_SOURCE_DIR}/assets/fonts/NotoSansJP-Regular.otf"
     "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf"
@@ -47,6 +54,7 @@ vita_create_self(eboot.bin tft_companion UNSAFE)
 vita_create_vpk(tft-companion.vpk
     "TFTC00001"
     eboot.bin
+    data/catalog.json
     data/fonts/NotoSansJP-Regular.otf
     data/fonts/OFL.txt
     VERSION "01.00"
