@@ -321,7 +321,18 @@ void draw_header(SDL_Renderer* renderer, const tft::AppState& state, const tft::
     rect(renderer, 0, 82, kWidth, 3, kAccent);
 }
 
+SDL_Texture* gSplashTexture = nullptr;
+
 void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
+    if (gSplashTexture) {
+        SDL_SetTextureAlphaMod(gSplashTexture, 105);
+        SDL_Rect full{0, 0, kWidth, kHeight};
+        SDL_RenderCopy(renderer, gSplashTexture, nullptr, &full);
+        rect(renderer, 0, 82, kWidth, kHeight - 82, SDL_Color{8, 13, 24, 150});
+    }
+    rect(renderer, 24, 94, 912, 55, SDL_Color{20, 27, 42, 225});
+    drawText(renderer, 48, 105, "TEAMFIGHT TACTICS", 28, SDL_Color{246, 190, 91, 255});
+    drawText(renderer, 690, 112, "COMPANION", 18, kText);
     const std::vector<std::string> labels{
         "構成一覧", "アイテム", "オーグメント",
         "チャンピオン", "特性図鑑", "お気に入り", "構成比較"
@@ -333,17 +344,17 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
     };
     for (int i = 0; i < 7; ++i) {
         const int x = 35 + (i % 3) * 300;
-        const int y = 105 + (i / 3) * 116;
-        rect(renderer, x, y, 275, 98, kCard);
-        rect(renderer, x, y, 8, 98, colors[static_cast<std::size_t>(i)]);
+        const int y = 166 + (i / 3) * 108;
+        rect(renderer, x, y, 275, 92, SDL_Color{27, 36, 53, 235});
+        rect(renderer, x, y, 8, 92, colors[static_cast<std::size_t>(i)]);
         if (state.selected_index == static_cast<std::size_t>(i)) {
             SDL_SetRenderDrawColor(renderer, 245, 248, 255, 255);
-            SDL_Rect outline{x - 3, y - 3, 281, 104};
+            SDL_Rect outline{x - 3, y - 3, 281, 98};
             SDL_RenderDrawRect(renderer, &outline);
         }
         drawText(renderer, x + 28, y + 34, labels[static_cast<std::size_t>(i)], 23, kText);
     }
-    drawText(renderer, 32, 478, "十字キーで選択  決定で開く  SELECTで終了", 18, kMuted);
+    drawText(renderer, 32, 500, "十字キーで選択  決定で開く  SELECTで終了", 16, kMuted);
 }
 
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
@@ -538,6 +549,13 @@ int main(int, char**) {
         SDL_DestroyWindow(window); TTF_Quit(); SDL_Quit(); return 1;
     }
 
+    SDL_Surface* splash_surface = SDL_LoadBMP("app0:/data/splash.bmp");
+    if (splash_surface) {
+        gSplashTexture = SDL_CreateTextureFromSurface(renderer, splash_surface);
+        SDL_FreeSurface(splash_surface);
+        if (gSplashTexture) SDL_SetTextureBlendMode(gSplashTexture, SDL_BLENDMODE_BLEND);
+    }
+
     const tft::Catalog loaded_catalog = tft::load_catalog_file("app0:/data/catalog.json");
     const bool has_static_data = !loaded_catalog.set_id.empty() &&
         (!loaded_catalog.champions.empty() || !loaded_catalog.traits.empty() ||
@@ -678,6 +696,8 @@ int main(int, char**) {
 
     tft::save_user_state(state);
     clear_text_cache();
+    if (gSplashTexture) SDL_DestroyTexture(gSplashTexture);
+    gSplashTexture = nullptr;
     for (auto& pair : gFonts) TTF_CloseFont(pair.second);
     gFonts.clear();
     SDL_DestroyRenderer(renderer);
