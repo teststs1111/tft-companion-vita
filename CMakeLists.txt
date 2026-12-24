@@ -76,8 +76,8 @@ vita_create_vpk(tft-companion.vpk
     eboot.bin
     VERSION "01.00"
     NAME "TFT Companion"
-    ICON0 "${CMAKE_BINARY_DIR}/assets/icon0.png"
-    PIC0 "${CMAKE_BINARY_DIR}/assets/pic0.png"
+    FILE "${CMAKE_BINARY_DIR}/assets/icon0.png" "sce_sys/icon0.png"
+    FILE "${CMAKE_BINARY_DIR}/assets/pic0.png" "sce_sys/pic0.png"
     FILE "${CMAKE_BINARY_DIR}/data/catalog.json" "data/catalog.json"
     FILE "${CMAKE_BINARY_DIR}/data/splash.bmp" "data/splash.bmp"
     FILE "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf" "data/fonts/NotoSansJP-Regular.otf"
