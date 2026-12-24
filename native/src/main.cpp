@@ -583,7 +583,15 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                 if (state.compare_composition_ids.size() < 2)
                     drawText(renderer, 492, 330, "構成一覧で △ を押して追加（最大3構成）", 15, kMuted);
                 drawText(renderer, 492, 455, "△：選択中の比較対象を解除", 13, kAccent);
-                drawText(renderer, 492, 478, "※ 数値は仮データです", 13, kWarning);
+                bool has_demo_statistics = false;
+                for (const auto& id : state.compare_composition_ids) {
+                    const auto* compared = composition_by_id(data, id);
+                    if (compared && (compared->statistics.set_id == "DEMO" ||
+                                     compared->statistics.patch == "DEMO"))
+                        has_demo_statistics = true;
+                }
+                if (has_demo_statistics)
+                    drawText(renderer, 492, 478, "※ 仮データを含みます", 13, kWarning);
             } else {
                 const auto* comp = selected_composition(data, entries, state.selected_index);
                 if (comp) {
@@ -692,7 +700,15 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     synergy.set_id + " / " + synergy.patch + " / " + synergy.rank_filter, 11, kMuted); y += 18;
                 drawText(renderer, 492, y, synergy.source + " / " + synergy.updated_at, 10, kMuted); y += 17;
             }
-            drawText(renderer, 492, 415, "※ 統計・相性値は仮データです", 14, kWarning);
+            bool has_demo_augment_data = augment.statistics.set_id == "DEMO" ||
+                augment.statistics.patch == "DEMO";
+            for (const auto& synergy : data.synergies) {
+                if (synergy.augment_id == augment.id &&
+                    (synergy.set_id == "DEMO" || synergy.patch == "DEMO"))
+                    has_demo_augment_data = true;
+            }
+            if (has_demo_augment_data)
+                drawText(renderer, 492, 415, "※ 仮データを含みます", 14, kWarning);
             }
         } else if (state.page == tft::Page::Champions) {
             const auto champion_it = std::find_if(data.champions.begin(), data.champions.end(),
