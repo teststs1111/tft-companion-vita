@@ -147,6 +147,33 @@ std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState&
         for (const auto& augment : data.augments) if (matches(augment.name)) result.push_back(augment.name);
     } else if (state.page == tft::Page::Champions) {
         for (const auto& champion : data.champions) if (matches(champion.name)) result.push_back(champion.name);
+    } else if (state.page == tft::Page::Traits) {
+        for (const auto& trait : data.traits) if (matches(trait.name)) result.push_back(trait.name);
+    }
+
+    if (state.page == tft::Page::Compositions ||
+        state.page == tft::Page::Favorites ||
+        state.page == tft::Page::Compare) {
+        std::stable_sort(result.begin(), result.end(), [&](const std::string& left, const std::string& right) {
+            const tft::Composition* a = nullptr;
+            const tft::Composition* b = nullptr;
+            for (const auto& comp : data.compositions) {
+                if (comp.name == left) a = &comp;
+                if (comp.name == right) b = &comp;
+            }
+            if (!a || !b) return left < right;
+            switch (state.sort_mode) {
+                case tft::SortMode::AveragePlacement:
+                    return a->statistics.average_placement < b->statistics.average_placement;
+                case tft::SortMode::TopFourRate:
+                    return a->statistics.top_four_rate > b->statistics.top_four_rate;
+                case tft::SortMode::FirstPlaceRate:
+                    return a->statistics.first_rate > b->statistics.first_rate;
+                case tft::SortMode::PickRate:
+                    return a->statistics.pick_rate > b->statistics.pick_rate;
+            }
+            return false;
+        });
     }
     return result;
 }
