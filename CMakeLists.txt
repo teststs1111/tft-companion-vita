@@ -16,6 +16,7 @@ find_package(SDL2 REQUIRED)
 
 add_executable(tft_companion
     native/src/main.cpp
+    native/src/catalog.cpp
 )
 
 target_include_directories(tft_companion PRIVATE
