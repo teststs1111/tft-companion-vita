@@ -484,8 +484,9 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                         drawText(renderer, 492, 465, "平均 " + std::to_string(stats.average_placement) +
                             " / TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) +
                             "% / 試合 " + std::to_string(stats.sample_size), 12, kMuted);
-                        drawText(renderer, 492, 485, stats.patch + " / " + stats.rank_filter +
-                            " / " + stats.region, 10, kMuted);
+                        drawText(renderer, 492, 485, stats.set_id + " / " + stats.patch + " / " +
+                            stats.rank_filter + " / " + stats.region, 10, kMuted);
+                        drawText(renderer, 492, 499, stats.source + " / " + stats.updated_at, 9, kMuted);
                     } else {
                         drawText(renderer, 492, 465, "統計データ未収録", 12, kMuted);
                     }
@@ -530,7 +531,9 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     " / TOP4： " + std::to_string(static_cast<int>(augment.statistics.top_four_rate * 100)) + "%", 14, kMuted); y += 22;
                 drawText(renderer, 492, y, "1位率： " + std::to_string(static_cast<int>(augment.statistics.first_rate * 100)) +
                     "% / 試合数： " + std::to_string(augment.statistics.sample_size), 14, kMuted); y += 22;
-                drawText(renderer, 492, y, "対象： " + augment.statistics.patch + " / " + augment.statistics.rank_filter, 13, kMuted); y += 20;
+                drawText(renderer, 492, y, "対象： " + augment.statistics.set_id + " / " + augment.statistics.patch +
+                    " / " + augment.statistics.rank_filter + " / " + augment.statistics.region, 11, kMuted); y += 18;
+                drawText(renderer, 492, y, augment.statistics.source + " / " + augment.statistics.updated_at, 10, kMuted); y += 18;
             }
             for (const auto& synergy : data.synergies) {
                 if (synergy.augment_id != augment.id) continue;
@@ -539,7 +542,9 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                 drawText(renderer, 492, y, "相性構成： " + comp->name, 14, kMuted); y += 22;
                 drawText(renderer, 492, y, "平均 " + std::to_string(synergy.average_placement) +
                     " / TOP4 " + std::to_string(static_cast<int>(synergy.top_four_rate * 100)) + "%", 14, kMuted); y += 22;
-                drawText(renderer, 492, y, "試合数 " + std::to_string(synergy.sample_size), 14, kMuted); y += 22;
+                drawText(renderer, 492, y, "試合数 " + std::to_string(synergy.sample_size) + " / " +
+                    synergy.set_id + " / " + synergy.patch + " / " + synergy.rank_filter, 11, kMuted); y += 18;
+                drawText(renderer, 492, y, synergy.source + " / " + synergy.updated_at, 10, kMuted); y += 17;
             }
             drawText(renderer, 492, 415, "※ 統計・相性値は仮データです", 14, kWarning);
             }
