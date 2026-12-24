@@ -33,7 +33,7 @@ def entries(payload: dict[str, Any], label: str) -> list[tuple[str, dict[str, An
     return [(str(key), value) for key, value in data.items() if isinstance(value, dict)]
 
 
-def reference_ids(values: Any) -> list[str]:
+def reference_ids(values: Any, *, deduplicate: bool = True) -> list[str]:
     """Extract stable IDs from string or object references without guessing names."""
     if not isinstance(values, list):
         return []
@@ -44,7 +44,7 @@ def reference_ids(values: Any) -> list[str]:
             candidate = value.get("id") or value.get("apiName") or value.get("api_name")
         if isinstance(candidate, str) and candidate.strip():
             result.append(candidate.strip())
-    return list(dict.fromkeys(result))
+    return list(dict.fromkeys(result)) if deduplicate else result
 
 
 def description_text(value: dict[str, Any], *keys: str) -> str:
@@ -123,7 +123,7 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
                 "id": item_id,
                 "name": name,
                 "description": description_text(value, "description", "desc"),
-                "components": reference_ids(value.get("from") or value.get("components") or value.get("composition")),
+                "components": reference_ids(value.get("from") or value.get("components") or value.get("composition"), deduplicate=False),
             })
 
     augments = []
