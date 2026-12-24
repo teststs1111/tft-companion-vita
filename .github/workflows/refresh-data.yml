@@ -45,3 +45,47 @@ jobs:
           git commit -m "Refresh Japanese TFT static catalog"
           git pull --rebase origin main
           git push
+
+  build-vpk:
+    needs: refresh
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    steps:
+      - name: Check out latest main including refreshed catalog
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Test static-data importer
+        run: python3 -m unittest discover -s tools/data_converter/tests -v
+
+      - name: Validate current catalog
+        run: python3 tools/data_converter/validate_catalog.py data/catalog.json
+
+      - name: Download Japanese font and JSON header
+        run: |
+          mkdir -p assets/fonts third_party/nlohmann
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/JP/NotoSansJP-Regular.otf" -o assets/fonts/NotoSansJP-Regular.otf
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt" -o assets/fonts/OFL.txt
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp" -o third_party/nlohmann/json.hpp
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build
+          -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake"
+          -DCMAKE_BUILD_TYPE=MinSizeRel
+
+      - name: Build VPK
+        run: cmake --build build --parallel 2
+
+      - name: Verify VPK contents
+        run: python3 tools/check_vpk.py build/tft-companion.vpk
+
+      - name: Upload refreshed VPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tft-companion-vita
+          path: build/tft-companion.vpk
+          if-no-files-found: error
+          retention-days: 14
