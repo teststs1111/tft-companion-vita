@@ -101,6 +101,10 @@ def main(path: str) -> None:
         for key in ("patch", "rank_filter", "source"):
             if not synergy.get(key):
                 fail(f"augment synergy missing {key}")
+        if synergy.get("patch") != "DEMO":
+            for key in ("set_id", "updated_at"):
+                if not synergy.get(key):
+                    fail(f"augment synergy missing {key}")
 
     print(
         "Catalog valid:",
