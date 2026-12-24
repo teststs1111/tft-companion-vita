@@ -87,6 +87,7 @@ void drawText(SDL_Renderer* renderer, int x, int y, const std::string& text,
 }
 
 void rect(SDL_Renderer* renderer, int x, int y, int w, int h, SDL_Color color) {
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
     SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
     const SDL_Rect r{x, y, w, h};
     SDL_RenderFillRect(renderer, &r);
