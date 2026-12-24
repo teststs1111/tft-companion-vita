@@ -41,6 +41,9 @@ jobs:
       - name: Build VPK
         run: cmake --build build --parallel 2
 
+      - name: Verify VPK contents
+        run: python3 tools/check_vpk.py build/tft-companion.vpk
+
       - name: Upload VPK
         uses: actions/upload-artifact@v4
         with:
