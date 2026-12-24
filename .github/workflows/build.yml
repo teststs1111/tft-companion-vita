@@ -44,6 +44,7 @@ jobs:
           test -s assets/tft/splash.bmp
           test -s assets/tft/icon0.png
           test -s assets/tft/pic0.png
+          test -s assets/tft/startup.png
 
       - name: Configure
         run: >-
