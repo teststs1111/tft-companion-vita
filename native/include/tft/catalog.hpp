@@ -90,5 +90,6 @@ struct Catalog {
 };
 
 Catalog make_demo_catalog();
+Catalog load_catalog_file(const std::string& path);
 
 } // namespace tft
