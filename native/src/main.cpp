@@ -355,7 +355,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
         }
         drawText(renderer, x + 28, y + 34, labels[static_cast<std::size_t>(i)], 23, kText);
     }
-    drawText(renderer, 32, 500, "十字キーで選択  決定で開く  SELECTで終了", 16, kMuted);
+    drawText(renderer, 32, 500, "十字キーで選択  ○決定  ×戻る  SELECTで終了", 16, kMuted);
 }
 
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
@@ -514,7 +514,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
     }
 
     drawText(renderer, 492, 466, "並び順： " + sort_label(state.sort_mode) + "  Q/Eで変更", 15, kAccent);
-    drawText(renderer, 35, 510, "↑↓ 選択   F お気に入り   C 比較   / 検索   B 戻る", 16, kMuted);
+    drawText(renderer, 35, 510, "↑↓ 選択   F お気に入り   C 比較   / 検索   ×戻る", 16, kMuted);
     if (state.search_active) {
         rect(renderer, 230, 8, 500, 60, SDL_Color{45,62,87,255});
         drawText(renderer, 245, 20, "検索： " + state.search_query + "_", 21, kText);
@@ -573,8 +573,8 @@ int main(int, char**) {
             if (event.type == SDL_CONTROLLERBUTTONDOWN) {
                 SDL_Keycode translated = SDLK_UNKNOWN;
                 switch (event.cbutton.button) {
-                    case SDL_CONTROLLER_BUTTON_A: translated = SDLK_RETURN; break;
-                    case SDL_CONTROLLER_BUTTON_B: translated = SDLK_b; break;
+                    case SDL_CONTROLLER_BUTTON_A: translated = SDLK_b; break; // Vita Cross: cancel/back
+                    case SDL_CONTROLLER_BUTTON_B: translated = SDLK_RETURN; break; // Vita Circle: confirm
                     case SDL_CONTROLLER_BUTTON_X: translated = SDLK_f; break;
                     case SDL_CONTROLLER_BUTTON_Y: translated = SDLK_c; break;
                     case SDL_CONTROLLER_BUTTON_BACK: translated = SDLK_SLASH; break;
