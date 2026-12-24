@@ -11,3 +11,13 @@ Responsibilities:
 6. Fail closed when required data is missing or a source schema changes.
 
 Composition statistics must retain patch, rank, region, sample count, provider, and timestamp. Composition/augment synergy is a separate dataset from standalone augment statistics.
+
+## Validation
+
+Run the standard-library validator before packaging:
+
+```sh
+python3 tools/data_converter/validate_catalog.py data/demo/catalog.json
+```
+
+The GitHub Actions build runs this validation automatically. It checks stable IDs, references between items/champions/traits/compositions/augments, and the required provenance fields on statistics. It deliberately does not generate or estimate missing statistics.
