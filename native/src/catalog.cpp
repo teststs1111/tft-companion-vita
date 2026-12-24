@@ -101,12 +101,22 @@ Catalog load_catalog_file(const std::string& path) {
                 comp.carry = value.value("carry", std::string{});
                 comp.summary = value.value("summary", std::string{});
                 comp.traits = strings(value, "traits");
+                if (value.contains("level_progression") && value["level_progression"].is_array()) {
+                    for (const auto& level_value : value["level_progression"]) {
+                        CompositionLevel level;
+                        level.level = level_value.value("level", 0);
+                        level.champion_ids = strings(level_value, "champion_ids");
+                        if (level.level > 0) comp.level_progression.push_back(std::move(level));
+                    }
+                }
                 if (value.contains("units") && value["units"].is_array()) {
                     for (const auto& unit_value : value["units"]) {
                         CompositionUnit unit;
                         unit.champion_id = unit_value.value("champion_id", std::string{});
                         unit.item_ids = strings(unit_value, "item_ids");
                         unit.role = unit_value.value("role", std::string{});
+                        unit.board_x = unit_value.value("board_x", -1);
+                        unit.board_y = unit_value.value("board_y", -1);
                         comp.units.push_back(std::move(unit));
                     }
                 }
