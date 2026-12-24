@@ -13,6 +13,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(SDL2 REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(SDL2_TTF REQUIRED IMPORTED_TARGET SDL2_ttf)
 
 add_executable(tft_companion
     native/src/main.cpp
@@ -25,6 +27,19 @@ target_include_directories(tft_companion PRIVATE
 
 target_link_libraries(tft_companion PRIVATE
     SDL2::SDL2
+    PkgConfig::SDL2_TTF
+)
+
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/data/fonts")
+configure_file(
+    "${CMAKE_SOURCE_DIR}/assets/fonts/NotoSansJP-Regular.otf"
+    "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf"
+    COPYONLY
+)
+configure_file(
+    "${CMAKE_SOURCE_DIR}/assets/fonts/OFL.txt"
+    "${CMAKE_BINARY_DIR}/data/fonts/OFL.txt"
+    COPYONLY
 )
 
 vita_create_self(eboot.bin tft_companion UNSAFE)
@@ -32,6 +47,8 @@ vita_create_self(eboot.bin tft_companion UNSAFE)
 vita_create_vpk(tft-companion.vpk
     "TFTC00001"
     eboot.bin
+    data/fonts/NotoSansJP-Regular.otf
+    data/fonts/OFL.txt
     VERSION "01.00"
     NAME "TFT Companion"
 )
