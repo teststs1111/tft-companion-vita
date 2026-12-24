@@ -95,7 +95,7 @@ Updates must be atomic: validate a complete new package before replacing the cur
 
 ## Current implementation status
 
-The first commit establishes a minimal SDL2 application shell and a GitHub Actions VitaSDK build workflow. The initial screen is a visual navigation scaffold; text rendering, Japanese font support, and real feature screens are not implemented yet.
+The current build is a Japanese SDL2/VitaSDK application with touch and gamepad navigation, list/detail views, favorites, up to three composition comparisons, JSON catalog loading, and a validated VPK pipeline. The current Japanese static catalog is imported from Riot Data Dragon (94 champions, 50 traits, 170 items, and 346 augments at the current import). Composition rankings, full board progressions, champion ability/trait links, item recipes, and live-set recommendation data are not yet populated.
 
 ## Implemented vertical slice (current)
 
