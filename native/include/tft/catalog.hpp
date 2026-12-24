@@ -56,6 +56,13 @@ struct CompositionUnit {
     std::string champion_id;
     std::vector<std::string> item_ids;
     std::string role;
+    int board_x = -1;
+    int board_y = -1;
+};
+
+struct CompositionLevel {
+    int level = 0;
+    std::vector<std::string> champion_ids;
 };
 
 struct Composition {
@@ -65,6 +72,7 @@ struct Composition {
     std::string summary;
     std::vector<CompositionUnit> units;
     std::vector<std::string> traits;
+    std::vector<CompositionLevel> level_progression;
     Statistics statistics;
 };
 
