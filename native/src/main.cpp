@@ -228,10 +228,11 @@ void toggle_id(std::vector<std::string>& values, const std::string& id) {
     else values.erase(it);
 }
 
-void draw_header(SDL_Renderer* renderer, const tft::AppState& state) {
+void draw_header(SDL_Renderer* renderer, const tft::AppState& state, const tft::Catalog& data) {
     rect(renderer, 0, 0, kWidth, 82, kPanel);
     drawText(renderer, 26, 17, "TFT コンパニオン", 28, kText);
     drawText(renderer, 760, 27, page_name(state.page), 20, kAccent);
+    drawText(renderer, 26, 55, "データ： " + data.set_id + " / " + data.patch, 13, kMuted);
     rect(renderer, 0, 82, kWidth, 3, kAccent);
 }
 
@@ -274,7 +275,9 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             ? "お気に入りはまだありません"
             : state.page == tft::Page::Compare
                 ? "比較する構成を追加してください"
-                : "該当するデータがありません";
+                : state.page == tft::Page::Compositions
+                    ? "構成データ未収録（統計データ連携準備中）"
+                    : "該当するデータがありません";
         drawText(renderer, 52, 178, message, 18, kMuted);
     }
 
@@ -343,7 +346,11 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                 [&](const tft::Item& item) { return item.name == selected; });
             if (item_it != data.items.end()) {
                 drawText(renderer, 492, y, item_it->description, 16, kMuted); y += 30;
-                drawText(renderer, 492, y, "合成素材： " + join_names(data, item_it->components, 0), 15, kMuted); y += 30;
+                if (item_it->components.empty())
+                    drawText(renderer, 492, y, "合成レシピ：未収録", 15, kMuted);
+                else
+                    drawText(renderer, 492, y, "合成素材： " + join_names(data, item_it->components, 0), 15, kMuted);
+                y += 30;
                 std::vector<std::string> outputs;
                 for (const auto& candidate : data.items) {
                     if (std::find(candidate.components.begin(), candidate.components.end(), item_it->id) != candidate.components.end())
@@ -351,7 +358,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                 }
                 drawText(renderer, 492, y, "この素材を使う完成品：", 15, kMuted); y += 24;
                 if (outputs.empty()) {
-                    drawText(renderer, 510, y, "なし", 14, kMuted);
+                    drawText(renderer, 510, y, "レシピ情報未収録", 14, kMuted);
                 } else {
                     for (std::size_t i = 0; i < outputs.size() && i < 5; ++i) {
                         drawText(renderer, 510, y, outputs[i], 14, kMuted); y += 21;
@@ -364,7 +371,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                 [&](const tft::Augment& augment) { return augment.name == selected; });
             if (augment_it != data.augments.end()) {
             const auto& augment = *augment_it;
-            drawText(renderer, 492, y, "ティア： " + augment.tier, 16, kMuted); y += 28;
+            drawText(renderer, 492, y, augment.tier.empty() ? "ティア：未収録" : "ティア： " + augment.tier, 16, kMuted); y += 28;
             drawText(renderer, 492, y, augment.description, 15, kMuted); y += 32;
             if (augment.statistics_allowed && augment.statistics.sample_size > 0) {
                 drawText(renderer, 492, y, "平均順位： " + std::to_string(augment.statistics.average_placement) +
@@ -390,16 +397,16 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             if (champion_it != data.champions.end()) {
                 const auto& champion = *champion_it;
                 drawText(renderer, 492, y, "コスト： " + std::to_string(champion.cost), 16, kMuted); y += 30;
-                drawText(renderer, 492, y, champion.ability, 15, kMuted); y += 35;
-                drawText(renderer, 492, y, "特性： " + join_names(data, champion.traits, 1), 15, kMuted); y += 30;
-                drawText(renderer, 492, y, "推奨装備： " + join_names(data, champion.recommended_items, 0), 14, kMuted);
+                drawText(renderer, 492, y, champion.ability.empty() ? "スキル説明：未収録" : champion.ability, 15, kMuted); y += 35;
+                drawText(renderer, 492, y, champion.traits.empty() ? "特性：未収録" : "特性： " + join_names(data, champion.traits, 1), 15, kMuted); y += 30;
+                drawText(renderer, 492, y, champion.recommended_items.empty() ? "推奨装備：未収録" : "推奨装備： " + join_names(data, champion.recommended_items, 0), 14, kMuted);
             }
         } else if (state.page == tft::Page::Traits) {
             const auto trait_it = std::find_if(data.traits.begin(), data.traits.end(),
                 [&](const tft::Trait& trait) { return trait.name == selected; });
             if (trait_it != data.traits.end()) {
-                drawText(renderer, 492, y, trait_it->description, 16, kMuted); y += 34;
-                std::string breakpoints = "発動人数： ";
+                drawText(renderer, 492, y, trait_it->description.empty() ? "特性説明：未収録" : trait_it->description, 16, kMuted); y += 34;
+                std::string breakpoints = trait_it->breakpoints.empty() ? "発動人数：未収録" : "発動人数： ";
                 for (std::size_t i = 0; i < trait_it->breakpoints.size(); ++i) {
                     if (i) breakpoints += " / ";
                     breakpoints += std::to_string(trait_it->breakpoints[i]);
@@ -487,8 +494,9 @@ int main(int, char**) {
                 const int y = static_cast<int>(event.tfinger.y * kHeight);
                 if (x >= 42 && x < 432 && y >= 157 && y < 472) {
                     const std::size_t row = static_cast<std::size_t>((y - 157) / 35);
+                    const std::size_t first_visible = state.selected_index >= 9 ? state.selected_index - 8 : 0;
                     const auto entries = list_for(catalog, state);
-                    if (row < entries.size()) state.selected_index = row;
+                    if (first_visible + row < entries.size()) state.selected_index = first_visible + row;
                 }
             }
             if (event.type == SDL_KEYDOWN) {
@@ -533,11 +541,7 @@ int main(int, char**) {
                             tft::save_user_state(state);
                         }
                     }
-                    if ((key == SDLK_RETURN || key == SDLK_KP_ENTER) &&
-                        state.page == tft::Page::Compositions && comp) {
-                        toggle_id(state.favorite_composition_ids, comp->id);
-                        tft::save_user_state(state);
-                    }
+
                 }
             }
             if (event.type == SDL_FINGERDOWN && state.page == tft::Page::Home) {
