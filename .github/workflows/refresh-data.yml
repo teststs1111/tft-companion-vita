@@ -1,6 +1,11 @@
 name: Refresh TFT static data
 
 on:
+  push:
+    paths:
+      - ".github/workflows/refresh-data.yml"
+      - "tools/data_converter/import_riot_ddragon.py"
+      - "tools/data_converter/tests/**"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
