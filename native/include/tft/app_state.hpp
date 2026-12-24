@@ -30,6 +30,7 @@ struct AppState {
     std::vector<std::string> compare_composition_ids;
     std::string search_query;
     bool search_active = false;
+    std::size_t search_key_index = 0;
     bool running = true;
 };
 
