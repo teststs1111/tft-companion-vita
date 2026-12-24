@@ -1,0 +1,33 @@
+name: Vita build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build
+          -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake"
+          -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VPK
+        run: cmake --build build --parallel 2
+
+      - name: Upload VPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tft-companion-vita
+          path: build/tft-companion.vpk
+          if-no-files-found: error
+          retention-days: 14
