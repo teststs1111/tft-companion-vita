@@ -38,6 +38,34 @@ class RiotDataDragonImportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.normalize("16.23.1", "ja_JP", files)
 
+    def test_imports_champion_traits_item_recipe_and_breakpoints(self):
+        files = {
+            "champions": {"version": "16.23.1", "data": {
+                "TFT19_Ahri": {"id": "TFT19_Ahri", "name": "アーリ", "cost": 4,
+                    "ability": {"name": "オーブ", "desc": "敵に魔法ダメージ"},
+                    "traits": ["TFT19_KDA"]}
+            }},
+            "traits": {"version": "16.23.1", "data": {
+                "TFT19_KDA": {"id": "TFT19_KDA", "name": "K/DA",
+                    "desc": "特性説明", "effects": [{"minUnits": 3}, {"minUnits": 5}, {"minUnits": 3}]}
+            }},
+            "items": {"version": "16.23.1", "data": {
+                "TFT_Item_BFSword": {"id": "TFT_Item_BFSword", "name": "B.F.ソード"},
+                "TFT_Item_Deathblade": {"id": "TFT_Item_Deathblade", "name": "デスブレード",
+                    "from": ["TFT_Item_BFSword", "TFT_Item_BFSword"]}
+            }},
+            "augments": {"version": "16.23.1", "data": {
+                "TFT_Augment_Example": {"id": "TFT_Augment_Example", "name": "テスト強化",
+                    "description": "説明", "tier": "GOLD"}
+            }},
+        }
+        result = MODULE.normalize("16.23.1", "ja_JP", files)
+        self.assertEqual(result["champions"][0]["ability"], "敵に魔法ダメージ")
+        self.assertEqual(result["champions"][0]["traits"], ["TFT19_KDA"])
+        self.assertEqual(result["traits"][0]["breakpoints"], [3, 5])
+        self.assertEqual(result["items"][1]["components"], ["TFT_Item_BFSword", "TFT_Item_BFSword"])
+        self.assertEqual(result["augments"][0]["tier"], "GOLD")
+
 
 if __name__ == "__main__":
     unittest.main()
