@@ -19,8 +19,11 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Validate normalized demo catalog
-        run: python3 tools/data_converter/validate_catalog.py data/demo/catalog.json
+      - name: Test static-data importer
+        run: python3 -m unittest discover -s tools/data_converter/tests -v
+
+      - name: Validate normalized catalog
+        run: python3 tools/data_converter/validate_catalog.py data/catalog.json
 
       - name: Download Japanese font and JSON header
         run: |
