@@ -49,6 +49,7 @@ struct Augment {
     std::string description;
     std::string tier;
     bool statistics_allowed = false;
+    Statistics statistics;
 };
 
 struct CompositionUnit {
