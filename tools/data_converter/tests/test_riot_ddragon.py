@@ -66,6 +66,36 @@ class RiotDataDragonImportTests(unittest.TestCase):
         self.assertEqual(result["items"][1]["components"], ["TFT_Item_BFSword", "TFT_Item_BFSword"])
         self.assertEqual(result["augments"][0]["tier"], "GOLD")
 
+    def test_normalizes_nested_references_and_alternate_text_fields(self):
+        files = {
+            "champions": {"version": "16.23.1", "data": {
+                "DA_19_Ahri": {"id": "DA_19_Ahri", "name": "アーリ",
+                    "traits": [{"id": "DA_19_KDA"}, {"apiName": "DA_19_MAGE"}]}
+            }},
+            "traits": {"version": "16.23.1", "data": {
+                "DA_19_KDA": {"id": "DA_19_KDA", "name": "K/DA"},
+                "DA_19_MAGE": {"id": "DA_19_MAGE", "name": "魔法使い"}
+            }},
+            "items": {"version": "16.23.1", "data": {
+                "DA_Item_Sword": {"id": "DA_Item_Sword", "name": "剣"},
+                "DA_Item_Combined": {"id": "DA_Item_Combined", "name": "合成剣",
+                    "desc": "素材から作る", "composition": [{"id": "DA_Item_Sword"}]}
+            }},
+            "augments": {"version": "16.23.1", "data": {
+                "DA_Augment_Example": {"id": "DA_Augment_Example", "name": "強化",
+                    "desc": "説明文", "tierName": "GOLD"}
+            }},
+        }
+        result = MODULE.normalize("16.23.1", "ja_JP", files)
+        champion = next(x for x in result["champions"] if x["id"] == "DA_19_Ahri")
+        item = next(x for x in result["items"] if x["id"] == "DA_Item_Combined")
+        augment = result["augments"][0]
+        self.assertEqual(champion["traits"], ["DA_19_KDA", "DA_19_MAGE"])
+        self.assertEqual(item["components"], ["DA_Item_Sword"])
+        self.assertEqual(item["description"], "素材から作る")
+        self.assertEqual(augment["description"], "説明文")
+        self.assertEqual(augment["tier"], "GOLD")
+
 
 if __name__ == "__main__":
     unittest.main()
