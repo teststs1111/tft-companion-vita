@@ -3,6 +3,7 @@
 #include <SDL.h>
 #include <nlohmann/json.hpp>
 
+#include <cstdio>
 #include <fstream>
 #include <string>
 
