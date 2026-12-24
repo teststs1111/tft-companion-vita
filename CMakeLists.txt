@@ -48,6 +48,7 @@ target_link_libraries(tft_companion PRIVATE
 )
 
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/data/fonts")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/assets")
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/data")
 configure_file(
     "${CMAKE_SOURCE_DIR}/data/catalog.json"
@@ -59,6 +60,9 @@ configure_file(
     "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf"
     COPYONLY
 )
+configure_file("${CMAKE_SOURCE_DIR}/assets/tft/splash.bmp" "${CMAKE_BINARY_DIR}/data/splash.bmp" COPYONLY)
+configure_file("${CMAKE_SOURCE_DIR}/assets/tft/icon0.png" "${CMAKE_BINARY_DIR}/assets/icon0.png" COPYONLY)
+configure_file("${CMAKE_SOURCE_DIR}/assets/tft/pic0.png" "${CMAKE_BINARY_DIR}/assets/pic0.png" COPYONLY)
 configure_file(
     "${CMAKE_SOURCE_DIR}/assets/fonts/OFL.txt"
     "${CMAKE_BINARY_DIR}/data/fonts/OFL.txt"
@@ -72,7 +76,10 @@ vita_create_vpk(tft-companion.vpk
     eboot.bin
     VERSION "01.00"
     NAME "TFT Companion"
+    ICON0 "${CMAKE_BINARY_DIR}/assets/icon0.png"
+    PIC0 "${CMAKE_BINARY_DIR}/assets/pic0.png"
     FILE "${CMAKE_BINARY_DIR}/data/catalog.json" "data/catalog.json"
+    FILE "${CMAKE_BINARY_DIR}/data/splash.bmp" "data/splash.bmp"
     FILE "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf" "data/fonts/NotoSansJP-Regular.otf"
     FILE "${CMAKE_BINARY_DIR}/data/fonts/OFL.txt" "data/fonts/OFL.txt"
 )
