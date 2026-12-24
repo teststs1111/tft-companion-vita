@@ -51,6 +51,13 @@ def main(path: str) -> None:
         for item in champion.get("recommended_items", []):
             if item not in item_ids:
                 fail(f"champion {champion['id']} references missing item {item}")
+    for augment in augments:
+        stats = augment.get("statistics", {})
+        if stats:
+            for key in ("set_id", "patch", "rank_filter", "source", "updated_at"):
+                if not stats.get(key):
+                    fail(f"augment {augment['id']} statistics missing {key}")
+
     for comp in compositions:
         for trait in comp.get("traits", []):
             if trait not in trait_ids:
