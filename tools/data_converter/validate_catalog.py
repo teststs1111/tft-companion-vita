@@ -53,6 +53,8 @@ def main(path: str) -> None:
                 fail(f"champion {champion['id']} references missing item {item}")
     for augment in augments:
         stats = augment.get("statistics", {})
+        if stats and not augment.get("statistics_allowed", False):
+            fail(f"augment {augment['id']} has statistics but is not marked eligible")
         if stats:
             for key in ("set_id", "patch", "rank_filter", "source", "updated_at"):
                 if not stats.get(key):
