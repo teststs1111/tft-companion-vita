@@ -61,8 +61,8 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
             "id": champion_id,
             "name": name,
             "cost": int(cost) if isinstance(cost, (int, float)) else 0,
-            "ability": "",
-            "traits": [],
+            "ability": str((value.get("ability") or {}).get("desc") or (value.get("ability") or {}).get("name") or value.get("desc") or ""),
+            "traits": [str(trait) for trait in (value.get("traits") or []) if isinstance(trait, str) and trait],
             "recommended_items": [],
         })
 
@@ -71,7 +71,16 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
         trait_id = str(value.get("id") or key)
         name = str(value.get("name") or "").strip()
         if name:
-            traits.append({"id": trait_id, "name": name, "description": "", "breakpoints": []})
+            effects = value.get("effects") or value.get("breakpoints") or []
+            breakpoints = []
+            if isinstance(effects, list):
+                for effect in effects:
+                    if not isinstance(effect, dict):
+                        continue
+                    count = effect.get("minUnits") or effect.get("min_units") or effect.get("units")
+                    if isinstance(count, (int, float)) and int(count) > 0:
+                        breakpoints.append(int(count))
+            traits.append({"id": trait_id, "name": name, "description": str(value.get("desc") or value.get("description") or ""), "breakpoints": sorted(set(breakpoints))})
 
     items = []
     for key, value in entries(files["items"], "items"):
@@ -82,7 +91,7 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
                 "id": item_id,
                 "name": name,
                 "description": str(value.get("description") or ""),
-                "components": [],
+                "components": [str(component) for component in (value.get("from") or value.get("components") or []) if isinstance(component, str) and component],
             })
 
     augments = []
@@ -94,7 +103,7 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
                 "id": augment_id,
                 "name": name,
                 "description": str(value.get("description") or ""),
-                "tier": "",
+                "tier": str(value.get("tier") or value.get("rarity") or ""),
                 "statistics_allowed": False,
             })
 
