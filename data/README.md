@@ -3,15 +3,14 @@
 `catalog.json` is the app's normalized Japanese static catalog. It is refreshed automatically from Riot Data Dragon's current TFT exports by `.github/workflows/refresh-data.yml`.
 
 Current package scope:
-- Current-set champion names and costs.
-- Current-set trait names.
-- Current-set item names.
-- Augment names and descriptions.
+- Current-set champion names and costs; ability text and trait links are imported when present in the upstream export.
+- Current-set trait names, descriptions, and breakpoints when present.
+- Current-set item names, descriptions, and recipe references when present.
+- Augment names, descriptions, and tier labels when present.
 
 Known source limitations:
 - The current Data Dragon export does not provide the composition rankings used by this app.
-- This normalized package currently does not include champion ability descriptions, champion-to-trait links, trait breakpoints, item recipes, or recommended builds.
-- These fields are intentionally left empty rather than filled with guesses.
+- Data Dragon does not consistently expose full champion ability text, champion-to-trait links, trait breakpoints, item recipes, or recommended builds across every set/export. The importer preserves these fields only when the upstream JSON supplies usable values; missing values remain empty rather than being guessed.
 - Composition statistics and augment statistics remain separate datasets and must carry patch, rank, sample-size, and source provenance. Do not add win rates for Legends or Legend-based Augments.
 
 The importer validates that all four static categories are present before atomically replacing the catalog. The build validates the package again and refuses to produce a release VPK from a demo or incomplete catalog.
