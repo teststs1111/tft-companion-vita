@@ -98,6 +98,7 @@ std::string page_name(tft::Page page) {
         case tft::Page::Items: return "アイテム";
         case tft::Page::Augments: return "オーグメント";
         case tft::Page::Champions: return "チャンピオン";
+        case tft::Page::Traits: return "特性";
         case tft::Page::Favorites: return "お気に入り";
         case tft::Page::Compare: return "構成比較";
         case tft::Page::Detail: return "詳細";
@@ -210,24 +211,24 @@ void draw_header(SDL_Renderer* renderer, const tft::AppState& state) {
 void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
     const std::vector<std::string> labels{
         "構成一覧", "アイテム", "オーグメント",
-        "チャンピオン", "お気に入り", "構成比較"
+        "チャンピオン", "特性図鑑", "お気に入り", "構成比較"
     };
     const std::vector<SDL_Color> colors{
         SDL_Color{83,156,230,255}, SDL_Color{237,177,73,255},
         SDL_Color{178,119,235,255}, SDL_Color{87,190,145,255},
-        SDL_Color{225,112,126,255}, SDL_Color{100,164,220,255}
+        SDL_Color{225,112,126,255}, SDL_Color{91,173,235,255}, SDL_Color{100,164,220,255}
     };
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < 7; ++i) {
         const int x = 35 + (i % 3) * 300;
-        const int y = 120 + (i / 3) * 158;
-        rect(renderer, x, y, 275, 132, kCard);
-        rect(renderer, x, y, 8, 132, colors[static_cast<std::size_t>(i)]);
+        const int y = 105 + (i / 3) * 116;
+        rect(renderer, x, y, 275, 98, kCard);
+        rect(renderer, x, y, 8, 98, colors[static_cast<std::size_t>(i)]);
         if (state.selected_index == static_cast<std::size_t>(i)) {
             SDL_SetRenderDrawColor(renderer, 245, 248, 255, 255);
-            SDL_Rect outline{x - 3, y - 3, 281, 138};
+            SDL_Rect outline{x - 3, y - 3, 281, 104};
             SDL_RenderDrawRect(renderer, &outline);
         }
-        drawText(renderer, x + 28, y + 47, labels[static_cast<std::size_t>(i)], 25, kText);
+        drawText(renderer, x + 28, y + 34, labels[static_cast<std::size_t>(i)], 23, kText);
     }
     drawText(renderer, 32, 478, "十字キーで選択  決定で開く  SELECTで終了", 18, kMuted);
 }
@@ -328,11 +329,23 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             const auto champion_it = std::find_if(data.champions.begin(), data.champions.end(),
                 [&](const tft::Champion& champion) { return champion.name == selected; });
             if (champion_it != data.champions.end()) {
-            const auto& champion = *champion_it;
-            drawText(renderer, 492, y, "コスト： " + std::to_string(champion.cost), 16, kMuted); y += 30;
-            drawText(renderer, 492, y, champion.ability, 15, kMuted); y += 35;
-            drawText(renderer, 492, y, "特性： " + join_names(data, champion.traits, 1), 15, kMuted); y += 30;
-            drawText(renderer, 492, y, "推奨装備： " + join_names(data, champion.recommended_items, 0), 14, kMuted);
+                const auto& champion = *champion_it;
+                drawText(renderer, 492, y, "コスト： " + std::to_string(champion.cost), 16, kMuted); y += 30;
+                drawText(renderer, 492, y, champion.ability, 15, kMuted); y += 35;
+                drawText(renderer, 492, y, "特性： " + join_names(data, champion.traits, 1), 15, kMuted); y += 30;
+                drawText(renderer, 492, y, "推奨装備： " + join_names(data, champion.recommended_items, 0), 14, kMuted);
+            }
+        } else if (state.page == tft::Page::Traits) {
+            const auto trait_it = std::find_if(data.traits.begin(), data.traits.end(),
+                [&](const tft::Trait& trait) { return trait.name == selected; });
+            if (trait_it != data.traits.end()) {
+                drawText(renderer, 492, y, trait_it->description, 16, kMuted); y += 34;
+                std::string breakpoints = "発動人数： ";
+                for (std::size_t i = 0; i < trait_it->breakpoints.size(); ++i) {
+                    if (i) breakpoints += " / ";
+                    breakpoints += std::to_string(trait_it->breakpoints[i]);
+                }
+                drawText(renderer, 492, y, breakpoints, 16, kMuted);
             }
         }
     }
@@ -351,7 +364,8 @@ tft::Page page_for_index(std::size_t index) {
         case 1: return tft::Page::Items;
         case 2: return tft::Page::Augments;
         case 3: return tft::Page::Champions;
-        case 4: return tft::Page::Favorites;
+        case 4: return tft::Page::Traits;
+        case 5: return tft::Page::Favorites;
         default: return tft::Page::Compare;
     }
 }
@@ -429,10 +443,10 @@ int main(int, char**) {
                 } else if (key == SDLK_SLASH) {
                     state.search_active = true; state.search_query.clear(); SDL_StartTextInput();
                 } else if (state.page == tft::Page::Home) {
-                    if (key == SDLK_LEFT) state.selected_index = (state.selected_index + 5) % 6;
-                    if (key == SDLK_RIGHT) state.selected_index = (state.selected_index + 1) % 6;
-                    if (key == SDLK_UP) state.selected_index = (state.selected_index + 3) % 6;
-                    if (key == SDLK_DOWN) state.selected_index = (state.selected_index + 3) % 6;
+                    if (key == SDLK_LEFT) state.selected_index = (state.selected_index + 6) % 7;
+                    if (key == SDLK_RIGHT) state.selected_index = (state.selected_index + 1) % 7;
+                    if (key == SDLK_UP) state.selected_index = state.selected_index >= 3 ? state.selected_index - 3 : (state.selected_index == 0 ? 6 : state.selected_index + 3);
+                    if (key == SDLK_DOWN) state.selected_index = state.selected_index + 3 < 7 ? state.selected_index + 3 : state.selected_index % 3;
                     if (key == SDLK_RETURN || key == SDLK_KP_ENTER) {
                         state.page = page_for_index(state.selected_index); state.selected_index = 0;
                     }
@@ -461,9 +475,9 @@ int main(int, char**) {
             if (event.type == SDL_FINGERDOWN && state.page == tft::Page::Home) {
                 const int x = static_cast<int>(event.tfinger.x * kWidth);
                 const int y = static_cast<int>(event.tfinger.y * kHeight);
-                for (int i = 0; i < 6; ++i) {
-                    const int bx = 35 + (i % 3) * 300, by = 120 + (i / 3) * 158;
-                    if (x >= bx && x < bx + 275 && y >= by && y < by + 132) {
+                for (int i = 0; i < 7; ++i) {
+                    const int bx = 35 + (i % 3) * 300, by = 105 + (i / 3) * 116;
+                    if (x >= bx && x < bx + 275 && y >= by && y < by + 98) {
                         state.selected_index = static_cast<std::size_t>(i);
                         state.page = page_for_index(state.selected_index);
                         state.selected_index = 0;
