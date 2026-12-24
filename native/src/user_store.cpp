@@ -51,7 +51,7 @@ void save_user_state(const AppState& state) {
         output << root.dump(2);
         if (!output.good()) return;
     }
-    std::remove(path.c_str());
+    // POSIX rename replaces the previous file atomically on the same volume.
     std::rename(temporary.c_str(), path.c_str());
 }
 
