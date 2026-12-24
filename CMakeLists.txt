@@ -19,6 +19,7 @@ pkg_check_modules(SDL2_TTF REQUIRED IMPORTED_TARGET SDL2_ttf)
 add_executable(tft_companion
     native/src/main.cpp
     native/src/catalog.cpp
+    native/src/user_store.cpp
 )
 
 target_include_directories(tft_companion PRIVATE
