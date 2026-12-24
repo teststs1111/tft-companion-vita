@@ -199,17 +199,28 @@ std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState&
                 state.compare_composition_ids.end(), comp.id) != state.compare_composition_ids.end();
             if (state.page == tft::Page::Favorites && !favorite) continue;
             if (state.page == tft::Page::Compare && !compared) continue;
-            bool trait_match = false;
+            bool related_match = false;
             for (const auto& trait_id : comp.traits) {
                 const auto found = std::find_if(data.traits.begin(), data.traits.end(),
                     [&](const tft::Trait& trait) { return trait.id == trait_id; });
-                if (found != data.traits.end() && matches(found->name)) {
-                    trait_match = true;
-                    break;
+                if (found != data.traits.end() && matches(found->name)) related_match = true;
+            }
+            for (const auto& unit : comp.units) {
+                const auto* champion = champion_by_id(data, unit.champion_id);
+                if (champion && matches(champion->name)) related_match = true;
+                for (const auto& item_id : unit.item_ids) {
+                    const auto* item = item_by_id(data, item_id);
+                    if (item && matches(item->name)) related_match = true;
+                }
+            }
+            for (const auto& level : comp.level_progression) {
+                for (const auto& champion_id : level.champion_ids) {
+                    const auto* champion = champion_by_id(data, champion_id);
+                    if (champion && matches(champion->name)) related_match = true;
                 }
             }
             if (matches(comp.name) || matches(comp.carry) || matches(comp.summary) ||
-                matches(comp.id) || trait_match) result.push_back(comp.name);
+                matches(comp.id) || related_match) result.push_back(comp.name);
         }
     } else if (state.page == tft::Page::Items) {
         for (const auto& item : data.items) {
@@ -226,17 +237,40 @@ std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState&
                 result.push_back(item.name);
         }
     } else if (state.page == tft::Page::Augments) {
-        for (const auto& augment : data.augments)
-            if (matches(augment.name) || matches(augment.description) || matches(augment.tier))
-                result.push_back(augment.name);
+        for (const auto& augment : data.augments) {
+            bool synergy_match = false;
+            for (const auto& synergy : data.synergies) {
+                if (synergy.augment_id != augment.id) continue;
+                const auto* comp = composition_by_id(data, synergy.composition_id);
+                if (comp && matches(comp->name)) synergy_match = true;
+            }
+            if (matches(augment.name) || matches(augment.description) ||
+                matches(augment.tier) || synergy_match) result.push_back(augment.name);
+        }
     } else if (state.page == tft::Page::Champions) {
-        for (const auto& champion : data.champions)
-            if (matches(champion.name) || matches(champion.ability) || matches(champion.id))
-                result.push_back(champion.name);
+        for (const auto& champion : data.champions) {
+            bool related_match = false;
+            for (const auto& trait_id : champion.traits) {
+                const auto* trait = trait_by_id(data, trait_id);
+                if (trait && matches(trait->name)) related_match = true;
+            }
+            for (const auto& item_id : champion.recommended_items) {
+                const auto* item = item_by_id(data, item_id);
+                if (item && matches(item->name)) related_match = true;
+            }
+            if (matches(champion.name) || matches(champion.ability) ||
+                matches(champion.id) || related_match) result.push_back(champion.name);
+        }
     } else if (state.page == tft::Page::Traits) {
-        for (const auto& trait : data.traits)
-            if (matches(trait.name) || matches(trait.description) || matches(trait.id))
-                result.push_back(trait.name);
+        for (const auto& trait : data.traits) {
+            bool champion_match = false;
+            for (const auto& champion : data.champions) {
+                if (std::find(champion.traits.begin(), champion.traits.end(), trait.id) !=
+                    champion.traits.end() && matches(champion.name)) champion_match = true;
+            }
+            if (matches(trait.name) || matches(trait.description) ||
+                matches(trait.id) || champion_match) result.push_back(trait.name);
+        }
     }
 
     if (state.page == tft::Page::Compositions ||
