@@ -19,21 +19,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Download Japanese font (SIL Open Font License)
+      - name: Validate normalized demo catalog
+        run: python3 tools/data_converter/validate_catalog.py data/demo/catalog.json
+
+      - name: Download Japanese font and JSON header
         run: |
-          mkdir -p assets/fonts
-          curl -fL --retry 3 --retry-delay 2 \
-            "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/JP/NotoSansJP-Regular.otf" \
-            -o assets/fonts/NotoSansJP-Regular.otf
-          curl -fL --retry 3 --retry-delay 2 \
-            "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt" \
-            -o assets/fonts/OFL.txt
+          mkdir -p assets/fonts third_party/nlohmann
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/JP/NotoSansJP-Regular.otf" -o assets/fonts/NotoSansJP-Regular.otf
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt" -o assets/fonts/OFL.txt
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp" -o third_party/nlohmann/json.hpp
           test -s assets/fonts/NotoSansJP-Regular.otf
           test -s assets/fonts/OFL.txt
-          mkdir -p third_party/nlohmann
-          curl -fL --retry 3 --retry-delay 2 \\
-            "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp" \\
-            -o third_party/nlohmann/json.hpp
           test -s third_party/nlohmann/json.hpp
 
       - name: Configure
@@ -41,12 +37,6 @@ jobs:
           cmake -S . -B build
           -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake"
           -DCMAKE_BUILD_TYPE=Release
-
-      - name: Inspect available VitaSDK graphics and font libraries
-        run: |
-          echo "VITASDK=$VITASDK"
-          find "$VITASDK/arm-vita-eabi" -iname '*SDL*ttf*' -o -iname '*vita2d*' | head -80
-          find "$VITASDK/arm-vita-eabi/include" -iname '*vita2d*' -o -iname '*SDL_ttf*' | head -80
 
       - name: Build VPK
         run: cmake --build build --parallel 2
