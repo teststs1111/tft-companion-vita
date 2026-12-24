@@ -120,3 +120,13 @@ The first commit establishes a minimal SDL2 application shell and a GitHub Actio
 - The encyclopedia includes a dedicated trait page with activation breakpoints.
 - Item details show both required components and completed items that use the selected component.
 - Augment detail pages separate standalone statistics from composition/augment synergy and show patch/rank provenance. The data validator rejects standalone augment metrics unless the source adapter explicitly marks them eligible.
+
+## Static data import
+
+- `tools/data_converter/import_riot_ddragon.py` imports the current Japanese TFT static exports for champions, traits, items, and augments.
+- The scheduled `refresh-data.yml` workflow checks daily and can also be run manually from GitHub Actions.
+- The importer uses the Data Dragon version list, validates that the champion export is non-empty, and emits the app's normalized schema.
+- Riot's Set 19.1 Unreal pipeline changed identifiers, JSON/image paths, and some text markup. The importer targets the new `tft-champion`, `tft-trait`, `tft-item`, and `tft-augment` exports.
+- Static metadata does not include composition rankings or composition/augment synergy. Those remain separate provider-backed datasets and must include source, patch, rank filter, region where available, and sample size.
+- The app must not show win rates for Legends or Legend-based Augments. Do not show live-game-derived recommendations or real-time prescriptions.
+- Riot requires player-facing products to be registered, and static data is not a substitute for that registration. Review the current Riot TFT policy before distribution.
