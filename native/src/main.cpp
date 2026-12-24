@@ -383,6 +383,38 @@ int main(int, char**) {
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT) state.running = false;
             if (event.type == SDL_TEXTINPUT && state.search_active) state.search_query += event.text.text;
+            if (event.type == SDL_CONTROLLERBUTTONDOWN) {
+                SDL_Keycode translated = SDLK_UNKNOWN;
+                switch (event.cbutton.button) {
+                    case SDL_CONTROLLER_BUTTON_A: translated = SDLK_RETURN; break;
+                    case SDL_CONTROLLER_BUTTON_B: translated = SDLK_b; break;
+                    case SDL_CONTROLLER_BUTTON_X: translated = SDLK_f; break;
+                    case SDL_CONTROLLER_BUTTON_Y: translated = SDLK_SLASH; break;
+                    case SDL_CONTROLLER_BUTTON_DPAD_UP: translated = SDLK_UP; break;
+                    case SDL_CONTROLLER_BUTTON_DPAD_DOWN: translated = SDLK_DOWN; break;
+                    case SDL_CONTROLLER_BUTTON_DPAD_LEFT: translated = SDLK_LEFT; break;
+                    case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: translated = SDLK_RIGHT; break;
+                    case SDL_CONTROLLER_BUTTON_LEFTSHOULDER: translated = SDLK_q; break;
+                    case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: translated = SDLK_e; break;
+                    case SDL_CONTROLLER_BUTTON_START: translated = SDLK_ESCAPE; break;
+                    default: break;
+                }
+                if (translated != SDLK_UNKNOWN) {
+                    SDL_Event key_event{};
+                    key_event.type = SDL_KEYDOWN;
+                    key_event.key.keysym.sym = translated;
+                    SDL_PushEvent(&key_event);
+                }
+            }
+            if (event.type == SDL_FINGERDOWN && state.page != tft::Page::Home) {
+                const int x = static_cast<int>(event.tfinger.x * kWidth);
+                const int y = static_cast<int>(event.tfinger.y * kHeight);
+                if (x >= 42 && x < 432 && y >= 157 && y < 472) {
+                    const std::size_t row = static_cast<std::size_t>((y - 157) / 35);
+                    const auto entries = list_for(catalog, state);
+                    if (row < entries.size()) state.selected_index = row;
+                }
+            }
             if (event.type == SDL_KEYDOWN) {
                 const auto key = event.key.keysym.sym;
                 if (state.search_active && key == SDLK_BACKSPACE && !state.search_query.empty()) {
