@@ -12,6 +12,12 @@
 #include <vector>
 
 namespace {
+// vita-elf-create appends SCE import metadata to LOAD segment 0. Keep a small
+// referenced read-only pad so the segment does not end too close to the next
+// 64 KiB boundary (a known Vita ELF conversion edge case).
+[[gnu::used, gnu::section(".rodata.vita_padding")]]
+const volatile unsigned char kVitaElfPadding[32 * 1024] = {0x54};
+
 constexpr int kWidth = 960;
 constexpr int kHeight = 544;
 constexpr SDL_Color kBackground{15, 20, 32, 255};
@@ -353,6 +359,7 @@ tft::Page page_for_index(std::size_t index) {
 } // namespace
 
 int main(int, char**) {
+    if (kVitaElfPadding[0] != 0x54) return 1;
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) != 0) return 1;
     if (TTF_Init() != 0) { SDL_Quit(); return 1; }
 
