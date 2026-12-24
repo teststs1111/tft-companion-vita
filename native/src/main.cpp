@@ -1,5 +1,6 @@
 #include "tft/app_state.hpp"
 #include "tft/catalog.hpp"
+#include "tft/user_store.hpp"
 
 #include <SDL.h>
 #include <SDL_ttf.h>
@@ -276,6 +277,7 @@ int main(int, char**) {
     const tft::Catalog catalog = loaded_catalog.compositions.empty()
         ? tft::make_demo_catalog() : loaded_catalog;
     tft::AppState state;
+    tft::load_user_state(state);
     SDL_Event event{};
 
     while (state.running) {
@@ -308,11 +310,12 @@ int main(int, char**) {
                     if (key == SDLK_UP && !entries.empty()) state.selected_index = (state.selected_index + entries.size() - 1) % entries.size();
                     if (key == SDLK_DOWN && !entries.empty()) state.selected_index = (state.selected_index + 1) % entries.size();
                     const auto* comp = selected_composition(catalog, entries, state.selected_index);
-                    if (comp && key == SDLK_f) toggle_id(state.favorite_composition_ids, comp->id);
-                    if (comp && key == SDLK_c) toggle_id(state.compare_composition_ids, comp->id);
+                    if (comp && key == SDLK_f) { toggle_id(state.favorite_composition_ids, comp->id); tft::save_user_state(state); }
+                    if (comp && key == SDLK_c) { toggle_id(state.compare_composition_ids, comp->id); tft::save_user_state(state); }
                     if (key == SDLK_RETURN || key == SDLK_KP_ENTER) {
                         if (state.page == tft::Page::Compositions && comp)
                             toggle_id(state.favorite_composition_ids, comp->id);
+                            tft::save_user_state(state);
                     }
                 }
             }
@@ -339,6 +342,7 @@ int main(int, char**) {
         SDL_Delay(16);
     }
 
+    tft::save_user_state(state);
     clear_text_cache();
     for (auto& pair : gFonts) TTF_CloseFont(pair.second);
     gFonts.clear();
