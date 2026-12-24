@@ -228,6 +228,92 @@ void toggle_id(std::vector<std::string>& values, const std::string& id) {
     else values.erase(it);
 }
 
+
+const std::vector<std::string>& search_keys() {
+    static const std::vector<std::string> keys{
+        "ア","イ","ウ","エ","オ","カ","キ","ク","ケ","コ",
+        "サ","シ","ス","セ","ソ","タ","チ","ツ","テ","ト",
+        "ナ","ニ","ヌ","ネ","ノ","ハ","ヒ","フ","ヘ","ホ",
+        "マ","ミ","ム","メ","モ","ヤ","ユ","ヨ","ラ","リ",
+        "ル","レ","ロ","ワ","ヲ","ン","ー","゛","゜","小",
+        "削除","空白","全消","完了","","","","","",""
+    };
+    return keys;
+}
+
+std::string pop_last_utf8(std::string& value) {
+    if (value.empty()) return {};
+    std::size_t start = value.size() - 1;
+    while (start > 0 && (static_cast<unsigned char>(value[start]) & 0xC0) == 0x80) --start;
+    std::string last = value.substr(start);
+    value.erase(start);
+    return last;
+}
+
+void transform_last_kana(std::string& value, const std::vector<std::pair<std::string, std::string>>& table) {
+    if (value.empty()) return;
+    const std::size_t start = value.find_last_not_of("");
+    (void)start;
+    std::string last = pop_last_utf8(value);
+    for (const auto& pair : table) {
+        if (last == pair.first) {
+            value += pair.second;
+            return;
+        }
+    }
+    value += last;
+}
+
+void apply_search_key(tft::AppState& state, const std::string& key) {
+    if (key.empty()) return;
+    if (key == "削除") {
+        pop_last_utf8(state.search_query);
+    } else if (key == "空白") {
+        state.search_query += " ";
+    } else if (key == "全消") {
+        state.search_query.clear();
+    } else if (key == "完了") {
+        state.search_active = false;
+        SDL_StopTextInput();
+    } else if (key == "゛") {
+        static const std::vector<std::pair<std::string, std::string>> dakuten{
+            {"ウ","ヴ"},{"カ","ガ"},{"キ","ギ"},{"ク","グ"},{"ケ","ゲ"},{"コ","ゴ"},
+            {"サ","ザ"},{"シ","ジ"},{"ス","ズ"},{"セ","ゼ"},{"ソ","ゾ"},
+            {"タ","ダ"},{"チ","ヂ"},{"ツ","ヅ"},{"テ","デ"},{"ト","ド"},
+            {"ハ","バ"},{"ヒ","ビ"},{"フ","ブ"},{"ヘ","ベ"},{"ホ","ボ"}
+        };
+        transform_last_kana(state.search_query, dakuten);
+    } else if (key == "゜") {
+        static const std::vector<std::pair<std::string, std::string>> handakuten{
+            {"ハ","パ"},{"ヒ","ピ"},{"フ","プ"},{"ヘ","ペ"},{"ホ","ポ"}
+        };
+        transform_last_kana(state.search_query, handakuten);
+    } else if (key == "小") {
+        static const std::vector<std::pair<std::string, std::string>> small_kana{
+            {"ア","ァ"},{"イ","ィ"},{"ウ","ゥ"},{"エ","ェ"},{"オ","ォ"},
+            {"ツ","ッ"},{"ヤ","ャ"},{"ユ","ュ"},{"ヨ","ョ"},{"ワ","ヮ"}
+        };
+        transform_last_kana(state.search_query, small_kana);
+    } else {
+        state.search_query += key;
+    }
+}
+
+void draw_search_keyboard(SDL_Renderer* renderer, const tft::AppState& state) {
+    rect(renderer, 18, 300, 924, 222, SDL_Color{18,25,39,250});
+    const auto& keys = search_keys();
+    for (std::size_t i = 0; i < keys.size(); ++i) {
+        if (keys[i].empty()) continue;
+        const int row = static_cast<int>(i / 10);
+        const int column = static_cast<int>(i % 10);
+        const int x = 28 + column * 91;
+        const int y = 310 + row * 34;
+        rect(renderer, x, y, 85, 29,
+            i == state.search_key_index ? SDL_Color{67,111,157,255} : kCard);
+        drawText(renderer, x + 7, y + 5, keys[i], 15, kText);
+    }
+}
+
 void draw_header(SDL_Renderer* renderer, const tft::AppState& state, const tft::Catalog& data) {
     rect(renderer, 0, 0, kWidth, 82, kPanel);
     drawText(renderer, 26, 17, "TFT コンパニオン", 28, kText);
@@ -421,6 +507,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
     if (state.search_active) {
         rect(renderer, 230, 8, 500, 60, SDL_Color{45,62,87,255});
         drawText(renderer, 245, 20, "検索： " + state.search_query + "_", 21, kText);
+        draw_search_keyboard(renderer, state);
     }
 }
 
@@ -492,7 +579,17 @@ int main(int, char**) {
             if (event.type == SDL_FINGERDOWN && state.page != tft::Page::Home) {
                 const int x = static_cast<int>(event.tfinger.x * kWidth);
                 const int y = static_cast<int>(event.tfinger.y * kHeight);
-                if (x >= 42 && x < 432 && y >= 157 && y < 472) {
+                if (state.search_active) {
+                    if (x >= 28 && x < 938 && y >= 310 && y < 514) {
+                        const std::size_t row = static_cast<std::size_t>((y - 310) / 34);
+                        const std::size_t column = static_cast<std::size_t>((x - 28) / 91);
+                        const std::size_t index = row * 10 + column;
+                        if (index < search_keys().size()) {
+                            state.search_key_index = index;
+                            apply_search_key(state, search_keys()[index]);
+                        }
+                    }
+                } else if (x >= 42 && x < 432 && y >= 157 && y < 472) {
                     const std::size_t row = static_cast<std::size_t>((y - 157) / 35);
                     const std::size_t first_visible = state.selected_index >= 9 ? state.selected_index - 8 : 0;
                     const auto entries = list_for(catalog, state);
@@ -501,16 +598,29 @@ int main(int, char**) {
             }
             if (event.type == SDL_KEYDOWN) {
                 const auto key = event.key.keysym.sym;
-                if (state.search_active && key == SDLK_BACKSPACE && !state.search_query.empty()) {
-                    state.search_query.pop_back();
+                if (state.search_active) {
+                    if (key == SDLK_BACKSPACE) {
+                        pop_last_utf8(state.search_query);
+                    } else if (key == SDLK_ESCAPE || key == SDLK_b) {
+                        state.search_active = false;
+                        SDL_StopTextInput();
+                    } else if (key == SDLK_LEFT) {
+                        state.search_key_index = (state.search_key_index + 59) % 60;
+                    } else if (key == SDLK_RIGHT) {
+                        state.search_key_index = (state.search_key_index + 1) % 60;
+                    } else if (key == SDLK_UP) {
+                        state.search_key_index = (state.search_key_index + 50) % 60;
+                    } else if (key == SDLK_DOWN) {
+                        state.search_key_index = (state.search_key_index + 10) % 60;
+                    } else if (key == SDLK_RETURN || key == SDLK_KP_ENTER) {
+                        apply_search_key(state, search_keys()[state.search_key_index]);
+                    }
                 } else if (key == SDLK_ESCAPE || key == SDLK_b) {
-                    if (state.search_active) {
-                        state.search_active = false; SDL_StopTextInput(); state.search_query.clear();
-                    } else if (state.page != tft::Page::Home) {
+                    if (state.page != tft::Page::Home) {
                         state.page = tft::Page::Home; state.selected_index = 0;
                     } else state.running = false;
                 } else if (key == SDLK_SLASH) {
-                    state.search_active = true; state.search_query.clear(); SDL_StartTextInput();
+                    state.search_active = true; state.search_query.clear(); state.search_key_index = 0; SDL_StartTextInput();
                 } else if (state.page == tft::Page::Home) {
                     if (key == SDLK_LEFT) state.selected_index = (state.selected_index + 6) % 7;
                     if (key == SDLK_RIGHT) state.selected_index = (state.selected_index + 1) % 7;
