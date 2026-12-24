@@ -441,20 +441,56 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             } else {
                 const auto* comp = selected_composition(data, entries, state.selected_index);
                 if (comp) {
-                    drawText(renderer, 492, y, "キャリー： " + comp->carry, 16, kMuted); y += 25;
-                    drawText(renderer, 492, y, "特性： " + join_names(data, comp->traits, 1), 15, kMuted); y += 25;
-                    for (const auto& unit : comp->units) {
-                        const auto* champion = champion_by_id(data, unit.champion_id);
-                        const std::string name = champion ? champion->name : unit.champion_id;
-                        drawText(renderer, 492, y, unit.role + "： " + name, 14, kMuted); y += 22;
-                        if (!unit.item_ids.empty()) {
-                            drawText(renderer, 510, y, "装備： " + join_names(data, unit.item_ids, 0), 13, kMuted); y += 20;
+                    drawText(renderer, 492, y, "キャリー： " + comp->carry, 15, kMuted); y += 23;
+                    drawText(renderer, 492, y, "特性： " + join_names(data, comp->traits, 1), 13, kMuted);
+                    drawText(renderer, 492, 242, "最終盤面（7×4）", 14, kAccent);
+                    constexpr int board_x = 492, board_y = 264, cell_w = 60, cell_h = 37;
+                    for (int row = 0; row < 4; ++row) {
+                        for (int column = 0; column < 7; ++column) {
+                            rect(renderer, board_x + column * cell_w, board_y + row * cell_h,
+                                 cell_w - 3, cell_h - 3, SDL_Color{24, 33, 49, 255});
                         }
                     }
-                    drawText(renderer, 492, y, "平均順位 " + std::to_string(comp->statistics.average_placement) +
-                        " / TOP4 " + std::to_string(static_cast<int>(comp->statistics.top_four_rate * 100)) + "%", 14, kMuted); y += 23;
-                    drawText(renderer, 492, y, "試合数 " + std::to_string(comp->statistics.sample_size), 14, kMuted);
-                    drawText(renderer, 492, 415, "※ 画面確認用の仮データです", 14, kWarning);
+                    for (std::size_t i = 0; i < comp->units.size(); ++i) {
+                        const auto& unit = comp->units[i];
+                        const int column = unit.board_x >= 0 && unit.board_x < 7
+                            ? unit.board_x : static_cast<int>(i % 7);
+                        const int row = unit.board_y >= 0 && unit.board_y < 4
+                            ? unit.board_y : static_cast<int>((i / 7) % 4);
+                        const auto* champion = champion_by_id(data, unit.champion_id);
+                        const std::string name = champion ? champion->name : unit.champion_id;
+                        const int px = board_x + column * cell_w + 3;
+                        const int py = board_y + row * cell_h + 3;
+                        rect(renderer, px, py, cell_w - 9, cell_h - 9, SDL_Color{54, 77, 105, 255});
+                        drawText(renderer, px + 3, py + 3, name, 10, kText);
+                        if (!unit.item_ids.empty())
+                            drawText(renderer, px + 3, py + 16, "装備 " + std::to_string(unit.item_ids.size()), 9, kAccent);
+                    }
+                    if (!comp->level_progression.empty()) {
+                        drawText(renderer, 492, 418, "レベル別進行", 13, kAccent);
+                        int px = 492;
+                        for (const auto& level : comp->level_progression) {
+                            const std::string label = "Lv" + std::to_string(level.level) +
+                                "：" + std::to_string(level.champion_ids.size()) + "体";
+                            drawText(renderer, px, 440, label, 12, kMuted);
+                            px += 105;
+                            if (px > 820) break;
+                        }
+                    } else {
+                        drawText(renderer, 492, 418, "レベル別進行：データ未収録", 12, kMuted);
+                    }
+                    const auto& stats = comp->statistics;
+                    if (stats.sample_size > 0) {
+                        drawText(renderer, 492, 465, "平均 " + std::to_string(stats.average_placement) +
+                            " / TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) +
+                            "% / 試合 " + std::to_string(stats.sample_size), 12, kMuted);
+                        drawText(renderer, 492, 485, stats.patch + " / " + stats.rank_filter +
+                            " / " + stats.region, 10, kMuted);
+                    } else {
+                        drawText(renderer, 492, 465, "統計データ未収録", 12, kMuted);
+                    }
+                    if (stats.set_id == "DEMO" || stats.patch == "DEMO")
+                        drawText(renderer, 492, 505, "※ 画面確認用の仮データです", 11, kWarning);
                 }
             }
         } else if (state.page == tft::Page::Items) {
