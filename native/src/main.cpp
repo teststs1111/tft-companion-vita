@@ -349,6 +349,54 @@ void draw_header(SDL_Renderer* renderer, const tft::AppState& state, const tft::
     rect(renderer, 0, 82, kWidth, 3, kAccent);
 }
 
+bool catalog_has_required_data(const tft::Catalog& data) {
+    if (data.set_id.empty() || data.champions.empty() || data.traits.empty() ||
+        data.items.empty() || data.augments.empty()) return false;
+
+    const auto has_item = [&](const std::string& id) {
+        return std::any_of(data.items.begin(), data.items.end(),
+            [&](const tft::Item& value) { return value.id == id; });
+    };
+    const auto has_trait = [&](const std::string& id) {
+        return std::any_of(data.traits.begin(), data.traits.end(),
+            [&](const tft::Trait& value) { return value.id == id; });
+    };
+    const auto has_champion = [&](const std::string& id) {
+        return std::any_of(data.champions.begin(), data.champions.end(),
+            [&](const tft::Champion& value) { return value.id == id; });
+    };
+    const auto has_augment = [&](const std::string& id) {
+        return std::any_of(data.augments.begin(), data.augments.end(),
+            [&](const tft::Augment& value) { return value.id == id; });
+    };
+
+    for (const auto& item : data.items)
+        for (const auto& component : item.components)
+            if (!has_item(component)) return false;
+    for (const auto& champion : data.champions) {
+        for (const auto& trait : champion.traits)
+            if (!has_trait(trait)) return false;
+        for (const auto& item : champion.recommended_items)
+            if (!has_item(item)) return false;
+    }
+    for (const auto& comp : data.compositions) {
+        for (const auto& trait : comp.traits)
+            if (!has_trait(trait)) return false;
+        for (const auto& unit : comp.units) {
+            if (!has_champion(unit.champion_id)) return false;
+            for (const auto& item : unit.item_ids)
+                if (!has_item(item)) return false;
+        }
+        for (const auto& level : comp.level_progression)
+            for (const auto& champion : level.champion_ids)
+                if (!has_champion(champion)) return false;
+    }
+    for (const auto& synergy : data.synergies)
+        if (!composition_by_id(data, synergy.composition_id) ||
+            !has_augment(synergy.augment_id)) return false;
+    return true;
+}
+
 std::string user_catalog_path() {
     char* base = SDL_GetPrefPath("TFTCompanion", "TFTCompanion");
     if (!base) return {};
@@ -362,10 +410,7 @@ tft::Catalog load_preferred_catalog(bool& using_user_data) {
     const std::string writable_path = user_catalog_path();
     if (!writable_path.empty()) {
         tft::Catalog user_catalog = tft::load_catalog_file(writable_path);
-        const bool usable = !user_catalog.set_id.empty() &&
-            (!user_catalog.champions.empty() || !user_catalog.traits.empty() ||
-             !user_catalog.items.empty() || !user_catalog.augments.empty());
-        if (usable) {
+        if (catalog_has_required_data(user_catalog)) {
             using_user_data = true;
             return user_catalog;
         }
