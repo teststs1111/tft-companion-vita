@@ -160,7 +160,17 @@ std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState&
                 state.compare_composition_ids.end(), comp.id) != state.compare_composition_ids.end();
             if (state.page == tft::Page::Favorites && !favorite) continue;
             if (state.page == tft::Page::Compare && !compared) continue;
-            if (matches(comp.name) || matches(comp.carry) || matches(comp.summary) || matches(comp.id) || matches(join_names(data, comp.traits, 1))) result.push_back(comp.name);
+            bool trait_match = false;
+            for (const auto& trait_id : comp.traits) {
+                const auto found = std::find_if(data.traits.begin(), data.traits.end(),
+                    [&](const tft::Trait& trait) { return trait.id == trait_id; });
+                if (found != data.traits.end() && matches(found->name)) {
+                    trait_match = true;
+                    break;
+                }
+            }
+            if (matches(comp.name) || matches(comp.carry) || matches(comp.summary) ||
+                matches(comp.id) || trait_match) result.push_back(comp.name);
         }
     } else if (state.page == tft::Page::Items) {
         for (const auto& item : data.items)
