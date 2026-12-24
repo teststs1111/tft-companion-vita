@@ -657,7 +657,8 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                         rect(renderer, px, py, cell_w - 9, cell_h - 9, SDL_Color{54, 77, 105, 255});
                         drawText(renderer, px + 3, py + 3, name, 10, kText);
                         if (!unit.item_ids.empty())
-                            drawText(renderer, px + 3, py + 16, "装備 " + std::to_string(unit.item_ids.size()), 9, kAccent);
+                            drawTextWrapped(renderer, px + 3, py + 15,
+                                join_names(data, unit.item_ids, 0), cell_w - 14, 8, kAccent, 2);
                     }
                     if (!comp->level_progression.empty()) {
                         drawText(renderer, 492, 418, "レベル別進行", 13, kAccent);
