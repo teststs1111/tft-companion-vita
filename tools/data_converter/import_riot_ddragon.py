@@ -33,6 +33,33 @@ def entries(payload: dict[str, Any], label: str) -> list[tuple[str, dict[str, An
     return [(str(key), value) for key, value in data.items() if isinstance(value, dict)]
 
 
+def reference_ids(values: Any) -> list[str]:
+    """Extract stable IDs from string or object references without guessing names."""
+    if not isinstance(values, list):
+        return []
+    result = []
+    for value in values:
+        candidate = value
+        if isinstance(value, dict):
+            candidate = value.get("id") or value.get("apiName") or value.get("api_name")
+        if isinstance(candidate, str) and candidate.strip():
+            result.append(candidate.strip())
+    return list(dict.fromkeys(result))
+
+
+def description_text(value: dict[str, Any], *keys: str) -> str:
+    for key in keys:
+        candidate = value.get(key)
+        if isinstance(candidate, str) and candidate.strip():
+            return candidate.strip()
+        if isinstance(candidate, dict):
+            for nested_key in ("desc", "description", "name"):
+                nested = candidate.get(nested_key)
+                if isinstance(nested, str) and nested.strip():
+                    return nested.strip()
+    return ""
+
+
 def fetch_bundle(version: str, locale: str) -> dict[str, dict[str, Any]]:
     result = {}
     for key, filename in (
@@ -67,7 +94,7 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
             "name": name,
             "cost": int(cost) if isinstance(cost, (int, float)) else 0,
             "ability": str(ability_text),
-            "traits": [str(trait) for trait in (value.get("traits") or []) if isinstance(trait, str) and trait],
+            "traits": reference_ids(value.get("traits")),
             "recommended_items": [],
         })
 
@@ -95,8 +122,8 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
             items.append({
                 "id": item_id,
                 "name": name,
-                "description": str(value.get("description") or ""),
-                "components": [str(component) for component in (value.get("from") or value.get("components") or []) if isinstance(component, str) and component],
+                "description": description_text(value, "description", "desc"),
+                "components": reference_ids(value.get("from") or value.get("components") or value.get("composition")),
             })
 
     augments = []
@@ -107,8 +134,8 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
             augments.append({
                 "id": augment_id,
                 "name": name,
-                "description": str(value.get("description") or ""),
-                "tier": str(value.get("tier") or value.get("rarity") or ""),
+                "description": description_text(value, "description", "desc"),
+                "tier": str(value.get("tier") or value.get("rarity") or value.get("tierName") or ""),
                 "statistics_allowed": False,
             })
 
