@@ -70,6 +70,18 @@ jobs:
           curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt" -o assets/fonts/OFL.txt
           curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp" -o third_party/nlohmann/json.hpp
 
+      - name: Generate TFT branding assets
+        run: |
+          apt-get update -qq
+          apt-get install -y python3-pil fonts-dejavu-core pngquant
+          mkdir -p assets/tft
+          curl -fL --retry 3 --retry-delay 2 "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d63adacd93e313c1e61bbeb2eb37d8c4ca85848d-1920x1080.jpg?accountingTag=TFT%3Fw%3D1200&crop=center&fit=crop&fm=jpg&h=1080&w=1920" -o assets/tft/riot-tft-brand.jpg
+          python3 tools/create_brand_assets.py
+          test -s assets/tft/splash.bmp
+          test -s assets/tft/icon0.png
+          test -s assets/tft/pic0.png
+          test -s assets/tft/startup.png
+
       - name: Configure
         run: >-
           cmake -S . -B build
