@@ -731,6 +731,28 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     breakpoints += std::to_string(trait_it->breakpoints[i]);
                 }
                 drawText(renderer, 492, y, breakpoints, 16, kMuted);
+                y += 30;
+                std::vector<std::string> related_champions;
+                for (const auto& champion : data.champions) {
+                    if (std::find(champion.traits.begin(), champion.traits.end(), trait_it->id) !=
+                        champion.traits.end())
+                        related_champions.push_back(champion.name);
+                }
+                drawText(renderer, 492, y, "この特性を持つチャンピオン", 14, kAccent);
+                y += 23;
+                if (related_champions.empty()) {
+                    drawText(renderer, 492, y, "関連情報未収録", 13, kMuted);
+                } else {
+                    std::string names;
+                    for (std::size_t i = 0; i < related_champions.size() && i < 12; ++i) {
+                        if (!names.empty()) names += "、";
+                        names += related_champions[i];
+                    }
+                    drawTextWrapped(renderer, 492, y, names, 420, 13, kMuted, 3);
+                    if (related_champions.size() > 12)
+                        drawText(renderer, 492, y + 54, "ほか " +
+                            std::to_string(related_champions.size() - 12) + "体", 12, kMuted);
+                }
             }
         }
     }
