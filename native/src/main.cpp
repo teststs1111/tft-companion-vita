@@ -37,6 +37,25 @@ struct CachedText {
 };
 std::map<int, TTF_Font*> gFonts;
 std::map<std::string, CachedText> gTextCache;
+std::map<SDL_JoystickID, SDL_GameController*> gControllers;
+
+void open_controller(int device_index) {
+    if (!SDL_IsGameController(device_index)) return;
+    SDL_GameController* controller = SDL_GameControllerOpen(device_index);
+    if (!controller) return;
+    SDL_Joystick* joystick = SDL_GameControllerGetJoystick(controller);
+    const SDL_JoystickID instance_id = SDL_JoystickInstanceID(joystick);
+    const auto existing = gControllers.find(instance_id);
+    if (existing != gControllers.end()) SDL_GameControllerClose(existing->second);
+    gControllers[instance_id] = controller;
+}
+
+void close_controller(SDL_JoystickID instance_id) {
+    const auto found = gControllers.find(instance_id);
+    if (found == gControllers.end()) return;
+    SDL_GameControllerClose(found->second);
+    gControllers.erase(found);
+}
 
 TTF_Font* font_for(int size) {
     const auto found = gFonts.find(size);
@@ -355,7 +374,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
         }
         drawText(renderer, x + 28, y + 34, labels[static_cast<std::size_t>(i)], 23, kText);
     }
-    drawText(renderer, 32, 500, "十字キーで選択  ○決定  ×戻る  SELECTで終了", 16, kMuted);
+    drawText(renderer, 32, 500, "十字キー：選択   ○：決定   ×：戻る   START：戻る", 16, kMuted);
 }
 
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
@@ -514,7 +533,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
     }
 
     drawText(renderer, 492, 466, "並び順： " + sort_label(state.sort_mode) + "  Q/Eで変更", 15, kAccent);
-    drawText(renderer, 35, 510, "↑↓ 選択   F お気に入り   C 比較   / 検索   ×戻る", 16, kMuted);
+    drawText(renderer, 35, 510, "↑↓：選択   □：お気に入り   △：比較   SELECT：検索   ×：戻る", 16, kMuted);
     if (state.search_active) {
         rect(renderer, 230, 8, 500, 60, SDL_Color{45,62,87,255});
         drawText(renderer, 245, 20, "検索： " + state.search_query + "_", 21, kText);
@@ -538,7 +557,9 @@ tft::Page page_for_index(std::size_t index) {
 
 int main(int, char**) {
     if (kVitaElfPadding[0] != 0x54) return 1;
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) != 0) return 1;
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) != 0) return 1;
+    SDL_GameControllerEventState(SDL_ENABLE);
+    for (int i = 0; i < SDL_NumJoysticks(); ++i) open_controller(i);
     if (TTF_Init() != 0) { SDL_Quit(); return 1; }
 
     SDL_Window* window = SDL_CreateWindow("TFT Companion", SDL_WINDOWPOS_CENTERED,
@@ -569,6 +590,8 @@ int main(int, char**) {
     while (state.running) {
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_QUIT) state.running = false;
+            if (event.type == SDL_CONTROLLERDEVICEADDED) open_controller(event.cdevice.which);
+            if (event.type == SDL_CONTROLLERDEVICEREMOVED) close_controller(event.cdevice.which);
             if (event.type == SDL_TEXTINPUT && state.search_active) state.search_query += event.text.text;
             if (event.type == SDL_CONTROLLERBUTTONDOWN) {
                 SDL_Keycode translated = SDLK_UNKNOWN;
@@ -697,6 +720,8 @@ int main(int, char**) {
 
     tft::save_user_state(state);
     clear_text_cache();
+    for (auto& controller : gControllers) SDL_GameControllerClose(controller.second);
+    gControllers.clear();
     if (gSplashTexture) SDL_DestroyTexture(gSplashTexture);
     gSplashTexture = nullptr;
     for (auto& pair : gFonts) TTF_CloseFont(pair.second);
