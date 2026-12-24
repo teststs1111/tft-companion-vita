@@ -1,61 +1,4512 @@
 {
   "schema_version": 1,
-  "set_id": "DEMO",
-  "patch": "DEMO",
+  "set_id": "SET19",
+  "patch": "16.24.1",
   "locale": "ja_JP",
-  "generated_at": "not-real-data",
-  "source_attribution": "Illustrative UI sample only; not official TFT data.",
+  "generated_at": "2026-12-24T10:54:17+00:00",
+  "source_attribution": "Static game data: Riot Games Data Dragon. No composition statistics included.",
   "items": [
-    {"id":"item_bfsword","name":"B.F.ソード","description":"素材アイテム（仮データ）","components":[]},
-    {"id":"item_recurve","name":"リカーブボウ","description":"素材アイテム（仮データ）","components":[]},
-    {"id":"item_rod","name":"ムダニデカイロッド","description":"素材アイテム（仮データ）","components":[]},
-    {"id":"item_ie","name":"インフィニティ エッジ","description":"クリティカル関連アイテム（仮データ）","components":["item_bfsword","item_bfsword"]},
-    {"id":"item_rageblade","name":"グインソー レイジブレード","description":"攻撃速度関連アイテム（仮データ）","components":["item_recurve","item_rod"]},
-    {"id":"item_giant_slayer","name":"ジャイアント スレイヤー","description":"耐久力の高い敵へのダメージ（仮データ）","components":["item_bfsword","item_recurve"]}
-  ],
-  "traits": [
-    {"id":"trait_demo_frontline","name":"前衛","description":"耐久力を重視した特性（仮データ）","breakpoints":[2,4,6]},
-    {"id":"trait_demo_carry","name":"マークスマン","description":"火力を重視した特性（仮データ）","breakpoints":[2,4,6]}
-  ],
-  "champions": [
-    {"id":"champion_demo_1","name":"デモキャリー","cost":4,"ability":"遠距離攻撃スキル（仮データ）","traits":["trait_demo_carry"],"recommended_items":["item_ie","item_rageblade"]},
-    {"id":"champion_demo_2","name":"デモタンク","cost":3,"ability":"防御系スキル（仮データ）","traits":["trait_demo_frontline"],"recommended_items":["item_giant_slayer"]},
-    {"id":"champion_demo_3","name":"デモサポート","cost":2,"ability":"補助系スキル（仮データ）","traits":["trait_demo_carry"],"recommended_items":["item_rageblade"]}
-  ],
-  "augments": [
-    {"id":"augment_demo_1","name":"戦闘強化（サンプル）","description":"戦闘向けのボーナスを獲得する（仮説明）。","tier":"ゴールド","statistics_allowed":true,"statistics":{"average_placement":4.2,"top_four_rate":0.54,"first_rate":0.12,"pick_rate":0.065,"sample_size":12000,"set_id":"DEMO","patch":"DEMO","rank_filter":"全ランク","region":"全地域","source":"画面確認用の仮データ","updated_at":"実データではありません"}},
-    {"id":"augment_demo_2","name":"成長促進（サンプル）","description":"進行を助けるボーナスを獲得する（仮説明）。","tier":"シルバー","statistics_allowed":true},
-    {"id":"augment_demo_3","name":"プリズマティックの王冠（サンプル）","description":"チーム全体に強力なボーナスを獲得する（仮説明）。","tier":"プリズマティック","statistics_allowed":true}
-  ],
-  "compositions": [
     {
-      "id":"composition_demo",
-      "name":"デモ構成（仮）",
-      "carry":"デモキャリー",
-      "summary":"画面遷移とレイアウト確認専用の仮構成です。",
-      "units":[
-        {"champion_id":"champion_demo_1","item_ids":["item_ie","item_rageblade"],"role":"キャリー"},
-        {"champion_id":"champion_demo_2","item_ids":["item_giant_slayer"],"role":"メインタンク"},
-        {"champion_id":"champion_demo_3","item_ids":[],"role":"サポート"}
-      ],
-      "traits":["trait_demo_carry","trait_demo_frontline"],
-      "statistics":{
-        "average_placement":4.2,
-        "top_four_rate":0.54,
-        "first_rate":0.12,
-        "pick_rate":0.065,
-        "sample_size":12000,
-        "set_id":"DEMO",
-        "patch":"DEMO",
-        "rank_filter":"全ランク",
-        "region":"全地域",
-        "source":"画面確認用の仮データ",
-        "updated_at":"実データではありません"
-      }
+      "id": "DA_AdaptiveHelm",
+      "name": "アダプティブ ヘルム",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_AdaptiveHelm_Radiant",
+      "name": "レディアント アダプティブ ヘルム",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Arcanist19_Emblem",
+      "name": "アルカニストの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ArchangelsStaff",
+      "name": "アークエンジェル スタッフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ArchangelsStaffRadiant",
+      "name": "レディアント アークエンジェル スタッフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_AegisOfDawn",
+      "name": "夜明けの加護",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_AegisOfDusk",
+      "name": "夕闇の加護",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_BlightingJewel",
+      "name": "枯死の宝石",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_CappaJuice",
+      "name": "帽子ジュース",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_Dawncore",
+      "name": "ドーンコア",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_DeathsDefiance",
+      "name": "デス ディファイアンス",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_EternalPact",
+      "name": "不滅の協定",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_Fishbones",
+      "name": "フィッシュボーン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_ForbiddenIdol",
+      "name": "フォビドゥン アイドル",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_GamblersBlade",
+      "name": "ギャンブラーの剣",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_GoldCollector",
+      "name": "ゴールド コレクター",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_HellfireHatchet",
+      "name": "獄炎のハチェット",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_HorizonFocus",
+      "name": "ホライゾン フォーカス",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_Hullcrusher",
+      "name": "ハルクラッシャー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_InfinityForce",
+      "name": "インフィニティ フォース",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_LichBane",
+      "name": "リッチ ベイン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_LightshieldCrest",
+      "name": "ライトシールドのクレスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_LudensTempest",
+      "name": "ルーデン テンペスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_Manazane",
+      "name": "マナザネ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_Mittens",
+      "name": "ミトン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_MogulsMail",
+      "name": "モーグル メイル",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_NavoriFlickerblade",
+      "name": "フリッカーブレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_RapidFireCannon",
+      "name": "ラピッド ファイアキャノン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_SeekersArmguard",
+      "name": "シーカー アームガード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_SilvermereDawn",
+      "name": "シルバーミアの夜明け",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_StatikkShiv",
+      "name": "スタティック シヴ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_TheIndomitable",
+      "name": "不屈",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_TitanicHydra",
+      "name": "タイタン ハイドラ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_VoidGauntlet",
+      "name": "ヴォイド ガントレット",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_WitsEnd",
+      "name": "ウィッツ エンド",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Artifact_ZhonyasParadox",
+      "name": "ゾーニャの遡時計",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Bard19_UniqueItem",
+      "name": "バードの旅人の角笛",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Bloodthirster",
+      "name": "ブラッドサースター",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_BloodthirsterRadiant",
+      "name": "レディアント ブラッドサースター",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_BlueBuff",
+      "name": "ブルーバフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_BlueBuffRadiant",
+      "name": "レディアント ブルーバフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Bodyguard19_Emblem",
+      "name": "ボディーガードの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_BrambleVest",
+      "name": "ブランブル ベスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_BrambleVestRadiant",
+      "name": "レディアント ブランブル ベスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ChaliceOfPower",
+      "name": "力の聖杯",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Choreographer19_Emblem",
+      "name": "コレオグラファーの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_BFSword",
+      "name": "B.F.ソード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_ChainVest",
+      "name": "チェイン ベスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_FryingPan",
+      "name": "フライパン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_GiantsBelt",
+      "name": "ジャイアント ベルト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_NeedlesslyLargeRod",
+      "name": "ムダニ デカイ ロッド",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_NegatronCloak",
+      "name": "ネガトロン クローク",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_RecurveBow",
+      "name": "リカーブ ボウ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_SparringGloves",
+      "name": "スパーリング グローブ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_Spatula",
+      "name": "へら",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Component_TearOfTheGoddess",
+      "name": "女神の涙",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Consumable_ChampionDuplicator",
+      "name": "チャンピオン複製器",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Consumable_GoldenItemRemover",
+      "name": "黄金のアイテム除去装置",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Consumable_ItemRemover",
+      "name": "アイテム除去装置",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Consumable_LesserChampionDuplicator",
+      "name": "小型チャンピオン複製器",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Crownguard",
+      "name": "クラウンガード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_CrownguardRadiant",
+      "name": "レディアント クラウンガード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Deathblade",
+      "name": "デスブレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_DeathbladeRadiant",
+      "name": "レディアント デスブレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_DemonVision19_Emblem",
+      "name": "ロックの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_DragonsClaw",
+      "name": "ドラゴン クロウ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_DragonsClawRadiant",
+      "name": "レディアント ドラゴン クロウ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_EdgeOfNight",
+      "name": "ナイト エッジ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_EdgeOfNightRadiant",
+      "name": "レディアント ナイト エッジ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Evenshroud",
+      "name": "イーブンシュラウド",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_EvenshroudRadiant",
+      "name": "レディアント イーブンシュラウド",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Frontman19_Emblem",
+      "name": "フロントマンの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_GargoyleStoneplate",
+      "name": "ガーゴイル ストーンプレート",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_GargoyleStoneplate_Radiant",
+      "name": "レディアント ガーゴイル ストーンプレート",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_GiantSlayer",
+      "name": "ジャイアント スレイヤー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_GiantSlayer_Radiant",
+      "name": "レディアント ジャイアント スレイヤー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_GuinsoosRageblade",
+      "name": "グインソー レイジブレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_GuinsoosRagebladeRadiant",
+      "name": "レディアント グインソー レイジブレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_HandOfJustice",
+      "name": "ハンド オブ ジャスティス",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_HandOfJusticeRadiant",
+      "name": "レディアント ハンド オブ ジャスティス",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Heartsteel19_Emblem",
+      "name": "Heartsteelの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Heartsteel19_PrismaticQuestItem",
+      "name": "Heartsteel プリズムクエスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Heavenscale19_DangerousItem",
+      "name": "野獣の書",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Heavenscale19_HeavenlyPrayer",
+      "name": "天の祈りの書",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_HextechGunblade",
+      "name": "ヘクステック ガンブレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_HextechGunbladeRadiant",
+      "name": "レディアント ヘクステック ガンブレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Hitmaker19_Emblem",
+      "name": "ヒットメーカーの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IllBeats19_Emblem",
+      "name": "ILLBEATSの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_InfinityEdge",
+      "name": "インフィニティ エッジ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_InfinityEdgeRadiant",
+      "name": "レディアント インフィニティ エッジ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark",
+      "name": "アイオニック スパーク",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_Emblem",
+      "name": "Ionic Sparkの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_GreaterEncore",
+      "name": "アンコール",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_LargeAPConsumable",
+      "name": "ヘックスミックス(大)",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_LargeASConsumable",
+      "name": "シャークチップス(大)",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_LargeCritConsumable",
+      "name": "ニャリトスの袋(大)",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_LargeHPConsumable",
+      "name": "細切りセロリ(大)",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_LesserEncore",
+      "name": "小さなアンコール",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_PrismaticQuestItem",
+      "name": "「Ionic Spark」のプリズムクエスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_SmallADConsumable",
+      "name": "恐れ知らずのチャーム",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_SmallAPConsumable",
+      "name": "情熱のチャーム",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_SmallASConsumable",
+      "name": "元気いっぱいのチャーム",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_SmallCritConsumable",
+      "name": "ラッキーチャーム",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSpark19_SmallHPConsumable",
+      "name": "喜びのチャーム",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_IonicSparkRadiant",
+      "name": "レディアント アイオニック スパーク",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Item_Artifact_TalismanOfAscension",
+      "name": "超越のタリスマン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Jazz19_Emblem",
+      "name": "ジャズの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_JeweledGauntlet",
+      "name": "ジュエル ガントレット",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_JeweledGauntletRadiant",
+      "name": "レディアント ジュエル ガントレット",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Juggernaut19_Emblem",
+      "name": "ジャガーノートの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_KDA19_Emblem",
+      "name": "K/DAの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_KDA19_PrismaticQuestItem",
+      "name": "KDA プリズムクエスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_KrakensFury",
+      "name": "クラーケンの怒り",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_KrakensFury_Radiant",
+      "name": "レディアント クラーケンの怒り",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_LastWhisper",
+      "name": "ラスト ウィスパー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_LastWhisperRadiant",
+      "name": "レディアント ラスト ウィスパー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_LuckyItemChest",
+      "name": "幸運のアイテムチェスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_MasterworkUpgrade",
+      "name": "マスターワーク アップグレード",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Morellonomicon",
+      "name": "モレロノミコン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_MorellonomiconRadiant",
+      "name": "レディアント モレロノミコン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Mosher19_Emblem",
+      "name": "スレイヤーの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_NashorsTooth",
+      "name": "ナッシャー トゥース",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_NashorsToothRadiant",
+      "name": "レディアント ナッシャー トゥース",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Oceansong19_Emblem",
+      "name": "ビーチポップの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Pentakill19_Emblem",
+      "name": "Pentakillの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Pentakill19_PrismaticQuestItem",
+      "name": "Pentakill プリズムクエスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ProtectorsVow",
+      "name": "プロテクターの誓い",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ProtectorsVowRadiant",
+      "name": "レディアント プロテクターの誓い",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Quicksilver",
+      "name": "クイックシルバー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_QuicksilverRadiant",
+      "name": "レディアント クイックシルバー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_RabadonsDeathcap",
+      "name": "ラバドン デスキャップ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_RabadonsDeathcap_Radiant",
+      "name": "レディアント ラバドン デスキャップ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_RadiantLuckyItemChest",
+      "name": "レディアント 幸運のアイテムチェスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_RanduinsOmen",
+      "name": "ランデュイン オーメン",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_RedBuff",
+      "name": "レッドバフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_RedBuffRadiant",
+      "name": "レディアント レッドバフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Reforger",
+      "name": "再合成装置",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Renegade19_Emblem",
+      "name": "反逆者の紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ScissorSalvager",
+      "name": "サルベージャー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SpearOfShojin",
+      "name": "ショウジンの矛",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SpearOfShojinRadiant",
+      "name": "レディアント ショウジンの矛",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SpiritVisage",
+      "name": "スピリット ビサージュ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SpiritVisage_Radiant",
+      "name": "レディアント スピリット ビサージュ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SteadfastHeart",
+      "name": "揺るがぬ心",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SteadfastHeartRadiant",
+      "name": "レディアント 揺るがぬ心",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SteraksGage",
+      "name": "ステラックの篭手",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SteraksGageRadiant",
+      "name": "レディアント ステラックの篭手",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_StrikersFlail",
+      "name": "ストライカー フレイル",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_StrikersFlailRadiant",
+      "name": "レディアント ストライカー フレイル",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SunfireCape",
+      "name": "サンファイア ケープ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_SunfireCape_Radiant",
+      "name": "レディアント サンファイア ケープ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Swiftstriker19_Emblem",
+      "name": "早業の紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_TacticiansCape",
+      "name": "タクティシャンのケープ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_TacticiansCrown",
+      "name": "タクティシャンの王冠",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_TacticiansShield",
+      "name": "タクティシャンの盾",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ThiefsGloves",
+      "name": "盗賊のグローブ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ThiefsGlovesRadiant",
+      "name": "レディアント 盗賊のグローブ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_TitansResolve",
+      "name": "巨人の誓い",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_TitansResolve_Radiant",
+      "name": "レディアント 巨人の誓い",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_TrueDamage19_Emblem",
+      "name": "True Damageの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_TrueDamage19_PrismaticQuestItem",
+      "name": "True Damage プリズム クエスト",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_Virtuosos19_Emblem",
+      "name": "クラシックの紋章",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_VoidStaff",
+      "name": "ヴォイド スタッフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_VoidStaffRadiant",
+      "name": "レディアント ヴォイド スタッフ",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_WarmogsArmor",
+      "name": "ワーモグ アーマー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_WarmogsArmorRadiant",
+      "name": "レディアント ワーモグ アーマー",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ZekesHerald",
+      "name": "ジークの使者",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "DA_ZZRotPortal",
+      "name": "ジ＝ロット ポータル",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "TFT_Consumable_ChampionDuplicator_I",
+      "name": "小さなチャンピオン複製器",
+      "description": "",
+      "components": []
+    },
+    {
+      "id": "TFT_Emblem_CHANGEME",
+      "name": "プロディジーの紋章",
+      "description": "",
+      "components": []
     }
   ],
-  "synergies": [
-    {"composition_id":"composition_demo","augment_id":"augment_demo_1","average_placement":4.05,"top_four_rate":0.58,"sample_size":1500,"patch":"DEMO","rank_filter":"全ランク","source":"画面確認用の仮データ"},
-    {"composition_id":"composition_demo","augment_id":"augment_demo_2","average_placement":4.35,"top_four_rate":0.52,"sample_size":900,"patch":"DEMO","rank_filter":"全ランク","source":"画面確認用の仮データ"}
-  ]
+  "traits": [
+    {
+      "id": "DA_Akali_TrueDamage19_UniqueTrait",
+      "name": "フリースタイル",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Alistar19_UniqueTrait",
+      "name": "カントリー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Amumu19_UniqueTrait",
+      "name": "エモ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Arcanist19",
+      "name": "アルカニスト",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_BaronNashor19_UniqueTrait",
+      "name": "ワン モンスター バンド",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Bodyguard19",
+      "name": "ボディーガード",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Choreographer19",
+      "name": "コレオグラファー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Collab19",
+      "name": "コラボ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_DemonVision19",
+      "name": "ロック",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_DrMundo19_UniqueTrait",
+      "name": "レコード界の大物",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_EDM19",
+      "name": "EDM",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Encore19",
+      "name": "アンコール",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Frontman19",
+      "name": "フロントマン",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Garen19_UniqueTrait",
+      "name": "シンセウェーブ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_GlitterBomb19",
+      "name": "ハイパーポップ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Gwen19_UniqueTrait",
+      "name": "メロディーハート",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Heartsteel19",
+      "name": "Heartsteel",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Heavenscale19",
+      "name": "グォ・フォン",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Hitmaker19",
+      "name": "ヒットメーカー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Illbeats19",
+      "name": "ILLBEATS",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_IonicSpark19",
+      "name": "Ionic Spark",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Janna19_UniqueTrait",
+      "name": "風の祝福",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Jazz19",
+      "name": "ジャズ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Juggernaut19",
+      "name": "ジャガーノート",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_KDA19",
+      "name": "K/DA",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Malzahar19_UniqueTrait",
+      "name": "コンポーザー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Manager19",
+      "name": "マネージャー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_MissFortune19_UniqueTrait",
+      "name": "8ビット",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Mosher19",
+      "name": "スレイヤー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_MysticInstrument19",
+      "name": "神秘の楽器",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Nidalee19_UniqueTrait",
+      "name": "マリアッチ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Nunu19_UniqueTrait",
+      "name": "ディスコ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_OceanSong19",
+      "name": "ビーチポップ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Pentakill19",
+      "name": "Pentakill",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Prodigy19",
+      "name": "プロディジー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Rakan19_UniqueTrait",
+      "name": "ボーイバンド",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Rell19_UniqueTrait",
+      "name": "ビートマスター",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Renegade19",
+      "name": "反逆者",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_RnB19",
+      "name": "R&B",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Seraphine19_IndieTrait",
+      "name": "インディー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Seraphine19_RisingStarTrait",
+      "name": "ライジングスター",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Seraphine19_SuperstarTrait",
+      "name": "スーパースター",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Sona19_UniqueTrait",
+      "name": "プロデューサー",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Swiftstriker19",
+      "name": "早業",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Teemo19_UniqueTrait",
+      "name": "ハイプマン",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Trickshot19",
+      "name": "トリックショット",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_TrueDamage19",
+      "name": "True Damage",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_TwistedFate19_UniqueTrait",
+      "name": "タンゴ",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Virtuosos19",
+      "name": "クラシック",
+      "description": "",
+      "breakpoints": []
+    },
+    {
+      "id": "DA_Zeri19_UniqueTrait",
+      "name": "ゴス",
+      "description": "",
+      "breakpoints": []
+    }
+  ],
+  "champions": [
+    {
+      "id": "DA_19_Ahri",
+      "name": "アーリ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "name": "アカリ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "name": "アカリ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Alistar19",
+      "name": "アリスター",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Alune19",
+      "name": "アルーン",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Amumu19",
+      "name": "アムム",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Annie19",
+      "name": "アニー",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Aphelios19",
+      "name": "アフェリオス",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Ashe19",
+      "name": "アッシュ",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Aurora19",
+      "name": "オーロラ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Bard19",
+      "name": "バード",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "name": "バロンナッシャー",
+      "cost": 7,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Braum19",
+      "name": "ブラウム",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Briar19",
+      "name": "ブライアー",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Camille19",
+      "name": "カミール",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Draven19",
+      "name": "ドレイヴン",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_DrMundo19",
+      "name": "ドクター・ムンド",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Ekko19",
+      "name": "エコー",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Elise19",
+      "name": "エリス",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Evelynn19",
+      "name": "イブリン",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Ezreal19",
+      "name": "エズリアル",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Galio19",
+      "name": "ガリオ",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Garen19",
+      "name": "ガレン",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Gnar19",
+      "name": "ナー",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Gragas19",
+      "name": "グラガス",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Graves19",
+      "name": "グレイブス",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Gwen19",
+      "name": "グウェン",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Illaoi19",
+      "name": "イラオイ",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Janna19",
+      "name": "ジャンナ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Jax19",
+      "name": "ジャックス",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Jhin19",
+      "name": "ジン",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Jinx19",
+      "name": "ジンクス",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Kaisa19",
+      "name": "カイ＝サ",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Karthus19",
+      "name": "カーサス",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Katarina19",
+      "name": "カタリナ",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Kayle19",
+      "name": "ケイル",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Kayn19",
+      "name": "ケイン",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Kennen19",
+      "name": "ケネン",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Kobuko19",
+      "name": "コブコ",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_KSante19",
+      "name": "カ・サンテ",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_LeeSin19",
+      "name": "リー・シン",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Leona19",
+      "name": "レオナ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Lillia19",
+      "name": "リリア",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Locke19",
+      "name": "ロック",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Lucian19",
+      "name": "ルシアン",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Lulu19",
+      "name": "ルル",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Lux19",
+      "name": "ラックス",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Malzahar19",
+      "name": "マルザハール",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Mel19",
+      "name": "メル",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_MissFortune19",
+      "name": "ミス・フォーチュン",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "name": "モルデカイザー",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Nasus19",
+      "name": "ナサス",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Neeko19",
+      "name": "ニーコ",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Nidalee19",
+      "name": "ニダリー",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Nunu19",
+      "name": "ヌヌ＆ウィルンプ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Olaf19",
+      "name": "オラフ",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Pyke19",
+      "name": "パイク",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Qiyana19",
+      "name": "キヤナ",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Rakan19",
+      "name": "ラカン",
+      "cost": 7,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Rell19",
+      "name": "レル",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "name": "レナータ・グラスク",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Renekton19",
+      "name": "レネクトン",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Samira19",
+      "name": "サミーラ",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Senna19",
+      "name": "セナ",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "name": "セラフィーン",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Sett19",
+      "name": "セト",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Shyvana19",
+      "name": "シヴァーナ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Smeech19",
+      "name": "スミーチ",
+      "cost": 7,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Sona19",
+      "name": "ソナ",
+      "cost": 7,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Swain19",
+      "name": "スウェイン",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Syndra19",
+      "name": "シンドラ",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Taliyah19",
+      "name": "タリヤ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Taric19",
+      "name": "タリック",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Teemo19",
+      "name": "ティーモ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Thresh19",
+      "name": "スレッシュ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Tibbers19",
+      "name": "ティバーズ",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Tristana19",
+      "name": "トリスターナ",
+      "cost": 2,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "name": "ツイステッド・フェイト",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Varus19",
+      "name": "ヴァルス",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Vayne19",
+      "name": "ヴェイン",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Vi19",
+      "name": "ヴァイ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Viego19",
+      "name": "ヴィエゴ",
+      "cost": 3,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Vladimir19",
+      "name": "ブラッドミア",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Wukong19",
+      "name": "ウーコン",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Xayah19",
+      "name": "ザヤ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Yasuo19",
+      "name": "ヤスオ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Yone19",
+      "name": "ヨネ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Yorick19",
+      "name": "ヨリック",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Yunara19",
+      "name": "ユナラ",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Yuumi19",
+      "name": "ユーミ",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Zac19",
+      "name": "ザック",
+      "cost": 4,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Zeri19",
+      "name": "ゼリ",
+      "cost": 5,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Ziggs19",
+      "name": "ジグス",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    },
+    {
+      "id": "DA_Zoe19",
+      "name": "ゾーイ",
+      "cost": 1,
+      "ability": "",
+      "traits": [],
+      "recommended_items": []
+    }
+  ],
+  "augments": [
+    {
+      "id": "DA_18_FOURcing",
+      "name": "強制四配",
+      "description": "ランダムなコスト4のチャンピオンを1体獲得する。そのチャンピオンが装備しているアイテム1個につき、味方チームの体力が120増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_18_WeightTheWorth",
+      "name": "見定める価値",
+      "description": "最初にチャンピオンを★3にした際、試合終了まで毎ラウンド、そのチャンピオンのコピーを1体獲得する。同じチャンピオンを再度★3にすると、追加でそのチャンピオンを獲得する。「小型チャンピオン複製器」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_AimHigh",
+      "name": "高みを目指す",
+      "description": "最初の2回まで、コスト5の異なる解除可能なチャンピオンを購入した際に、そのチャンピオンのおすすめアイテムと7ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_ArcanistCirclet",
+      "name": "アルカニストのサークレット",
+      "description": "「アルカニストの紋章」を1個、「女神の涙」を1個、スウェインを1体、カーサスを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_ArcanistCrown",
+      "name": "アルカニストのクラウン",
+      "description": "「アルカニストの紋章」を1個、「ジュエル ガントレット」を1個、スウェインを1体、ジグスを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_ChoreographerCirclet",
+      "name": "コレオグラファーのサークレット",
+      "description": "「コレオグラファーの紋章」を1個、「ジャイアント ベルト」を1個、ガレンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_ChoreographerCrown",
+      "name": "コレオグラファーのクラウン",
+      "description": "「コレオグラファーの紋章」を1個、「アダプティブ ヘルム」を1個、シンドラを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_DemonVisionCirclet",
+      "name": "ロックのサークレット",
+      "description": "「ロックの紋章」を1個、「ムダニ デカイ ロッド」を1個、スウェインを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_DemonVisionCrown",
+      "name": "ロックの王冠",
+      "description": "「ロックの紋章」を1個、「ハンド オブ ジャスティス」を1個、カミールを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_HeartsteelCirclet",
+      "name": "Heartsteelのサークレット",
+      "description": "「Heartsteelの紋章」を1個、「スパーリング グローブ」を1個、カ・サンテを1体、エズリアルを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_HeartsteelCrown",
+      "name": "Heartsteelの王冠",
+      "description": "「Heartsteelの紋章」を1個、「揺るがぬ心」を1個、カ・サンテを1体、ケインを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_HeartsteelPrismaticTour",
+      "name": "Heartsteel プリズムツアー",
+      "description": "「Heartsteel」のプリズムクエスト、「Heartsteel」チャンピオンを3体、「幸運のアイテムチェスト」を1個、7ゴールドを獲得する。\r\n\r\n<rules>「Heartsteel」(7)発動中に、味方の「Heartsteel」がダメージを与え、ダメージをブロックし、体力を回復する！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_HeartsteelPrismaticTourPlus",
+      "name": "Heartsteel プリズムツアー+",
+      "description": "「Heartsteel」のプリズムクエスト、「Heartsteel」チャンピオンを3体、素材アイテムを3個、2ゴールドを獲得する。\r\n\r\n<rules>「Heartsteel」(7)発動中に、「Heartsteel」の味方がダメージを与え、ダメージをブロックし、体力を回復する！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_HitmakerCirclet",
+      "name": "ヒットメーカーのサークレット",
+      "description": "「ヒットメーカーの紋章」を1個、「B.F.ソード」を1個、セナを1体、ルシアンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_HitmakerCrown",
+      "name": "ヒットメーカーのクラウン",
+      "description": "「ヒットメーカーの紋章」を1個、「インフィニティ エッジ」を1個、セナを1体、ルシアンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_HundredPercentChanceOfSlay",
+      "name": "骨抜きの確率100%",
+      "description": "カイ＝サとイブリンを1体ずつ獲得する。最も強いカイ＝サの通常攻撃時、そのカイ＝サと最も強いイブリンが3%<img id=\"Icon.Critchance\"/>のクリティカル率を獲得する。100%<img id=\"Icon.Critchance\"/>になると、イブリンは体力が12%未満の敵にとどめを刺す。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_IllBeatsCirclet",
+      "name": "ILLBEATSのサークレット",
+      "description": "「ILLBEATSの紋章」を1個、「女神の涙」を1個、ドレイヴンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_IllBeatsCrown",
+      "name": "ILLBEATSの王冠",
+      "description": "「ILLBEATSの紋章」を1個、「B.F.ソード」を1個、ドレイヴンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_IonicSparkCirclet",
+      "name": "Ionic Sparkのサークレット",
+      "description": "「Ionic Sparkの紋章」を1個、「ムダニ デカイ ロッド」を1個、ブライアーを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_IonicSparkCrown",
+      "name": "Ionic Sparkのクラウン",
+      "description": "「Ionic Sparkの紋章」を1個、「ネガトロン クローク」を1個、エリスを1体、アニーを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_IonicSparkPrismaticTour",
+      "name": "Ionic Spark プリズムツアー",
+      "description": "「Ionic Spark」のプリズムクエスト、「Ionic Spark」チャンピオンを3体、「幸運のアイテムチェスト」を1個、7ゴールドを獲得する。\r\n\r\n<rules>「Ionic Spark」(7)が発動した状態で</>10<rules>ラウンドかけてアルバムのサインを集め、その後「Ionic Spark」を</>10<rules>体ボードに配置する！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_IonicSparkPrismaticTourPlus",
+      "name": "Ionic Spark プリズムツアー+",
+      "description": "「Ionic Spark」のプリズムクエスト、「Ionic Spark」チャンピオンを3体、素材アイテムを2個、10ゴールドを獲得する。\r\n\r\n<rules>「Ionic Spark」(7)が発動した状態で</>10<rules>ラウンドかけてアルバムのサインを集め、その後「Ionic Spark」を</>10<rules>体ボードに配置する！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_JazzCirclet",
+      "name": "ジャズのサークレット",
+      "description": "「ジャズの紋章」を1個、「リカーブ ボウ」を1個、バードを1体、★2のルシアンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_JazzCrown",
+      "name": "ジャズのクラウン",
+      "description": "「ジャズの紋章」を1個、「スピリット ビサージュ」を1個、ガリオを1体、ルシアンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_KDACirclet",
+      "name": "K/DAのサークレット",
+      "description": "「K/DAの紋章」を1個、「ムダニ デカイ ロッド」を1個、カイ＝サを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_KDACrown",
+      "name": "K/DAの王冠",
+      "description": "「K/DAの紋章」を1個、「ムダニ デカイ ロッド」を1個、ニーコを1体、グラガスを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_KDAPrismaticTour",
+      "name": "K/DA プリズムツアー",
+      "description": "「K/DA」のプリズムクエスト、「K/DA」チャンピオンを3体、「小さな複製器」を2個、「小型チャンピオン複製器」を1個、10ゴールドを獲得する。\r\n\r\n<rules>「K/DA」チャンピオンのスターレベルを</>21<rules>にする！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_KDAPrismaticTourPlus",
+      "name": "K/DA プリズムツアー+",
+      "description": "「K/DA」のプリズムクエスト、「K/DA」チャンピオンを3体、「小型チャンピオン複製器」を1個、無料リロールを8回分獲得する。\r\n\r\n<rules>「K/DA」チャンピオンのスターレベルを</>21<rules>にする！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_MosherCirclet",
+      "name": "スレイヤーのサークレット",
+      "description": "「スレイヤーの紋章」を1個、「チェイン ベスト」を1個、ブライアーを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_MosherCrown",
+      "name": "スレイヤーのクラウン",
+      "description": "「スレイヤーの紋章」を1個、「巨人の誓い」を1個、カミールを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_OceanSongCirclet",
+      "name": "ビーチポップのサークレット",
+      "description": "「ビーチポップの紋章」を1個、「スパーリング グローブ」を1個、レネクトンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_OceanSongCrown",
+      "name": "ビーチポップのクラウン",
+      "description": "「ビーチポップの紋章」を1個、「女神の涙」を1個、シンドラを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_PentakillCirclet",
+      "name": "Pentakillのサークレット",
+      "description": "「Pentakillの紋章」を1個、「ネガトロン クローク」を1個、カーサスを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_PentakillCrown",
+      "name": "Pentakillの王冠",
+      "description": "「Pentakillの紋章」を1個、「リカーブ ボウ」を1個、ナーを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_PentakillPrismaticTour",
+      "name": "Pentakill プリズムツアー",
+      "description": "「Pentakill」のプリズムクエスト、「Pentakill」チャンピオンを3体、「幸運のアイテムチェスト」を1個、7ゴールドを獲得する。\r\n\r\n<rules>「Pentakill」(7)発動中に、「ライトブリンガー」がキルを獲得してレベル10に到達する！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_PentakillPrismaticTourPlus",
+      "name": "Pentakill プリズムツアー+",
+      "description": "「Pentakill」のプリズムクエスト、「Pentakill」チャンピオンを3体、素材アイテムを2個、6ゴールドを獲得する。\r\n\r\n<rules>「Pentakill」(7)発動中に、「ライトブリンガー」がキルを獲得してレベル10に到達する！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_PyramidScheme",
+      "name": "無限連鎖講",
+      "description": "「無限連鎖講」が付与されていないプレイヤーと戦った場合、相手から1ゴールドを奪い、このオーグメントの弱化版を付与する。\r\n\r\nラウンド開始時: 「無限連鎖講」が付与されているプレイヤー1人につき1ゴールドを獲得する。または、全プレイヤーに「無限連鎖講」が付与されている場合は10ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_RareCollection",
+      "name": "レアコレクション",
+      "description": "ボードに配置した異なる解除可能なチャンピオン1体ごとに、味方チームの体力が40、攻撃速度が3%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_RenegadeCirclet",
+      "name": "反逆者のサークレット",
+      "description": "「反逆者の紋章」を1個、「スパーリング グローブ」を1個、★2のキヤナを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_RenegadeCrown",
+      "name": "反逆者のクラウン",
+      "description": "「反逆者の紋章」を1個、「ハンド オブ ジャスティス」を1個、キヤナを2体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_SwiftstrikerCirclet",
+      "name": "早業のサークレット",
+      "description": "「早業の紋章」を1個、「リカーブ ボウ」を1個、バードを1体、★2のユナラを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_SwiftstrikerCrown",
+      "name": "早業のクラウン",
+      "description": "「早業の紋章」を1個、「ラバドン デスキャップ」を1個、バードを1体、ジャックスを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_TrueDamageCirclet",
+      "name": "True Damageのサークレット",
+      "description": "「True Damageの紋章」を1個、「ジャイアント ベルト」を1個、エコーを1体、キヤナを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_TrueDamageCrown",
+      "name": "True Damageのクラウン",
+      "description": "「True Damageの紋章」を1個、「インフィニティ エッジ」を1個、セナを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_TrueDamagePrismaticTour",
+      "name": "True Damage プリズムツアー",
+      "description": "「True Damage」のプリズムクエスト、「True Damage」チャンピオンを3体、素材アイテムを3個、2ゴールドを獲得する。\r\n\r\n<rules>「True Damage」(5)発動中に、指定された順番で勝利と敗北を達成しよう！</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_VirtuososCirclet",
+      "name": "クラシックのサークレット",
+      "description": "「クラシックの紋章」を1個、「女神の涙」を1個、★2のレナータを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_19_VirtuososCrown",
+      "name": "クラシックの王冠",
+      "description": "「クラシックの紋章」を1個、「ガーゴイル ストーンプレート」を1個、ナサスを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_AdvancedLoan",
+      "name": "前借り",
+      "description": "24ゴールドを獲得する。次のオーグメントのティアが1つ低くなる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_AdvancedLoanPlus",
+      "name": "前借り+",
+      "description": "33ゴールドを獲得する。次のオーグメントのティアが1つ低くなる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_AllThatShimmers",
+      "name": "黄金の輝き",
+      "description": "ゴールド生成アーティファクトを1個選択する。「磁力式除去装置」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_AllThatShimmers+",
+      "name": "黄金の輝き+",
+      "description": "ゴールド生成アーティファクトを1個選択する。「磁力式除去装置」を1個と4ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Annie19_HeroAugment",
+      "name": "ティバーズ！ステージが見えない",
+      "description": "アニーを1体獲得してティバーズを解除する。最も強いアニーが魔力キャスターとなり、戦闘開始時に最も強い「ティバーズ」に飛び乗る",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ArcaneViktory",
+      "name": "Arcane ビクタリー",
+      "description": "戦闘開始から8秒後、敵チームを1.5秒間スタンさせる。戦闘開始から18秒後にこれを繰り返す。\r\n\r\n<Rules>2024 TFT Macao Open</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ArmedAndGenerous",
+      "name": "武装し、気前よく",
+      "description": "「ヘクステック ガンブレード」を1個獲得する。「ガンブレード」による味方への体力回復効果が、75%の効果で2体目の対象にも付与される。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ArmorStand",
+      "name": "アーマースタンド",
+      "description": "「盗賊のグローブ」を装備したダミーを1体獲得する。必ずタンクアイテムが出現する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Ascension",
+      "name": "アセンション",
+      "description": "戦闘開始から12秒経過すると、味方ユニットのダメージ増加効果が35%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Augment19_Heartsteel_BigSolo",
+      "name": "ビッグソロ",
+      "description": "「Heartsteel」の推しがすべての発動中の「Heartsteel」のボーナスをさらに150%多く獲得する。セト、ケイン、エズリアルを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Augment19_Heartsteel_SmallSquad",
+      "name": "スモールスクワッド",
+      "description": "3体以下の「Heartsteel」チャンピオンを戦闘に出すと、そのチャンピオンのボーナスが140%増加する。セトとエズリアルを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrack",
+      "name": "マネジメント コース",
+      "description": "「マネージャーの紋章」を1個とレオナを1体獲得する。チャンピオンが「マネージャー」からボーナスを獲得すると、50%の確率で1ゴールドを獲得する。\r\n\r\n「マネージャー」特性で35ゴールドを獲得すると、ドクター・ムンドを1体と「ワーモグ アーマー」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrackPlus",
+      "name": "マネジメント コース+",
+      "description": "「マネージャーの紋章」を1個とレオナを1体獲得する。チャンピオンが「マネージャー」からボーナスを獲得すると、50%の確率で1ゴールドを獲得する。\r\n\r\n「マネージャー」特性で20ゴールドを獲得すると、ドクター・ムンドを1体と「ワーモグ アーマー」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeeting",
+      "name": "ステークホルダー管理",
+      "description": "「マネージャー」のマスが2つ増える。「マネージャー」のマスに配置された「マネージャー」は、最大体力が10%増加し、さらにマスのボーナスが50%増加する。4ラウンドでレオナ1体と「プロディジー」チャンピオン2体を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+      "name": "ステークホルダー管理+",
+      "description": "「マネージャー」のマスが2つ増える。「マネージャー」のマスに配置された「マネージャー」は、最大体力が10%増加し、さらにマスのボーナスが50%増加する。レオナ1体と「プロディジー」チャンピオン2体を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_AugmentedPower",
+      "name": "オーグメントパワー",
+      "description": "次のオーグメントのティアが1つ高くなる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BacklineBlueprint",
+      "name": "後衛の設計図",
+      "description": "タンク以外のコスト3チャンピオン1体と、そのチャンピオンのクラスに対応する紋章を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BackupBows",
+      "name": "援護の弓",
+      "description": "「リカーブ ボウ」を1個獲得する。味方チャンピオンが通常攻撃を1000回行うと、さらに2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BandOfThieves",
+      "name": "盗賊団",
+      "description": "「盗賊のグローブ」1個を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BandOfThievesII",
+      "name": "盗賊団 II",
+      "description": "「盗賊のグローブ」2個を獲得する。対人戦を5回行うと、もう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BandOfThievesIIPlus",
+      "name": "盗賊団 II+",
+      "description": "「盗賊のグローブ」2個を獲得する。対人戦を5回行うと、もう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BandOfThievesIIPlusPlus",
+      "name": "盗賊団 II++",
+      "description": "「盗賊のグローブ」2個を獲得する。対人戦を3回行うと、もう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BaronsLair",
+      "name": "バロンの巣",
+      "description": "ランダムなタンクアイテムを1個獲得する。戦闘開始後8秒経過時点から戦闘終了まで、味方チームの攻撃力と魔力が毎秒4%増加する。\r\n\r\n<Rules>2025 TFT Paris Open</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BattleOfTheBands",
+      "name": "バンドバトル",
+      "description": "活動中のバンドを2個以上持っている場合、味方チームの攻撃力と魔力が18%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BeltOverflow",
+      "name": "ベルト オーバーフロー",
+      "description": "「ジャイアント ベルト」を4個獲得する。「ジャイアント ベルト」を装備すると体力が85増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BeltSmith1",
+      "name": "ベルト職人",
+      "description": "「ジャイアント ベルト」から派生したランダムな完成アイテムを1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BeltSmith2",
+      "name": "ベルト職人II",
+      "description": "「ジャイアント ベルト」から派生したランダムな完成アイテムを即座に1個獲得する。1ラウンド後にもう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BigGrabBag",
+      "name": "大きな福袋",
+      "description": "ランダムな素材アイテム3個、2ゴールド、「再合成装置」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BirthdayPresent",
+      "name": "バースデープレゼント",
+      "description": "レベルアップするたびに、★2のチャンピオン1体と1ゴールドを獲得する。プレイヤーのレベルから4を引いた値が、獲得できるチャンピオンのコストティアになる(上限: コスト5)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BirthdayReunion",
+      "name": "バースデー リユニオン",
+      "description": "ランダムな★2のコスト2チャンピオンを1体獲得する。レベル6でランダムな素材アイテムを1個獲得する。レベル9に到達すると、ランダムな★2のコスト5チャンピオンを1体獲得する。\r\n\r\n<Rules>2024 Inkborn Fables Tactician's Crown</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BodyguardTraining",
+      "name": "ボディーガードの訓練",
+      "description": "味方の物理防御と魔法防御が15増加し、プレイヤーレベル1ごとに2ずつ増加する。\r\n\r\n<Rules>2022 Gizmos & Gadgets Championship</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BonusGift",
+      "name": "ボーナスギフト",
+      "description": "戦利品オーブを開けるたびに、35%の確率でグレーの戦利品オーブを1個獲得する。グレーの戦利品オーブを1個獲得する。\r\n\r\n<rules>モンスター以外からドロップした戦利品オーブは、出現率が低下する。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BonusGiftPlus",
+      "name": "ボーナスギフト+",
+      "description": "戦利品オーブを開けるたびに、35%の確率でグレーの戦利品オーブを1個獲得する。グレーの戦利品オーブを2個獲得する。\r\n\r\n<rules>モンスター以外からドロップした戦利品オーブは、出現率が低下する。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BoosterBox",
+      "name": "ブースターボックス",
+      "description": "即座に、および次の2ステージの開始時に、チャンピオンのパックを獲得する。(ホログラフィックが1枚以上確定！)",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BoosterPack",
+      "name": "ブースターパック",
+      "description": "ランダムなチャンピオンを合計12ゴールド分獲得する(コスト3が1体以上確定！)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BoosterPackPlus",
+      "name": "ブースターパック+",
+      "description": "ランダムなチャンピオンを合計18ゴールド分獲得する(コスト4が1体以上確定！)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BoosterPackPlusPlus",
+      "name": "ブースターパック++",
+      "description": "ランダムなチャンピオンを合計26ゴールド分獲得する(コスト5が1体以上確定！)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BoxingLessons",
+      "name": "ボクシングのレッスン",
+      "description": "最前列で戦闘を開始した味方1体ごとに、味方チームの体力が30増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BranchingOut",
+      "name": "構成拡大",
+      "description": "ランダムな紋章を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BranchingOutPlus",
+      "name": "構成拡大+",
+      "description": "ランダムな紋章を1個と「再合成装置」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BuildABud",
+      "name": "仲間を作ろう",
+      "description": "ランダムな★3のコスト1チャンピオンを1体獲得する。9ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BundleOShrooms",
+      "name": "どっさりキノコ II",
+      "description": "11個のキノコを獲得する。キノコからは1回分のリロール、2の経験値、または3のタクティシャンの体力のいずれかが得られる。\r\n\r\n<rules>稀に発生する巨大なキノコからは、2倍の戦利品が得られる。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_BuriedTreasuresIII",
+      "name": "埋もれた宝物 III",
+      "description": "即座にランダムな素材アイテムを1個獲得し、次の6ラウンド開始時にも、それぞれ1個ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CalculatedLoss",
+      "name": "戦略的敗北",
+      "description": "戦闘に敗北すると、2ゴールドとショップの無料リロール1回分を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CalledShot",
+      "name": "コールショット",
+      "description": "連勝数を+4に設定する。4ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CallToChaos",
+      "name": "混沌への呼び声",
+      "description": "強力でランダムな報酬を1種類獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CapitalGainsI",
+      "name": "キャピタルゲイン",
+      "description": "獲得した利子に等しいゴールドを蓄える。3-3で、獲得した利子の100%に等しいゴールドを蓄える。即座に1ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CapitalGainsII",
+      "name": "キャピタルゲイン II",
+      "description": "獲得した利子に等しいゴールドを蓄える。3-3で、獲得した利子の125%に等しいゴールドを蓄える。即座に3ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CaretakersAlly",
+      "name": "庇護者のお供",
+      "description": "今すぐランダムなコスト2のチャンピオンを1体獲得する。レベルアップするごとに同じユニットをもう1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CaretakersFavor",
+      "name": "庇護者の祝福",
+      "description": "レベル5、6、7、8に到達した際に「素材アイテムの金床」を1個獲得する。\r\n\r\n<Rules>「素材アイテムの金床」を使うと4つのアイテムから1つ選ぶことができる。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CarveAPath",
+      "name": "道を切り拓け",
+      "description": "「B.F.ソード」を1個獲得する。味方チャンピオンが65000の物理ダメージを与えると、さらに2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CasterApprentice",
+      "name": "キャスターの見習い",
+      "description": "「女神の涙」を1個獲得する。対人戦を3回行ったあと、「ムダニ デカイ ロッド」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CelestialBlessingI",
+      "name": "天の祝福",
+      "description": "味方チームが12%のオムニヴァンプを獲得する。余剰の体力回復量は最大200までシールドに変換される。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CelestialBlessingII",
+      "name": "天の祝福 II",
+      "description": "味方チームが18%のオムニヴァンプを獲得する。余剰の体力回復量は最大400までシールドに変換される。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CelestialBlessingIII",
+      "name": "天の祝福 III",
+      "description": "味方チームが25%のオムニヴァンプを獲得する。余剰の体力回復量は最大1000までシールドに変換される。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ChaliceOfPowerAugment",
+      "name": "力の聖杯",
+      "description": "「力の聖杯」を獲得する。このアイテムは、装備者および同じ横列の2マス以内にいる味方の魔力を25%、マナ自動回復を1増加させる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ChampDelivery",
+      "name": "宅配チャンピオン",
+      "description": "コスト2のチャンピオンを3体獲得する。6ラウンド後、さらに3体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ChampDeliveryPlus",
+      "name": "宅配チャンピオン+",
+      "description": "コスト3のチャンピオンを3体獲得する。6ラウンド後、さらに3体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ChampDeliveryPlusPlus",
+      "name": "宅配チャンピオン++",
+      "description": "コスト4のチャンピオンを3体獲得する。6ラウンド後、さらに3体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ChampionAirdrop",
+      "name": "チャンピオン投下",
+      "description": "コスト2のチャンピオンを即座に3体獲得し、5ラウンド後に追加で3体獲得する。空中投下のたびに、ラウンドのディレイとチャンピオンの数が1ずつ増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CheatCode",
+      "name": "チートコード",
+      "description": "即座に、そして各ステージの開始時に、新たなチートコードを獲得する。この一連の行動を初めて達成すると、報酬を獲得できる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CheatCodeGold",
+      "name": "チートコード II",
+      "description": "即座に、そして各ステージの開始時に、新たなチートコードを獲得する。この一連の行動を初めて達成すると、報酬を獲得できる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CheatCodePrismatic",
+      "name": "チートコード III",
+      "description": "即座に、そして各ステージの開始時に、新たなチートコードを獲得する。この一連の行動を初めて達成すると、報酬を獲得できる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Choreographer19_DanceParty",
+      "name": "ダンスパーティー",
+      "description": "戦闘に勝利すると、生存している各チャンピオンが5%の確率で1ゴールドをドロップする。配置している「コレオグラファー」1体につき、確率が15%増加する。「コレオグラファー」を2体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Classical19_CombatAugment",
+      "name": "劇場で不滅に",
+      "description": "戦闘ごとに最初に倒された3体の味方が像になる。像が破壊されると、隣接する敵を4秒間「魅了」状態にする。カタリナとレナータ・グラスクを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ClearMind",
+      "name": "明鏡止水",
+      "description": "対人戦ラウンド終了時、ベンチにチャンピオンがいない場合は経験値を3XP獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Cloning",
+      "name": "クローン",
+      "description": "対人戦が終了するたびに、自分のボードにいるランダムなチャンピオンをもう1体獲得する。\r\n\r\n<rules>異なるチャンピオンの数が</>3<rules>体未満の場合、代わりにゴールドを獲得できる。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ClutteredMind",
+      "name": "乱れる思考",
+      "description": "即座にコスト1のチャンピオンを4体獲得する。対人戦ラウンド終了時にベンチが満員の場合、3XPの経験値を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CognitiveOverload",
+      "name": "コグニティブ オーバーロード",
+      "description": "11ゴールド、★2のコスト1チャンピオンを1体、コスト2のチャンピオンを1体、コスト3のチャンピオンを2体、1XP、無料リロール1回を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ComebackStory",
+      "name": "逆転劇",
+      "description": "プレイヤーの体力が減少するごとに、味方チームの体力が4、攻撃速度が0.4%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CommerceCore",
+      "name": "コマース コア",
+      "description": "ショップの無料リロールを即座に16回分獲得し、さらに試合終了まで毎ラウンド3回分獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ComponentQuest",
+      "name": "素材アイテムクエスト",
+      "description": "ランダムな素材アイテムを1個と1ゴールドを獲得する。対人戦で勝利するたびに、異なるランダムな素材アイテムを1個獲得する(最大7回)。その後、1ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ConstructACompanion",
+      "name": "コンパニオン作成",
+      "description": "次に購入するコスト1チャンピオンが★3になる。2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CookingPot",
+      "name": "料理鍋",
+      "description": "各ラウンド開始時に、「フライパン」か「へら」アイテムを装備したすべての味方が最も近くにいるチャンピオンの体力を恒久的に70増加させる。「フライパン」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Corrosion",
+      "name": "腐食",
+      "description": "前衛2列の敵の物理防御と魔法防御が2秒ごとに3低下する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CraftedCrafting",
+      "name": "巧みなクラフト",
+      "description": "完成アイテムを作成するたびに、リロールを2回分獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CritQuintessence",
+      "name": "クリティカルルーン+",
+      "description": "14ゴールドを獲得する。味方チームのクリティカル率が1%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CryMeARiver",
+      "name": "好きなだけ泣くがいい",
+      "description": "「女神の涙」を1個獲得する。味方チームが1のマナ自動回復を獲得する。戦闘開始から12秒後にこの効果は3になる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CursedCrown",
+      "name": "カースドのクラウン",
+      "description": "チームサイズの上限が2増加するが、対人戦に敗北した際に受けるダメージが上昇する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CyberneticImplants_Gold",
+      "name": "サイバネティック インプラント",
+      "description": "アイテムを装備した味方チャンピオンの体力が100、攻撃力が15%増加する。「B.F.ソード」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_CyberneticUplink_Gold",
+      "name": "サイバネティック アップリンク",
+      "description": "アイテムを装備した味方チャンピオンの体力が100、マナ自動回復が2増加する。「女神の涙」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DangerousDuet",
+      "name": "奇妙なデュエット",
+      "description": "戦闘開始時に2体ずつ孤立している味方は、耐久力が3%増加し、5%のダメージ増加効果を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DangerousDuetII",
+      "name": "奇妙なデュエット II",
+      "description": "戦闘開始時に2体ずつ孤立している味方は、耐久力が5%増加し、8%のダメージ増加効果を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DangerousDuetIII",
+      "name": "奇妙なデュエット III",
+      "description": "戦闘開始時に2体ずつ孤立している味方は、耐久力が8%増加し、14%のダメージ増加効果を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DeadlierBlades",
+      "name": "デッドリアー ブレード",
+      "description": "「デスブレード」を1個獲得する。「デスブレード」の装備者がキルまたはアシストを獲得するたび、攻撃力が恒久的に1%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DeadlierCaps",
+      "name": "もっと怖いキャップ",
+      "description": "「ラバドン デスキャップ」を1個獲得する。「ラバドン デスキャップ」の装備者は、キルまたはアシストを獲得するたびに、1のマナ自動回復が付与され、恒久的に1%の魔力を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DemonVision19_Deathbringer",
+      "name": "死兆",
+      "description": "「ロック」チャンピオンまたは「インファーナルアイドル」でキル/アシストを2回奪うたびに、恒久的に体力が15、攻撃力と魔力が2%増加する。ヴァルス、オラフ、カミールを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DemonVision19_RockAllNite",
+      "name": "ロックンロール ナイト",
+      "description": "「ロック」チャンピオンが攻撃力と魔力を10%獲得する。「インファーナルアイドル」が2秒生存するごとに、獲得量が1%増加する。ヴァルス、オラフ、カミールを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DoubleTrouble",
+      "name": "ダブルトラブル",
+      "description": "フィールド上にまったく同じチャンピオンを2体配置すると、両者の攻撃力と魔力が30%、物理防御と魔法防御が30増加する。★3にアップグレードすると、★2のコピーを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Dummify",
+      "name": "ダミー化",
+      "description": "ボードとベンチにいるすべてのチャンピオンを失う。それらのユニットの合計体力の75%の体力を持つ「ダミー」を1体獲得する。ステージごとに「ダミー」の体力が1150増加する。タンク以外のランダムな★2のコスト2チャンピオンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DuoQueue",
+      "name": "デュオキュー",
+      "description": "ランダムなコスト5チャンピオンを2体、ランダムな素材アイテムのコピーを2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_DuplicatorDeal",
+      "name": "複製ディール",
+      "description": "「チャンピオン複製器」を3個獲得する。これ以上チャンピオンを★3にできなくなる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_EarlyLearnings",
+      "name": "早期教育",
+      "description": "味方チームの攻撃力と魔力が3%増加する。この効果は各対人戦終了後に1%増加する。コスト1のチャンピオンは2倍の効果を得る。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ElectrochargeI",
+      "name": "放電",
+      "description": "味方が4回攻撃を受けるたびに、周囲の敵に25-80(現在のステージに応じて)の魔法ダメージを与える(クールダウン1秒)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ElectrochargeII",
+      "name": "放電 II",
+      "description": "味方が4回攻撃を受けるたびに、周囲の敵に55-110(現在のステージに応じて)の魔法ダメージを与える(クールダウン1秒)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Elise19_HeroAugment",
+      "name": "Bite Marks",
+      "description": "エリスを1体獲得する。最も強いエリスが魔力アサシンになり、体力が低い敵をキルするとその敵に再使用する強力な一撃を放つ。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_EpicRolldown",
+      "name": "エピックなロールダウン",
+      "description": "レベル8に到達すると、ショップのリロールを20回分獲得する。\r\n\r\n<Rules>2023 Runeterra Reforged Championship</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Epoch",
+      "name": "エポック",
+      "description": "このオーグメント獲得時、および各ステージ開始時に4XPの経験値を獲得する。また、3回分の無料リロールを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_EpochPlus",
+      "name": "エポック+",
+      "description": "このオーグメント獲得時、および各ステージ開始時に8XPの経験値を獲得する。また、3回分の無料リロールを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ExclusiveCustomization",
+      "name": "限定カスタマイズ",
+      "description": "「幸運のアイテムチェスト」を1個、「磁力式除去装置」を1個、7ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ExpectedUnexpectedness",
+      "name": "想定内の意外性",
+      "description": "即座に、および次の2ステージの開始時に、3個のダイスを振る。その合計に応じて様々な報酬を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Expedition",
+      "name": "エクスペディション",
+      "description": "各ラウンドの開始時、ベンチの一番右にいるチャンピオンを失う。この方法で33ゴールド分のチャンピオンを失うと、強力な報酬を獲得する。即座にコスト3のチャンピオンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ExtraBuckles",
+      "name": "追加のバックル",
+      "description": "「ジャイアント ベルト」を1個獲得する。味方チャンピオンが75000ダメージを受けると、さらに2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FeelingLucky",
+      "name": "ツイてる気分+",
+      "description": "18ゴールドを獲得し、コインを投げる。表が出た場合、6ゴールド多く獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FighterApprentice",
+      "name": "ファイターの見習い",
+      "description": "「スパーリング グローブ」を1個獲得する。対人戦を3回行ったあと、「チェイン ベスト」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FighterFlight",
+      "name": "攻めるが勝ち",
+      "description": "味方のファイターとアサシンの移動速度が上昇し、攻撃速度が10%増加する。体力が50%未満になると、このボーナスは2倍になる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FighterFlightII",
+      "name": "攻めるが勝ち II",
+      "description": "味方のファイターとアサシンの移動速度が上昇し、攻撃速度が18%増加する。体力が50%未満になると、このボーナスは2倍になる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FindYourCenter",
+      "name": "ここがセンター",
+      "description": "前列の中央で戦闘を開始した味方チャンピオンは、ダメージ増加効果が15%、最大体力が25%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Flexible",
+      "name": "柔軟性",
+      "description": "ランダムな紋章を1個獲得する。毎ステージ開始時、ランダムな紋章を1個獲得する。装備している紋章1個につき、味方チームの体力が18増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FlowingTears",
+      "name": "流れる涙",
+      "description": "「女神の涙」を1個獲得する。味方チャンピオンが7000マナを使用すると、さらに2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FocusedFire",
+      "name": "集中砲火",
+      "description": "味方チームの攻撃力が10%増加する。5秒ごとにさらに4%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ForgeAFriend",
+      "name": "友を鍛える",
+      "description": "次に購入するコスト1チャンピオンが★3になる。5ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ForgedInStrength",
+      "name": "力に鍛えられしもの",
+      "description": "ランダムなアーティファクトを1個獲得する。体力が35を下回ると、追加でランダムなアーティファクトを1個、ランダムな完成アイテムを1個、ランダムな素材アイテムを3個獲得する。\r\n\r\n<Rules>2023 Remix Rumble Championship</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FourFourTime",
+      "name": "4/4拍子",
+      "description": "4ゴールド、プレイヤー体力4、4回のリロールを即座に獲得する。さらに、4ラウンド後、コスト4のチャンピオン1体をランダムに獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FrontlineFoundation",
+      "name": "前衛の礎",
+      "description": "★2のコスト1タンクチャンピオン1体と、そのチャンピオンのクラスに対応する紋章を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_FutureFocused",
+      "name": "未来に集中",
+      "description": "タクティシャンは体力を20失うが、対人戦を5回行うと、コスト4のチャンピオン3体と5ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GainGold",
+      "name": "知識のダウンロード II",
+      "description": "経験値を30XP獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GiantAndMighty",
+      "name": "ジャイアント&マイティ",
+      "description": "味方チームが大きくなり、体力が225、最大体力が10%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GildedSteel",
+      "name": "金ピカの鋼",
+      "description": "コスト5のチャンピオンを2体獲得する。コスト5のチャンピオンを1体以上配置すると、コスト1～4のチャンピオンが8%の耐久力を獲得する。\r\n\r\n<Rules>2025 K.O. Coliseum Tactician's Crown</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GlassCannon_Gold",
+      "name": "グラスキャノン II",
+      "description": "後列で戦闘を開始した味方が80%の体力で戦闘を開始するが、ダメージ増加効果を25%獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GlassCannon_Silver",
+      "name": "グラスキャノン",
+      "description": "後列で戦闘を開始した味方が80%の体力で戦闘を開始するが、ダメージ増加効果を16%獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Glitterbomb19_RerollExe",
+      "name": "リロール.exe",
+      "description": "このステージを含む各ステージの開始時に、2回の無料リロールを獲得する。さらに、所持している「ハイパーポップ」のハイプ250個ごとに1回のリロールを獲得する。★2のジグスを1体獲得。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoldDestiny",
+      "name": "ゴールドの運命",
+      "description": "ランダムなゴールドオーグメントを1個と3ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoldDestinyPlus",
+      "name": "ゴールドの運命+",
+      "description": "ランダムなゴールドオーグメントを1個と5ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoldenEgg",
+      "name": "金のタマゴ",
+      "description": "金のタマゴを1個獲得する。このタマゴは11ラウンド後に孵化して、大量の戦利品が産まれる。プレイヤーとの戦闘に勝利すると、孵化タイマーが追加で1ラウンド早まる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoldenGamble",
+      "name": "黄金の博打",
+      "description": "2ゴールドを獲得してコインを投げる。表が出た場合、「レディアント 幸運のアイテムチェスト」を1個獲得する。裏が出た場合、「完成アイテムの金床」を2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoldenGamblePlus",
+      "name": "黄金の博打+",
+      "description": "3ゴールドを獲得してコインを投げる。表が出た場合、「レディアント 幸運のアイテムチェスト」を1個獲得する。裏が出た場合、「完成アイテムの金床」を2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoldenGamblePlusPlus",
+      "name": "黄金の博打++",
+      "description": "6ゴールドを獲得してコインを投げる。表が出た場合、「レディアント 幸運のアイテムチェスト」を1個獲得する。裏が出た場合、「完成アイテムの金床」を2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoodForSomethingI",
+      "name": "有効活用",
+      "description": "アイテムを装備していないチャンピオンは、倒された時に45%の確率で1ゴールドをドロップする。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GoodFOURtune",
+      "name": "ラッキー！",
+      "description": "★2のコスト4チャンピオンが並ぶショップを開く。チャンピオンは1体のみ購入できる。16ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GroupHugI",
+      "name": "みんなでハグ",
+      "description": "戦闘開始時: 味方は隣接する味方(自身を除く)に7の物理防御と魔法防御を付与する。この効果はスタックする。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_GroupHugII",
+      "name": "みんなでハグ II",
+      "description": "戦闘開始時: 味方は隣接する味方(自身を除く)に10の物理防御と魔法防御を付与する。この効果はスタックする。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HardBargain",
+      "name": "値切り上手",
+      "description": "ドラフトの報酬を選択できなくなる。ドラフトラウンドごとに、プレイヤー体力が6増加し、8ゴールドを獲得する。\r\n<Rules>ドラフト報酬を選択しなかった場合、ピックされなかったチャンピオンとそれが所有するアイテムを獲得する。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HealingOrbsI",
+      "name": "ヒーリングオーブ",
+      "description": "敵が倒されると、近くにいる味方1体の体力が250回復する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HealingOrbsII",
+      "name": "ヒーリングオーブ II",
+      "description": "敵が倒されると、近くにいる味方1体の体力が575回復する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HeartOfSteel",
+      "name": "鋼の心",
+      "description": "「揺るがぬ心」を1個獲得する。戦闘で装備者が10秒生存するごとに、「揺るがぬ心」が最大体力を恒久的に18追加で獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Heavenscale19_TheImmortalJourney",
+      "name": "不滅の旅路",
+      "description": "ザヤを1体、「ショウジンの矛」を1個、10ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HedgeFund",
+      "name": "ヘッジファンド",
+      "description": "22ゴールドを獲得する。最大利子が10に増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HeroicGrabBag",
+      "name": "英雄のラッキーバッグ",
+      "description": "「小型チャンピオン複製器」を2個獲得する。6ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HeroicGrabBagPlus",
+      "name": "英雄のラッキーバッグ+",
+      "description": "「小型チャンピオン複製器」を2個獲得する。8ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HeroicGrabBagPlusPlus",
+      "name": "英雄のラッキーバッグ++",
+      "description": "「小型チャンピオン複製器」を2個獲得する。14ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_HoldTheLine",
+      "name": "前線維持",
+      "description": "前列で戦闘を開始した味方1体ごとに、後列2列の味方の魔力が11%、攻撃力が11%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Hustler",
+      "name": "ハスラー",
+      "description": "利子を獲得できなくなる代わりに、対人戦ラウンドの開始時に毎回3ゴールドを獲得する。即座に3ゴールドを獲得する。\r\n\r\n<Rules>利子とは</>10<Rules>ゴールド残しておくごとに獲得できる追加のゴールドのこと。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_InfinityProtection",
+      "name": "インフィニティの守護",
+      "description": "即座に5ゴールドを獲得する。ステージ3-7で「インフィニティ フォース」を1個獲得する。「インフィニティ フォース」は同じ列の味方に、体力の15%にあたる耐久値を持つシールドを付与する。\r\n\r\n<Rules>2023 Monsters Attack Championship</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_InvestedPlus",
+      "name": "投資完了+",
+      "description": "26ゴールドを獲得する。各ラウンドの開始時、50ゴールドを超えるゴールド量が10ゴールドごとにショップのリロールを1回獲得する(最大80ゴールドまで)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_InvestedPlusPlus",
+      "name": "投資完了++",
+      "description": "45ゴールドを獲得する。各ラウンドの開始時、50ゴールドを超えるゴールド量が10ゴールドごとにショップのリロールを1回獲得する(最大80ゴールドまで)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_InvestmentStrategy",
+      "name": "投資戦略 II",
+      "description": "獲得した利子1ゴールドにつき、味方チャンピオンの最大体力が10恒久的に増加する。最大利子が2増加する。即座に6ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_InvestmentStrategyI",
+      "name": "投資戦略",
+      "description": "獲得した利子1ゴールドにつき、味方チャンピオンの最大体力が8恒久的に増加する。即座に3ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_IonicSpark19_ForeverBurningBrighter",
+      "name": "永遠に強く輝き続ける",
+      "description": "「Ionic Spark」チャンピオンは5%の攻撃力と魔力を獲得する。この効果はファンからギフトを50個受け取るたびに、恒久的に1%増加する。エリス、ユナラ、アニーを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_IonicSpark19_LightUpTheSky",
+      "name": "空に明かりを灯そう",
+      "description": "3秒ごとに、体力が最も高い敵3体に、自身が配置している「Ionic Spark」チャンピオン1体につき1%の魔法ダメージと、対象の最大体力の5%にあたる魔法ダメージを与える。エリス、ユナラ、アニーを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_IonicSpark19_OurHeartsAligned",
+      "name": "心をひとつに",
+      "description": "「Ionic Spark」チャンピオンが合計で650マナを消費するたび、全員が最大体力の10%の耐久値を持つシールドを6秒間獲得する。エリス、ユナラ、アニーを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_IronAssets",
+      "name": "カナとカネ",
+      "description": "「素材アイテムの金床」を1個と3ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ItemGrabBag",
+      "name": "アイテム福袋",
+      "description": "ランダムな完成アイテム1個を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ItsMeBaby",
+      "name": "イッツミー ベイビー",
+      "description": "右下の角にチャンピオンシップマスを1つ獲得する。スポットライト内にいるチャンピオンは15%のダメージ増加効果と15%の攻撃速度を獲得する。さらに、キルまたはアシストを5回獲得するごとに1ゴールドをドロップする。\r\n\r\n<Rules>2026 Lore & Legends Tactician's Crown</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Jazz19_DigOnThis",
+      "name": "これでも食らえ",
+      "description": "「ジャズ」チャンピオンは、「ジャズ」の特性によって体力とダメージ増加効果が220%増加する。ルシアンとガリオを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_JeweledLotus_I",
+      "name": "ジュエル ロータス",
+      "description": "味方チームのクリティカル率が15%増加し、<Keyword>「正確無比」</>を獲得する。\r\n\r\n<Rules>正確無比: スキルはクリティカル判定を持つ。「正確無比」を追加で獲得すると、クリティカルダメージが10%増加する。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_JeweledLotus_II",
+      "name": "ジュエル ロータス II",
+      "description": "味方チームのクリティカル率が25%、クリティカルダメージが10%増加し、<Keyword>「正確無比」</>を獲得する。\r\n\r\n<Rules>正確無比: スキルはクリティカル判定を持つ。「正確無比」を追加で獲得すると、クリティカルダメージが10%増加する。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_KDA19_RunningWild",
+      "name": "駆け回れ",
+      "description": "戦闘開始時、アイテムを3個装備していないK/DAチャンピオンのうち最も強い2体が、一時的なおすすめアイテムと30の体力を獲得する。ニーコを1体とリリアを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_KDA19_StarPower",
+      "name": "スターパワー",
+      "description": "「K/DA」チャンピオンを★2にすると、「K/DA」チャンピオンを1体無料で獲得する。リリアとニーコを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Kennen19_HeroAugment",
+      "name": "電撃のような彼",
+      "description": "ケネンを1体獲得する。最も強力なケネンが魔力アサシンになり、キルを獲得するたびにスキルに確定ダメージを恒久的に追加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_KickStart",
+      "name": "キックスタート",
+      "description": "ランダムな★2のコスト2チャンピオンを1体と、1ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Kingslayer",
+      "name": "王殺し",
+      "description": "対人戦に勝利すると、1ゴールドを獲得する。相手プレイヤーの体力が自身よりも多かった場合は、代わりに6ゴールドを獲得する。1ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_KnowledgeDownload",
+      "name": "知識のダウンロード",
+      "description": "経験値を20XP獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LateGameScaling",
+      "name": "レイトゲーム スケーリング",
+      "description": "対人戦ラウンド開始時に、2XPの経験値を獲得する。味方のコスト5チャンピオンの体力が12%、攻撃速度が12%増加する。\r\n\r\n<Rules>2025 Cyber City Tactician's Crown</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LateGameSpecialist",
+      "name": "レイトゲーム スペシャリスト",
+      "description": "レベル9に到達すると、27ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LatentForge",
+      "name": "未来の鍛冶場",
+      "description": "対人戦を8回終えると、「アーティファクトの金床」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LegionOfThrees",
+      "name": "3の軍団",
+      "description": "ランダムな紋章を1個獲得する。味方のコスト3チャンピオンと紋章アイテムを装備したすべての味方の体力が150、攻撃速度が12%増加する。\r\n\r\n<Rules>2021 Reckoning Championship</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LevelUp",
+      "name": "レベルアップ！",
+      "description": "経験値を購入する際、追加で経験値を2XP獲得する。即座に経験値を8XP獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Lillia19_HeroAugment",
+      "name": "はっちゃけダンス",
+      "description": "リリアを1体獲得する。味方の最も強いリリアが魔力ファイターとなり、ボード内を飛び跳ねて継続的にスタックする魔法ダメージを与える。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LivingForge",
+      "name": "歩く鍛冶場",
+      "description": "「アーティファクトの金床」を即座に1個獲得し、その後は対人戦ラウンドを10回終えるたびに1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LuckyGloves",
+      "name": "ラッキーグローブ",
+      "description": "「盗賊のグローブ」が毎回、そのチャンピオンにとって理想的なアイテムを付与するようになる。「スパーリング グローブ」を2個と4ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LuckyGlovesPlus",
+      "name": "ラッキーグローブ+",
+      "description": "「盗賊のグローブ」が毎回、そのチャンピオンにとって理想的なアイテムを付与するようになる。即座に「スパーリング グローブ」を2個獲得し、対人戦を4回行うと、もう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_LuxurySubscription",
+      "name": "豪華なサブスク",
+      "description": "コスト5のチャンピオンが1体と、★2のコスト1チャンピオンが1体と、5ゴールドが入ったパックを獲得する。\r\n\r\n次の2ステージの開始時に、そのパックを再び獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MadScience",
+      "name": "マッドサイエンス",
+      "description": "味方はランダムに巨大化または小型化する。\r\n\r\n巨大化した味方は12%の最大体力と16%の攻撃力および魔力を獲得する。小型化した味方は11%の耐久力と16%の攻撃速度を獲得する",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MagicRoll",
+      "name": "魔法のダイス",
+      "description": "3個のダイスを振る。その合計に応じて報酬を獲得する。\r\n\r\n",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MakeshiftArmorI",
+      "name": "即席アーマー",
+      "description": "アイテムを装備していないチャンピオンの物理防御と魔法防御が30増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MakeshiftArmorII",
+      "name": "即席アーマー II",
+      "description": "アイテムを装備していないチャンピオンの物理防御と魔法防御が55増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MarksmanApprentice",
+      "name": "マークスマンの見習い",
+      "description": "「リカーブ ボウ」を1個獲得する。対人戦を3回行ったあと、「B.F.ソード」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MaxBuild",
+      "name": "マックスビルド",
+      "description": "10回分のショップ無料リロールを獲得する。レベル9に到達すると、3回分のショップ無料リロールと「チャンピオン複製器」を1個獲得する。\r\n\r\n<Rules>Galaxies Championship, 2020</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Min_Max",
+      "name": "ミニマックス",
+      "description": "「黄金のアイテム除去装置」を1個、ランダムな素材アイテムを4個､4ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MissedConnections",
+      "name": "ミスコネクション",
+      "description": "すべてのコスト1チャンピオンを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MoneyHungry_NotBroken",
+      "name": "金に飢えし者",
+      "description": "即座に7ゴールドを獲得し、その後は各ステージ開始時に7ゴールドを獲得する。ゴールドを拾うとタクティシャンが大きくなる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MoneyHungryPlus",
+      "name": "金に飢えし者+",
+      "description": "即座に13ゴールドを獲得し、その後は各ステージ開始時に7ゴールドを獲得する。ゴールドを拾うとタクティシャンが大きくなる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_MoneyMonsoon",
+      "name": "金のモンスーン",
+      "description": "即座に、そして残りの試合の毎ラウンド、7ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_NestingAnvils",
+      "name": "入れ子の金床",
+      "description": "「アーティファクトの金床」を1個獲得する。開けた後、「素材アイテムの金床」を1個獲得する。それを開けた後6ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_NestingAnvilsPlus",
+      "name": "入れ子の金床+",
+      "description": "「アーティファクトの金床」を1個獲得する。開けた後、「素材アイテムの金床」を1個獲得する。それを開けた後8ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_NoScoutNoPivot",
+      "name": "偵察なし、変更なし",
+      "description": "対人戦に参加するチャンピオンはベンチに戻すことも、売却することもできない。対人戦後、味方チャンピオンの体力が1%、攻撃力と魔力が1%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Oceansong19_EconAugment",
+      "name": "発掘された原石",
+      "description": "対人戦の後、「ビーチポップ」の楽器で強化された「ビーチポップ」チャンピオン1種類につき、一定の確率で戦利品を発見できる！タリック、ゾーイ、レネクトンを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Olaf19_HeroAugment",
+      "name": "アックス クレッシェンド",
+      "description": "オラフを1体獲得する。最も強力なオラフが攻撃力マークスマンになり、スキルを発動するたびに強化される単体対象スキルを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Omelas",
+      "name": "生贄のダミー",
+      "description": "耐久力60%のダミーを1体獲得する。ダミーは生存している限り、味方チャンピオンが受けるダメージをすべて肩代わりする。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_OneBuffTwoBuff",
+      "name": "バフが1つ、バフが2つ",
+      "description": "「レッドバフ」を1個、「ブルーバフ」を1個、「チャンピオン複製器」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_OneTwoFive",
+      "name": "ワン、ツー、ファイブ！",
+      "description": "ランダムな素材アイテム1個、2ゴールド、ランダムなコスト5のチャンピオン1体を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_OneTwosThree",
+      "name": "ワン、ツーツー、スリー",
+      "description": "コスト1のチャンピオンを2体、コスト2のチャンピオンを2体、コスト3のチャンピオンを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PandorasBench",
+      "name": "パンドラのベンチ",
+      "description": "各ラウンドの開始時に、ベンチの右側3スロットにいるチャンピオンが、同じコストのランダムなチャンピオンに変化する。1ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PandorasBox",
+      "name": "超混乱発生装置",
+      "description": "フィールド上のチャンピオンを、コストティアが1つ上のランダムなチャンピオンに恒久的に変化させる(最大コストティア5)。その後、すべてのアイテムを再合成し、ランダムなゴールドオーグメントを1個とランダムな完成アイテムを1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PandorasItemsI",
+      "name": "パンドラのアイテム",
+      "description": "ラウンド開始時: ベンチのアイテムがランダムに変更される。\r\n\r\nランダムな素材アイテムを1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PandorasItemsIII",
+      "name": "パンドラのアイテム III",
+      "description": "ラウンド開始時: ベンチのアイテムがランダムに変更される。\r\n\r\n1個の「レディアント」アイテムを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PandorasItemsIIMinus",
+      "name": "パンドラのアイテム II",
+      "description": "ラウンド開始時: ベンチのアイテムがランダムに変更される。\r\n\r\nランダムな素材アイテムを2個と1ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PandorasItemsIIPlus",
+      "name": "パンドラのアイテム II+",
+      "description": "ラウンド開始時: ベンチのアイテムがランダムに変更される。\r\n\r\nランダムな素材アイテムを2個と4ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PandorasItemsIIPlusPlus",
+      "name": "パンドラのアイテム II++",
+      "description": "ラウンド開始時: ベンチのアイテムがランダムに変更される。\r\n\r\nランダムな素材アイテムを2個と7ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PartialAscension",
+      "name": "不完全アセンション",
+      "description": "戦闘開始から12秒経過すると、味方ユニットのダメージ増加効果が20%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PatienceIsAVirtue",
+      "name": "忍耐の美徳",
+      "description": "即座に5回分のリロールを獲得する。直前のラウンドでチャンピオンを購入していない場合、毎ラウンド1回分のリロールを無料で獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PatientStudy",
+      "name": "研究熱心",
+      "description": "対人戦ラウンドに勝利すると経験値を2XP、敗北すると経験値を3XP獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Pentakill19_GatheringStorm",
+      "name": "強まる嵐",
+      "description": "「Pentakill」チャンピオンは、特性「Pentakill」で敵をキルするたびに、恒久的に体力が6増加する。オラフ、ナー、カーサスを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Pilfer",
+      "name": "窃盗",
+      "description": "毎ラウンド、前回の戦闘で最初に倒したチャンピオンの★1コピーを獲得する。この方法で獲得したチャンピオンの総価値が最初に21ゴールドに到達した際に、「盗賊のグローブ」1個を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Pinata",
+      "name": "ピニャータ",
+      "description": "「ジャイアント ベルト」を3個所持した「ダミー」を1体獲得する。「ダミー」は700ダメージを受けるごとに1ゴールドをドロップする。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PlotArmor",
+      "name": "主人公補正",
+      "description": "味方チームの物理防御と魔法防御が10増加する。自身の体力が50%未満になると、戦闘終了までこの値が40に増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PortableForge",
+      "name": "ポータブル フォージ",
+      "description": "4つのアーティファクトから1つを選択。アーティファクトは独自の効果を持つ強力なアイテム。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PrismaticDestiny",
+      "name": "プリズムの運命",
+      "description": "ランダムなプリズムオーグメントを1個と2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PrismaticDestinyPlus",
+      "name": "プリズムの運命+",
+      "description": "ランダムなプリズムオーグメントを1個と7ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PrismaticTicket",
+      "name": "プリズムチケット",
+      "description": "ショップをリロールするたびに、45%の確率で無料リロール1回分を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_PromisedProtection",
+      "name": "確約された守護",
+      "description": "「プロテクターの誓い」を1個獲得する。「プロテクターの誓い」の装備者は、あらゆるソースから獲得するマナが15%、最大体力が175増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_QuickStreaks",
+      "name": "クイックストリーク",
+      "description": "連勝および連敗のカウントが2倍になる。2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_RadiantRascal",
+      "name": "輝く悪党",
+      "description": "「レディアント 盗賊のグローブ」を1個獲得する。毎ラウンド、ランダムなレディアントアイテムを2つ装備する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_RadiantRelic",
+      "name": "レディアントの遺物",
+      "description": "5個のレディアントアイテムの中から1個を選択する。「磁力式除去装置」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_RanduinsOmenAugment",
+      "name": "ランデュイン オーメン",
+      "description": "「ランデュイン オーメン」を1つ獲得する。このアイテムは、装備者と1マス以内の味方に40の物理防御と魔法防御を付与する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Recombobulator",
+      "name": "混乱回復装置",
+      "description": "フィールド上のチャンピオンを、コストティアが1つ上のランダムなチャンピオンに恒久的に変化させる(最大コストティア5)。「磁力式除去装置」を2個と3回分の無料リロールを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Renegade19_HighRolling",
+      "name": "ギャンブラー",
+      "description": "「反逆者」が敵をキルすると一定確率で戦利品がドロップする。クリティカル率に応じて出現率が上がる。戦利品の価値にもクリティカル判定があり、より多くの戦利品を獲得できる。キヤナを1体獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Renekton19_HeroAugment",
+      "name": "ライフガード勤務中",
+      "description": "レネクトンを1体獲得する。最も強いレネクトンが攻撃力ファイターになる。戦闘開始時は日光浴をしているが、味方が危険になると参戦する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Replication",
+      "name": "複製",
+      "description": "3つの素材アイテムから1つを選択。次の2ラウンドの間、その素材アイテムのコピーを1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ReunionShowI",
+      "name": "再結成ショー",
+      "description": "同じ特性を持つチャンピオンの10ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ReunionShowII",
+      "name": "再結成ショー II",
+      "description": "同じ特性を持つチャンピオンの16ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_RollingForDays",
+      "name": "ローリングデイズ",
+      "description": "10回分のショップ無料リロールを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Royalties",
+      "name": "印税",
+      "description": "「タクティシャンの王冠」と2ゴールドを獲得する。残りの試合の毎ラウンドに2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SalvageBin",
+      "name": "回収箱",
+      "description": "即座にランダムな完成アイテムを1個獲得する。また、対人戦を8回行うと、素材アイテムを1個獲得する。チャンピオンを売却すると、完成アイテムが素材に解体される(タクティシャンアイテムと紋章は除く)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SalvageBinPlus",
+      "name": "回収箱+",
+      "description": "即座にランダムな完成アイテムを1個獲得する。また、対人戦を4回行うと、素材アイテムを1個獲得する。チャンピオンを売却すると、完成アイテムが素材に解体される(タクティシャンアイテムと紋章は除く)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SeraphimsStaff",
+      "name": "セラフィムの杖",
+      "description": "「アークエンジェル スタッフ」を1個獲得する。装備者の魔力が110%以上だった場合、「アークエンジェル スタッフ」から2のマナ自動回復を追加で獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Sett19_HeroAugment",
+      "name": "パンチライン",
+      "description": "セトを1体獲得する。最も強力なセトが攻撃力ファイターとなり、敵をキルして吹き飛ばすパンチを繰り出す。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ShimmerscaleEssence",
+      "name": "シマースケールのエッセンス",
+      "description": "「ギャンブラーの剣」を1個獲得する。対人戦を6回行うと、「モーグル メイル」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ShoppingSpree",
+      "name": "買い物三昧",
+      "description": "レベルアップした際、自身のレベル+1と同じ数のショップのリロールを獲得する。7ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SilverDestiny",
+      "name": "シルバーの運命",
+      "description": "ランダムなシルバーオーグメントを1個と2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SilverDestinyPlus",
+      "name": "シルバーの運命+",
+      "description": "ランダムなシルバーオーグメントを1個と4ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SilverDestinyPlusPlus",
+      "name": "シルバーの運命++",
+      "description": "ランダムなシルバーオーグメントを1個と7ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SilverSpoon",
+      "name": "銀の匙",
+      "description": "経験値を10XP獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Slammin",
+      "name": "叩きつけ",
+      "description": "3ゴールドを獲得する。対人戦ラウンドが終了するたび、ベンチに消費アイテム以外のアイテムがなければ、2XPの経験値を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SlamminPlus",
+      "name": "叩きつけ+",
+      "description": "即座に4ゴールドと10XPを獲得する。対人戦ラウンドが終了するたび、ベンチに消費アイテム以外のアイテムがなければ、2XPの経験値を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SliceOfLife",
+      "name": "普通の日々",
+      "description": "ステージごとに2回、ランダムなチャンピオンを1体獲得する。そのコストはステージごとに増加する。この効果はコスト5のチャンピオンを1体入手すると終了する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SlightlyMagicRoll",
+      "name": "ちょっとだけ魔法のダイス",
+      "description": "ダイスを振る。出た目に応じて報酬を獲得する。\r\n\r\n",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SmallGrabBag",
+      "name": "小さな福袋",
+      "description": "ランダムな素材アイテムを2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SoloLeveling",
+      "name": "俺だけレベルアップ",
+      "description": "次の5回の対人戦で、味方チームのサイズが1になるが、ボードに配置したチャンピオンはステータスが大幅に増加する。そのチャンピオンがキルを獲得するたびに1 XPの経験値を獲得する。その後、素材アイテムを2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SoloPlate",
+      "name": "一人前プレート",
+      "description": "「ガーゴイル ストーンプレート」を1個獲得する。戦闘開始時に「ガーゴイル ストーンプレート」を装備している味方の列に他のユニットがいない場合、最大体力が17%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SoulAwakening",
+      "name": "ソウルの目覚め",
+      "description": "戦闘開始時: 味方チームの攻撃力と魔力が10秒間、毎秒1.5%増加する。最大スタック時、10%の追加確定ダメージを与える。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SpeedyDoubleKill",
+      "name": "高速ダブルキル",
+      "description": "「グインソー レイジブレード」を1個獲得する。2人のプレイヤーが敗退すると、40ゴールドを獲得する。\r\n\r\n<Rules>2021 Fates Championship</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SpiritOfRedemption",
+      "name": "リデンプションの魂",
+      "description": "「スピリット ビサージュ」を1個獲得する。5秒ごとに、「スピリット ビサージュ」が1マス以内の味方を、減少体力の8%回復する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SpreadingRoots",
+      "name": "広がる根",
+      "description": "ランダムな紋章を1個獲得する。戦闘を3回行ったあとに、もう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SpreadingRootsPlus",
+      "name": "広がる根+",
+      "description": "ランダムな紋章2個と2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Staffsmith",
+      "name": "杖鍛冶 II",
+      "description": "「ムダニ デカイ ロッド」から派生したランダムな完成アイテムを即座に1個獲得する。1ラウンド後にもう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_StaffSmith1",
+      "name": "杖鍛冶",
+      "description": "「ムダニ デカイ ロッド」から派生したランダムな完成アイテムを1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_StarOfTheShow",
+      "name": "ショーのスター",
+      "description": "★2でコスト1のタンク以外のチャンピオン1体と、そのチャンピオンが持ついずれかの特性の紋章1つを獲得する。ステージ3-1で、そのチャンピオンを6体追加で獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_StatsOnStats",
+      "name": "ステータス上のステータス！",
+      "description": "即座に、および5ラウンドごとに、ステータスを強化する消費アイテムを2個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_StatsOnStatsII",
+      "name": "ステータス上のステータスII",
+      "description": "即座に、および5ラウンドごとに、ステータスを強化する消費アイテムを3個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Steamroll",
+      "name": "テンポキープ",
+      "description": "対人戦に勝利すると、ショップの無料リロールを1回分獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SubmitToThePit",
+      "name": "怒涛のモッシュピット",
+      "description": "自分と対戦相手の前2列が「ピット」になる。味方は「ピット」内にいる間、毎秒2.5%の攻撃力と魔力を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SweetTreats",
+      "name": "甘いおやつ",
+      "description": "「アーティファクトの金床」を1個獲得する。味方チームは、チャンピオンに装備しているアイテム1個につき体力が16増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+      "name": "みじん切り",
+      "description": "「早業」で通常攻撃を250回行った後と1000回行った後、「完成アイテムの金床」を1個と7ゴールドを獲得する。ジグスとユナラを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SwordOverflow",
+      "name": "ソード オーバーフロー",
+      "description": "「B.F.ソード」を4個獲得する。味方の「B.F.ソード」が付与する攻撃速度が4%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Swordsmith",
+      "name": "剣鍛冶II",
+      "description": "「B.F.ソード」から派生したランダムな完成アイテムを即座に1個獲得する。1ラウンド後にもう1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_SwordSmith1",
+      "name": "剣鍛冶",
+      "description": "「B.F.ソード」から派生したランダムな完成アイテムを1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TacticiansKitchen",
+      "name": "タクティシャンの台所",
+      "description": "ランダムな紋章を1個獲得する。3ラウンド終了後に「タクティシャンのケープ」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TankApprentice",
+      "name": "タンクの見習い",
+      "description": "「ジャイアント ベルト」を1個獲得する。対人戦を3回行ったあと、「ネガトロン クローク」を1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TeamBuilding",
+      "name": "チーム構築",
+      "description": "「小型チャンピオン複製器」を1個獲得する。対人戦を5回行うと、さらにもう1個獲得する。\r\n\r\n<Rules>このアイテムを使うとコスト3以下のチャンピオンを1体獲得できる。</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ThatsThatEspresso",
+      "name": "エスプレッソ",
+      "description": "「リカーブ ボウ」を1個獲得する。味方チームの攻撃速度が10%増加する。戦闘開始から12秒後にこの効果は30%になる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TheDrop",
+      "name": "ドロップ",
+      "description": "戦闘開始から12秒経過すると、味方チームは最大体力の12%を回復し、敵は最大体力の8%にあたる確定ダメージを受ける。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TheDropGold",
+      "name": "ドロップ",
+      "description": "戦闘開始から12秒経過すると、味方チームは最大体力の16%を回復し、敵は最大体力の12%にあたる確定ダメージを受ける。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TheGoldenDragon",
+      "name": "黄金の龍",
+      "description": "「モーグル メイル」を1個獲得する。「モーグル メイル」を装備しているチャンピオンはチームスロットを1つ多く使用するが、体力が600、耐久力が15%増加する。\r\n\r\n<Rules>「モーグル メイル」はゴールドと戦闘力を付与する。</>\r\n<Rules>2022 Dragonlands Championship</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TheTower",
+      "name": "ザ・タワー",
+      "description": "巨大な「ダミー」を獲得する。4秒ごとに、最も近くにいる敵3体に対して電撃を放ち、それぞれに最大体力の5%にあたる確定ダメージを与える。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TheTraitTree",
+      "name": "特性の木",
+      "description": "ランダムな紋章3個と2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TheTraitTreePlus",
+      "name": "特性の木+",
+      "description": "ランダムな紋章3個、「再合成装置」1個、4ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ThreeFourTime",
+      "name": "3/4拍子",
+      "description": "3ゴールド、プレイヤー体力3、3回のリロールを即座に獲得する。さらに、4ラウンド後、コスト3のランダムなチャンピオン1体を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ThreeStepsAhead",
+      "name": "三手先を読む",
+      "description": "今後の対人戦で3回敗北すると、コスト5のチャンピオン1体と2個の素材アイテムを獲得する。\r\n\r\n<rules>Space Gods Tactician's Crown 2026</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TimeSkip",
+      "name": "時間スキップ",
+      "description": "次の3ラウンドの間、自分のショップが無効になる。その後、32XPを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TonsOfStatsI",
+      "name": "ステータスマシマシ",
+      "description": "味方チームの体力が44、攻撃力が4%、魔力が4%、物理防御が4、魔法防御が4、攻撃速度が4%、マナが4増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TonsOfStatsII",
+      "name": "ステータス超マシマシ",
+      "description": "味方チームの体力が88、攻撃力が8%、魔力が8%、物理防御が8、魔法防御が8、攻撃速度が8%、マナが8増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TradeSector",
+      "name": "トレードセクター",
+      "description": "毎ラウンド、ショップのリロール1回分を獲得する。2ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TradeSectorPlus",
+      "name": "トレードセクター+",
+      "description": "毎ラウンド、ショップのリロール1回分を獲得する。8ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TraitLadder",
+      "name": "特性ラダー",
+      "description": "ランダムな紋章を1個獲得する。プレイヤーとの戦闘で2種類の重複しない特性を発動させると、報酬を獲得する。その後、必要な特性の数と報酬の量が増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TrueDamage19_PainIntoPassion",
+      "name": "痛みを情熱に",
+      "description": "Aサイドでは、「True Damage」チャンピオンはアクセサリーを30個集めるごとに、攻撃速度が1%、体力が10増加する。Bサイドでは、戦闘に負けると3ゴールドを獲得する。\r\n\r\nケネン、キヤナ、セナを1体ずつ獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_TwinGuardians",
+      "name": "ツインガーディアン",
+      "description": "最前列にちょうど2体の味方が配置されている場合、それらの味方の体力が100、物理防御が35、魔法防御が35増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_UpwardMobility",
+      "name": "上方移動",
+      "description": "経験値の購入コストが1低下する。レベルアップするたびに体力が2増加し、ショップのリロールを2回分獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_URF",
+      "name": "U.R.F.",
+      "description": "「へら」を1個獲得する。「へら」および「フライパン」アイテムが攻撃速度を20%、マナ自動回復を3増加させる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_UrfsGrabBag",
+      "name": "アーフの福袋",
+      "description": "「へら」を1個、ランダムな素材アイテムを3個、5ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VerticalityI",
+      "name": "垂直性",
+      "description": "チャンピオンは、同じ特性を共有する味方1体ごとに攻撃力が1%、魔力が1%、物理防御が1.5、魔法防御が1.5増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VerticalityII",
+      "name": "垂直性 II",
+      "description": "チャンピオンは、同じ特性を共有する味方1体ごとに攻撃力が2%、魔力が2%、物理防御が2、魔法防御が2増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VerticalityIII",
+      "name": "垂直性 III",
+      "description": "チャンピオンは、同じ特性を共有する味方1体ごとに攻撃力が3.5%、魔力が3.5%、物理防御が3、魔法防御が3増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VIPAccess",
+      "name": "ブラインドボックス",
+      "description": "ランダムなゴールドオーグメントを1個獲得するが、5ゴールドを失う。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VIPAccessII",
+      "name": "ブラインドボックス II",
+      "description": "ランダムなプリズムオーグメントを1個獲得するが、8ゴールドを失う。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VIPAccessIIPlus",
+      "name": "ブラインドボックス II",
+      "description": "ランダムなプリズムオーグメントを1個獲得するが、12ゴールドを失う。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VIPAccessPlus",
+      "name": "ブラインドボックス",
+      "description": "ランダムなゴールドオーグメントを1個獲得するが、8ゴールドを失う。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_VIPAccessPlusPlus",
+      "name": "ブラインドボックス",
+      "description": "ランダムなゴールドオーグメントを1個獲得するが、14ゴールドを失う。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_WandOverflow",
+      "name": "ワンド オーバーフロー",
+      "description": "「ムダニ デカイ ロッド」を4個獲得する。自分の「ムダニ デカイ ロッド」が付与する攻撃速度が5%増加する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_Warpath",
+      "name": "ウォーパス",
+      "description": "★2のコスト2チャンピオンを1体獲得する。プレイヤーに80ダメージを与えると、高コストのチャンピオンとアイテムが入ったチェストを1個獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_WeStickTogether",
+      "name": "いつでも一緒",
+      "description": "ランダムな特性の紋章1つと「完成アイテムの金床」1つを獲得する。その特性を持つ味方は攻撃速度が25%増加する。\r\n \r\n\r\n<Rules>2025 Into The Arcane Tactician's Crown</>",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_WorldTour",
+      "name": "ワールドツアー",
+      "description": "対人戦を7回行うたびに、「完成アイテムの金床」を1個を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_WorththeWait",
+      "name": "待つ価値あり",
+      "description": "ランダムなコスト1のチャンピオンを1体獲得する。試合終了まで各ラウンドの開始時にそのユニットのコピーを1体得る。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_WorththeWaitII",
+      "name": "待つ価値あり II",
+      "description": "ランダムなコスト2のチャンピオンを2体獲得する。試合終了まで各ラウンドの開始時にそのユニットのコピーを1体得る。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_WovenMagic",
+      "name": "紡がれし魔法",
+      "description": "ランダムな素材アイテムを1個獲得する。味方チャンピオンが2200マナを消費するごとに、追加の素材アイテムを獲得する(最大: 0/3)。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_YoungAndWildAndFree",
+      "name": "自由奔放",
+      "description": "ドラフトラウンドで常に自由に移動できる。5ゴールドを獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ZekesHeraldAugment",
+      "name": "ジークの使者",
+      "description": "「ジークの使者」を獲得する。このアイテムは、装備者および同じ横列2マス以内にいる味方の攻撃速度を33%増加させる。",
+      "tier": "",
+      "statistics_allowed": false
+    },
+    {
+      "id": "DA_ZZRotAugment",
+      "name": "ジ＝ロット ポータル",
+      "description": "巨大なヴォイドスポーンを召喚するアイテム「ジ＝ロット・ポータル」を獲得する。",
+      "tier": "",
+      "statistics_allowed": false
+    }
+  ],
+  "compositions": [],
+  "synergies": []
 }
