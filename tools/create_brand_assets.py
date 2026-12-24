@@ -12,6 +12,7 @@ def cover(im,size):
     return im.crop((x,y,x+w,y+h))
 cover(source,(960,544)).save(folder/"splash.bmp",format="BMP")
 cover(source,(960,544)).save(folder/"pic0.png",format="PNG",optimize=True)
+cover(source,(960,544)).save(folder/"startup.png",format="PNG",optimize=True)
 icon=ImageEnhance.Brightness(cover(source,(128,128)).filter(ImageFilter.GaussianBlur(1.2))).enhance(.52).convert("RGBA")
 mask=Image.new("L",(128,128),0); ImageDraw.Draw(mask).rounded_rectangle((3,3,124,124),radius=23,fill=255); icon.putalpha(mask)
 d=ImageDraw.Draw(icon); d.rounded_rectangle((3,3,124,124),radius=23,outline=(238,190,102,255),width=4)
