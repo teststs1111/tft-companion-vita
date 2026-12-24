@@ -84,7 +84,10 @@ struct CompositionAugmentSynergy {
     std::uint32_t sample_size = 0;
     std::string patch;
     std::string rank_filter;
+    std::string region;
+    std::string set_id;
     std::string source;
+    std::string updated_at;
 };
 
 struct Catalog {
