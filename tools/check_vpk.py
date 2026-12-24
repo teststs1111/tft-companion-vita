@@ -9,6 +9,10 @@ from pathlib import PurePosixPath
 REQUIRED = {
     "eboot.bin",
     "sce_sys/param.sfo",
+    "sce_sys/icon0.png",
+    "sce_sys/pic0.png",
+    "sce_sys/livearea/contents/startup.png",
+    "data/splash.bmp",
     "data/catalog.json",
     "data/fonts/NotoSansJP-Regular.otf",
     "data/fonts/OFL.txt",
