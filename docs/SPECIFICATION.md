@@ -96,3 +96,23 @@ Updates must be atomic: validate a complete new package before replacing the cur
 ## Current implementation status
 
 The first commit establishes a minimal SDL2 application shell and a GitHub Actions VitaSDK build workflow. The initial screen is a visual navigation scaffold; text rendering, Japanese font support, and real feature screens are not implemented yet.
+
+## Implemented vertical slice (current)
+
+- Japanese rendering uses SDL2_ttf with Noto Sans JP. The font and its SIL Open Font License text are fetched during CI and bundled into the VPK.
+- The UI has a six-section home screen and list/detail panels for compositions, items, augments, and champions.
+- Touch input, SDL game-controller button mapping, D-pad navigation, and text-input search are wired.
+- Composition lists can be sorted by average placement, top-four rate, first-place rate, and pick rate.
+- Catalog data is loaded from a versioned JSON package. A clearly labelled demo catalog is used until approved live data sources are integrated.
+- Favorites and comparison selections are persisted through SDL's per-app preference directory.
+- CI validates catalog references, builds the Vita SELF/VPK, and checks required VPK contents before publishing the artifact.
+
+## Remaining implementation work
+
+- Replace demo catalog values with current-set data from approved sources.
+- Add a complete on-screen search keyboard suitable for Vita-only use.
+- Complete item recipe graph and composition board/level progression visualization.
+- Add composition/augment synergy sorting and filtering with rank/patch/sample provenance.
+- Finish two/three-composition comparison layout and favorite management controls.
+- Implement safe data-package update/download and rollback.
+- Test the VPK on a physical Vita and tune memory, font rendering, and input behaviour.
