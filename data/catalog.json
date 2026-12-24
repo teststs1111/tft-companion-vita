@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "set_id": "DEMO",
+  "patch": "DEMO",
+  "locale": "ja_JP",
+  "generated_at": "not-real-data",
+  "source_attribution": "Illustrative UI sample only; not official TFT data.",
+  "items": [
+    {"id":"item_bfsword","name":"B.F.ソード","description":"素材アイテム（仮データ）","components":[]},
+    {"id":"item_recurve","name":"リカーブボウ","description":"素材アイテム（仮データ）","components":[]},
+    {"id":"item_rod","name":"ムダニデカイロッド","description":"素材アイテム（仮データ）","components":[]},
+    {"id":"item_ie","name":"インフィニティ エッジ","description":"クリティカル関連アイテム（仮データ）","components":["item_bfsword","item_bfsword"]},
+    {"id":"item_rageblade","name":"グインソー レイジブレード","description":"攻撃速度関連アイテム（仮データ）","components":["item_recurve","item_rod"]},
+    {"id":"item_giant_slayer","name":"ジャイアント スレイヤー","description":"耐久力の高い敵へのダメージ（仮データ）","components":["item_bfsword","item_recurve"]}
+  ],
+  "traits": [
+    {"id":"trait_demo_frontline","name":"前衛","description":"耐久力を重視した特性（仮データ）","breakpoints":[2,4,6]},
+    {"id":"trait_demo_carry","name":"マークスマン","description":"火力を重視した特性（仮データ）","breakpoints":[2,4,6]}
+  ],
+  "champions": [
+    {"id":"champion_demo_1","name":"デモキャリー","cost":4,"ability":"遠距離攻撃スキル（仮データ）","traits":["trait_demo_carry"],"recommended_items":["item_ie","item_rageblade"]},
+    {"id":"champion_demo_2","name":"デモタンク","cost":3,"ability":"防御系スキル（仮データ）","traits":["trait_demo_frontline"],"recommended_items":["item_giant_slayer"]},
+    {"id":"champion_demo_3","name":"デモサポート","cost":2,"ability":"補助系スキル（仮データ）","traits":["trait_demo_carry"],"recommended_items":["item_rageblade"]}
+  ],
+  "augments": [
+    {"id":"augment_demo_1","name":"戦闘強化（サンプル）","description":"戦闘向けのボーナスを獲得する（仮説明）。","tier":"ゴールド","statistics_allowed":true,"statistics":{"average_placement":4.2,"top_four_rate":0.54,"first_rate":0.12,"pick_rate":0.065,"sample_size":12000,"set_id":"DEMO","patch":"DEMO","rank_filter":"全ランク","region":"全地域","source":"画面確認用の仮データ","updated_at":"実データではありません"}},
+    {"id":"augment_demo_2","name":"成長促進（サンプル）","description":"進行を助けるボーナスを獲得する（仮説明）。","tier":"シルバー","statistics_allowed":true},
+    {"id":"augment_demo_3","name":"プリズマティックの王冠（サンプル）","description":"チーム全体に強力なボーナスを獲得する（仮説明）。","tier":"プリズマティック","statistics_allowed":true}
+  ],
+  "compositions": [
+    {
+      "id":"composition_demo",
+      "name":"デモ構成（仮）",
+      "carry":"デモキャリー",
+      "summary":"画面遷移とレイアウト確認専用の仮構成です。",
+      "units":[
+        {"champion_id":"champion_demo_1","item_ids":["item_ie","item_rageblade"],"role":"キャリー"},
+        {"champion_id":"champion_demo_2","item_ids":["item_giant_slayer"],"role":"メインタンク"},
+        {"champion_id":"champion_demo_3","item_ids":[],"role":"サポート"}
+      ],
+      "traits":["trait_demo_carry","trait_demo_frontline"],
+      "statistics":{
+        "average_placement":4.2,
+        "top_four_rate":0.54,
+        "first_rate":0.12,
+        "pick_rate":0.065,
+        "sample_size":12000,
+        "set_id":"DEMO",
+        "patch":"DEMO",
+        "rank_filter":"全ランク",
+        "region":"全地域",
+        "source":"画面確認用の仮データ",
+        "updated_at":"実データではありません"
+      }
+    }
+  ],
+  "synergies": [
+    {"composition_id":"composition_demo","augment_id":"augment_demo_1","average_placement":4.05,"top_four_rate":0.58,"sample_size":1500,"patch":"DEMO","rank_filter":"全ランク","source":"画面確認用の仮データ"},
+    {"composition_id":"composition_demo","augment_id":"augment_demo_2","average_placement":4.35,"top_four_rate":0.52,"sample_size":900,"patch":"DEMO","rank_filter":"全ランク","source":"画面確認用の仮データ"}
+  ]
+}
