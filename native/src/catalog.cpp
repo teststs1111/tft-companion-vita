@@ -209,8 +209,8 @@ Catalog make_demo_catalog() {
     data.compositions.push_back(comp);
 
     data.synergies = {
-        {"composition_demo", "augment_demo_1", 4.05F, 0.58F, 1500, "DEMO", "全ランク", "画面確認用の仮データ"},
-        {"composition_demo", "augment_demo_2", 4.35F, 0.52F, 900, "DEMO", "全ランク", "画面確認用の仮データ"}
+        {"composition_demo", "augment_demo_1", 4.05F, 0.58F, 1500, "DEMO", "全ランク", "全地域", "DEMO", "画面確認用の仮データ", "実データではありません"},
+        {"composition_demo", "augment_demo_2", 4.35F, 0.52F, 900, "DEMO", "全ランク", "全地域", "DEMO", "画面確認用の仮データ", "実データではありません"}
     };
 
     return data;
