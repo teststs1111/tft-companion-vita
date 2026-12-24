@@ -12,6 +12,7 @@ enum class Page {
     Items,
     Augments,
     Champions,
+    Traits,
     Favorites,
     Compare,
     Detail
