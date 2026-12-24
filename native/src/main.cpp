@@ -105,6 +105,45 @@ void drawText(SDL_Renderer* renderer, int x, int y, const std::string& text,
     SDL_RenderCopy(renderer, it->second.texture, nullptr, &destination);
 }
 
+int drawTextWrapped(SDL_Renderer* renderer, int x, int y, const std::string& text,
+                     int max_width, int size, SDL_Color color, int max_lines = 4) {
+    if (text.empty() || max_lines <= 0) return 0;
+    TTF_Font* font = font_for(size);
+    if (!font) return 0;
+    std::string line;
+    int rendered_lines = 0;
+    const int line_height = TTF_FontLineSkip(font);
+    auto flush_line = [&]() {
+        if (line.empty() || rendered_lines >= max_lines) return;
+        drawText(renderer, x, y + rendered_lines * line_height, line, size, color);
+        ++rendered_lines;
+        line.clear();
+    };
+    for (std::size_t i = 0; i < text.size();) {
+        const unsigned char lead = static_cast<unsigned char>(text[i]);
+        std::size_t count = lead < 0x80 ? 1 : (lead & 0xE0) == 0xC0 ? 2 :
+                            (lead & 0xF0) == 0xE0 ? 3 : (lead & 0xF8) == 0xF0 ? 4 : 1;
+        count = std::min(count, text.size() - i);
+        const std::string glyph = text.substr(i, count);
+        i += count;
+        if (glyph == "\n") {
+            flush_line();
+            if (rendered_lines >= max_lines) break;
+            continue;
+        }
+        const std::string candidate = line + glyph;
+        int width = 0, height = 0;
+        if (!line.empty() && TTF_SizeUTF8(font, candidate.c_str(), &width, &height) == 0 &&
+            width > max_width) {
+            flush_line();
+            if (rendered_lines >= max_lines) break;
+        }
+        line += glyph;
+    }
+    if (rendered_lines < max_lines) flush_line();
+    return rendered_lines * line_height;
+}
+
 void rect(SDL_Renderer* renderer, int x, int y, int w, int h, SDL_Color color) {
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
     SDL_SetRenderDrawColor(renderer, color.r, color.g, color.b, color.a);
@@ -605,7 +644,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             const auto item_it = std::find_if(data.items.begin(), data.items.end(),
                 [&](const tft::Item& item) { return item.name == selected; });
             if (item_it != data.items.end()) {
-                drawText(renderer, 492, y, item_it->description, 16, kMuted); y += 30;
+                drawTextWrapped(renderer, 492, y, item_it->description, 420, 14, kMuted, 3); y += 58;
                 if (item_it->components.empty())
                     drawText(renderer, 492, y, "合成レシピ：未収録", 15, kMuted);
                 else
@@ -632,7 +671,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             if (augment_it != data.augments.end()) {
             const auto& augment = *augment_it;
             drawText(renderer, 492, y, augment.tier.empty() ? "ティア：未収録" : "ティア： " + augment.tier, 16, kMuted); y += 28;
-            drawText(renderer, 492, y, augment.description, 15, kMuted); y += 32;
+            drawTextWrapped(renderer, 492, y, augment.description, 420, 14, kMuted, 4); y += 76;
             if (augment.statistics_allowed && augment.statistics.sample_size > 0) {
                 drawText(renderer, 492, y, "平均順位： " + std::to_string(augment.statistics.average_placement) +
                     " / TOP4： " + std::to_string(static_cast<int>(augment.statistics.top_four_rate * 100)) + "%", 14, kMuted); y += 22;
@@ -661,7 +700,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             if (champion_it != data.champions.end()) {
                 const auto& champion = *champion_it;
                 drawText(renderer, 492, y, "コスト： " + std::to_string(champion.cost), 16, kMuted); y += 30;
-                drawText(renderer, 492, y, champion.ability.empty() ? "スキル説明：未収録" : champion.ability, 15, kMuted); y += 35;
+                drawTextWrapped(renderer, 492, y, champion.ability.empty() ? "スキル説明：未収録" : champion.ability, 420, 14, kMuted, 4); y += 76;
                 drawText(renderer, 492, y, champion.traits.empty() ? "特性：未収録" : "特性： " + join_names(data, champion.traits, 1), 15, kMuted); y += 30;
                 drawText(renderer, 492, y, champion.recommended_items.empty() ? "推奨装備：未収録" : "推奨装備： " + join_names(data, champion.recommended_items, 0), 14, kMuted);
             }
@@ -669,7 +708,7 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
             const auto trait_it = std::find_if(data.traits.begin(), data.traits.end(),
                 [&](const tft::Trait& trait) { return trait.name == selected; });
             if (trait_it != data.traits.end()) {
-                drawText(renderer, 492, y, trait_it->description.empty() ? "特性説明：未収録" : trait_it->description, 16, kMuted); y += 34;
+                drawTextWrapped(renderer, 492, y, trait_it->description.empty() ? "特性説明：未収録" : trait_it->description, 420, 14, kMuted, 4); y += 76;
                 std::string breakpoints = trait_it->breakpoints.empty() ? "発動人数：未収録" : "発動人数： ";
                 for (std::size_t i = 0; i < trait_it->breakpoints.size(); ++i) {
                     if (i) breakpoints += " / ";
