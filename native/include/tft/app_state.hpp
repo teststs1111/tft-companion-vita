@@ -1,0 +1,32 @@
+#pragma once
+
+#include <cstddef>
+#include <string>
+#include <vector>
+
+namespace tft {
+
+enum class Page {
+    Home,
+    Compositions,
+    Items,
+    Augments,
+    Champions,
+    Favorites,
+    Compare,
+    Detail
+};
+
+struct AppState {
+    Page page = Page::Home;
+    Page previous_page = Page::Home;
+    std::size_t selected_index = 0;
+    std::size_t detail_index = 0;
+    std::vector<std::string> favorite_composition_ids;
+    std::vector<std::string> compare_composition_ids;
+    std::string search_query;
+    bool search_active = false;
+    bool running = true;
+};
+
+} // namespace tft
