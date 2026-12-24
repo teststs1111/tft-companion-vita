@@ -3,7 +3,7 @@
   "set_id": "SET19",
   "patch": "16.24.1",
   "locale": "ja_JP",
-  "generated_at": "2026-12-24T12:39:10+00:00",
+  "generated_at": "2026-12-24T12:50:26+00:00",
   "source_attribution": "Static game data: Riot Games Data Dragon. No composition statistics included.",
   "items": [
     {
@@ -3634,7 +3634,7 @@
     {
       "id": "DA_MagicRoll",
       "name": "魔法のダイス",
-      "description": "3個のダイスを振る。その合計に応じて報酬を獲得する。\r\n\r\n",
+      "description": "3個のダイスを振る。その合計に応じて報酬を獲得する。",
       "tier": "",
       "statistics_allowed": false
     },
@@ -4075,7 +4075,7 @@
     {
       "id": "DA_SlightlyMagicRoll",
       "name": "ちょっとだけ魔法のダイス",
-      "description": "ダイスを振る。出た目に応じて報酬を獲得する。\r\n\r\n",
+      "description": "ダイスを振る。出た目に応じて報酬を獲得する。",
       "tier": "",
       "statistics_allowed": false
     },
