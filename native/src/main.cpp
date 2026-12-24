@@ -173,9 +173,19 @@ std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState&
                 matches(comp.id) || trait_match) result.push_back(comp.name);
         }
     } else if (state.page == tft::Page::Items) {
-        for (const auto& item : data.items)
-            if (matches(item.name) || matches(item.description) || matches(item.id))
+        for (const auto& item : data.items) {
+            bool recipe_match = false;
+            for (const auto& component_id : item.components) {
+                const auto component = std::find_if(data.items.begin(), data.items.end(),
+                    [&](const tft::Item& candidate) { return candidate.id == component_id; });
+                if (component != data.items.end() && matches(component->name)) {
+                    recipe_match = true;
+                    break;
+                }
+            }
+            if (matches(item.name) || matches(item.description) || matches(item.id) || recipe_match)
                 result.push_back(item.name);
+        }
     } else if (state.page == tft::Page::Augments) {
         for (const auto& augment : data.augments)
             if (matches(augment.name) || matches(augment.description) || matches(augment.tier))
