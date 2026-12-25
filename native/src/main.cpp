@@ -518,7 +518,7 @@ tft::Catalog load_preferred_catalog(bool& using_user_data) {
 
 SDL_Texture* gSplashTexture = nullptr;
 
-void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
+void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Catalog& data) {
     if (gSplashTexture) {
         SDL_SetTextureAlphaMod(gSplashTexture, 105);
         SDL_Rect full{0, 0, kWidth, kHeight};
@@ -549,7 +549,18 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state) {
         }
         drawText(renderer, x + 28, y + 34, labels[static_cast<std::size_t>(i)], 23, kText);
     }
-    drawText(renderer, 32, 500, "十字キー：選択   ○：決定   ×：戻る   START：終了/ホーム", 16, kMuted);
+    const std::string catalog_summary = "収録：チャンピオン " +
+        std::to_string(data.champions.size()) + " / 特性 " +
+        std::to_string(data.traits.size()) + " / アイテム " +
+        std::to_string(data.items.size()) + " / オーグメント " +
+        std::to_string(data.augments.size());
+    drawText(renderer, 32, 478, catalog_summary, 13, kMuted);
+    const std::string composition_summary = data.compositions.empty()
+        ? "構成・統計データ：未収録（実データ連携待ち）"
+        : "構成データ：" + std::to_string(data.compositions.size()) + "件";
+    drawText(renderer, 32, 497, composition_summary, 13,
+        data.compositions.empty() ? kWarning : kMuted);
+    drawText(renderer, 32, 520, "十字キー：選択   ○：決定   ×：戻る   START：終了/ホーム", 14, kMuted);
 }
 
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
@@ -989,7 +1000,7 @@ int main(int, char**) {
         SDL_SetRenderDrawColor(renderer, kBackground.r, kBackground.g, kBackground.b, 255);
         SDL_RenderClear(renderer);
         draw_header(renderer, state, catalog, using_user_data);
-        if (state.page == tft::Page::Home) draw_home(renderer, state);
+        if (state.page == tft::Page::Home) draw_home(renderer, state, catalog);
         else draw_list(renderer, catalog, state);
         SDL_RenderPresent(renderer);
         SDL_Delay(16);
