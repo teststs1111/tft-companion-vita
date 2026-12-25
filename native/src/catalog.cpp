@@ -100,6 +100,7 @@ Catalog load_catalog_file(const std::string& path) {
                 comp.name = value.value("name", std::string{});
                 comp.carry = value.value("carry", std::string{});
                 comp.summary = value.value("summary", std::string{});
+                comp.tier = value.value("tier", std::string{});
                 comp.traits = strings(value, "traits");
                 if (value.contains("level_progression") && value["level_progression"].is_array()) {
                     for (const auto& level_value : value["level_progression"]) {
