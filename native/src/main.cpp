@@ -625,7 +625,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
                 rect(renderer, 116, 462, 66, 15, SDL_Color{34, 46, 64, 255});
                 drawText(renderer, 123, 465, "NO DATA", 7, SDL_Color{132, 153, 178, 255});
             } else {
-                drawTextWrapped(renderer, 116, 463, expanded->item_priority, 490, 10, kAccent, 1);
+                drawTextWrapped(renderer, 116, 463, expanded->item_priority, 490, 10, kAccent, 3);
             }
             drawText(renderer, 30, 501,
                 "CARRY  " + (expanded->carry.empty() ? "NO DATA" : expanded->carry) +
