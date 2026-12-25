@@ -71,6 +71,10 @@ struct Composition {
     std::string carry;
     std::string summary;
     std::string tier;
+    std::string early_game;
+    std::string mid_game;
+    std::string late_game;
+    std::string item_priority;
     std::vector<CompositionUnit> units;
     std::vector<std::string> traits;
     std::vector<CompositionLevel> level_progression;
