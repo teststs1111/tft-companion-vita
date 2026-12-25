@@ -651,7 +651,10 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
                     rect(renderer, px, py, cw - 6, ch - 6, SDL_Color{54, 77, 105, 255});
                     drawText(renderer, px + 1, py + 2, name, 7, kText);
                 }
-            } else {\n                rect(renderer, bx + 78, by + 30, 104, 20, SDL_Color{34, 46, 64, 255});\n                drawText(renderer, bx + 95, by + 34, "NO DATA", 9, SDL_Color{132, 153, 178, 255});\n            }
+            } else {
+                rect(renderer, bx + 78, by + 30, 104, 20, SDL_Color{34, 46, 64, 255});
+                drawText(renderer, bx + 95, by + 34, "NO DATA", 9, SDL_Color{132, 153, 178, 255});
+            }
             drawText(renderer, 650, 516, "配置は自陣側のみ表示", 8, kMuted);
         }
     }
