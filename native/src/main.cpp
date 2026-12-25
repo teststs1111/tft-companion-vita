@@ -607,22 +607,29 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
             rect(renderer, 18, 374, 924, 148, SDL_Color{20, 29, 44, 255});
             rect(renderer, 18, 374, 924, 3, kAccent);
             drawText(renderer, 30, 381, expanded->name + "  ▼ 詳細（同じカード／○で閉じる）", 14, kText);
-            const std::string early = expanded->early_game.empty()
-                ? "未収録：強い盤面を優先し、連勝／連敗方針を決める" : expanded->early_game;
-            const std::string mid = expanded->mid_game.empty()
-                ? "未収録：主力と前衛を強化し、必要なタイミングで盤面を安定" : expanded->mid_game;
-            const std::string late = expanded->late_game.empty()
-                ? "未収録：最終構成へ移行し、キャリーとタンクを完成させる" : expanded->late_game;
-            const std::string items = expanded->item_priority.empty()
-                ? "構成別素材優先度：未収録（主力装備とタンク装備を基準に選択）"
-                : "素材優先度： " + expanded->item_priority;
-            drawText(renderer, 30, 402, "序盤  " + early, 10, kText);
-            drawText(renderer, 30, 422, "中盤  " + mid, 10, kText);
-            drawText(renderer, 30, 442, "終盤  " + late, 10, kText);
-            drawTextWrapped(renderer, 30, 463, items, 555, 10, kAccent, 2);
+            const auto draw_guide_line = [&](int y, const std::string& label,
+                                             const std::string& value) {
+                drawText(renderer, 30, y + 2, label, 9, kMuted);
+                if (value.empty()) {
+                    rect(renderer, 78, y, 66, 15, SDL_Color{34, 46, 64, 255});
+                    drawText(renderer, 85, y + 3, "NO DATA", 7, SDL_Color{132, 153, 178, 255});
+                } else {
+                    drawTextWrapped(renderer, 78, y + 1, value, 540, 10, kText, 1);
+                }
+            };
+            draw_guide_line(402, "EARLY", expanded->early_game);
+            draw_guide_line(422, "MID", expanded->mid_game);
+            draw_guide_line(442, "LATE", expanded->late_game);
+            drawText(renderer, 30, 465, "ITEM PRIORITY", 8, kMuted);
+            if (expanded->item_priority.empty()) {
+                rect(renderer, 116, 462, 66, 15, SDL_Color{34, 46, 64, 255});
+                drawText(renderer, 123, 465, "NO DATA", 7, SDL_Color{132, 153, 178, 255});
+            } else {
+                drawTextWrapped(renderer, 116, 463, expanded->item_priority, 490, 10, kAccent, 1);
+            }
             drawText(renderer, 30, 501,
-                "主軸：" + (expanded->carry.empty() ? "未収録" : expanded->carry) +
-                "  /  ユニット：" + std::to_string(expanded->units.size()) + "体", 10, kMuted);
+                "CARRY  " + (expanded->carry.empty() ? "NO DATA" : expanded->carry) +
+                "  /  UNITS  " + std::to_string(expanded->units.size()), 9, kMuted);
             drawText(renderer, 650, 399, "自陣配置例（7×4）", 10, kAccent);
             constexpr int bx = 650, by = 416, cw = 40, ch = 24;
             bool has_position = false;
@@ -644,7 +651,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
                     rect(renderer, px, py, cw - 6, ch - 6, SDL_Color{54, 77, 105, 255});
                     drawText(renderer, px + 1, py + 2, name, 7, kText);
                 }
-            } else drawText(renderer, bx + 12, by + 32, "配置データ未収録", 10, kMuted);
+            } else {\n                rect(renderer, bx + 78, by + 30, 104, 20, SDL_Color{34, 46, 64, 255});\n                drawText(renderer, bx + 95, by + 34, "NO DATA", 9, SDL_Color{132, 153, 178, 255});\n            }
             drawText(renderer, 650, 516, "配置は自陣側のみ表示", 8, kMuted);
         }
     }
