@@ -530,7 +530,10 @@ tft::Catalog load_preferred_catalog(bool& using_user_data) {
     const std::string writable_path = user_catalog_path();
     if (!writable_path.empty()) {
         tft::Catalog user_catalog = tft::load_catalog_file(writable_path);
-        if (catalog_has_required_data(user_catalog)) {
+        const bool has_tier_list = std::any_of(user_catalog.compositions.begin(),
+            user_catalog.compositions.end(),
+            [](const tft::Composition& comp) { return !comp.tier.empty(); });
+        if (catalog_has_required_data(user_catalog) && has_tier_list) {
             using_user_data = true;
             return user_catalog;
         }
@@ -975,7 +978,7 @@ int main(int, char**) {
                     if (state.page != tft::Page::Home) {
                         state.page = tft::Page::Home; state.selected_index = 0;
                     } else state.running = false;
-                } else if (key == SDLK_SLASH) {
+                } else if (key == SDLK_SLASH && state.page != tft::Page::Home) {
                     state.search_active = true; state.search_query.clear(); state.search_key_index = 0; SDL_StartTextInput();
                 } else if (state.page == tft::Page::Home) {
                     const std::size_t count = catalog.compositions.size();
