@@ -21,3 +21,5 @@ Data Dragon source: https://developer.riotgames.com/docs/tft
 ## PS Vita user data override
 
 The app checks its SDL per-app preference directory for `catalog.json` before loading the bundled `app0:/data/catalog.json`. The preference directory is the same directory used for `user.json` (resolved by `SDL_GetPrefPath("TFTCompanion", "TFTCompanion")`). To update the catalog without reinstalling the VPK, copy a validated normalized catalog to that directory as `catalog.json`, then restart the app. If the external file is missing or invalid, the bundled offline catalog remains in use. Favorites and comparison selections are stored separately in `user.json` and are not overwritten by catalog updates.
+
+Static-data refreshes keep the curated composition patch (derived from each composition's statistics.patch) separate from static_data_version. If there is no single shared game patch, the top-level patch remains `unknown` rather than being populated with a Data Dragon version.
