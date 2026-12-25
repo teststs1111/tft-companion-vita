@@ -4599,48 +4599,58 @@
       "units": [
         {
           "champion_id": "DA_BaronNashor19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_JeweledGauntlet"
+          ],
+          "role": "メインキャリー"
         },
         {
           "champion_id": "DA_Garen19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_GargoyleStoneplate"
+          ],
+          "role": "タンク"
         },
         {
           "champion_id": "DA_19_Ahri",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_JeweledGauntlet"
+          ],
+          "role": "サブキャリー"
         },
         {
           "champion_id": "DA_DrMundo19",
           "item_ids": [],
-          "role": ""
+          "role": "前衛"
         },
         {
           "champion_id": "DA_Leona19",
           "item_ids": [],
-          "role": ""
+          "role": "前衛"
         },
         {
           "champion_id": "DA_KSante19",
           "item_ids": [],
-          "role": ""
+          "role": "前衛"
         }
       ],
       "statistics": {
         "average_placement": 2.97,
         "top_four_rate": 0.758,
-        "first_rate": 0,
+        "first_rate": 0.368,
         "pick_rate": 0,
-        "sample_size": 0,
+        "sample_size": 546,
         "set_id": "SET19",
         "patch": "19.2b",
         "rank_filter": "プラチナ以上",
         "region": "KR / NA1 / EUW1 / VN2 / TW2",
-        "source": "TFT Desk",
+        "source": "TFT Desk 19.2b",
         "updated_at": "2026-12-25"
-      }
+      },
+      "early_game": "Lv4–5: リリア＋グラガス＋ニーコ＋ラックスでK/DA／プロディジー。AP・マナ装備はニーコ／ラックス、タンク装備はリリア／グラガスへ。",
+      "mid_game": "強い連勝・経済／XPオーグメントがあり、バロンのアンロック条件を進められる時に選択。Lv8を経由し、4-5〜5-1のLv9を目標。",
+      "late_game": "Lv9–10: バロンを2枠アンカーに、ガレン／アーリ／ドクター・ムンド／レオナ／カ・サンテ。近接キャリーは前衛2列目や側面へ分散。",
+      "item_priority": "バロン: ジュエル ガントレット（代替: ブルーバフ／ショウジンの矛／ストライカー フレイル）\nガレン: ガーゴイル ストーンプレート（代替: ステラックの篭手／クラウンガード／ワーモグ）\nアーリ: ジュエル ガントレット（代替: ショウジンの矛／ラバドン デスキャップ／ストライカー フレイル）"
     },
     {
       "id": "metatft_192b_03",
@@ -4653,48 +4663,70 @@
       "units": [
         {
           "champion_id": "DA_Qiyana19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_EdgeOfNight",
+            "DA_HandOfJustice"
+          ],
+          "role": "メインキャリー"
         },
         {
           "champion_id": "DA_Evelynn19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_RabadonsDeathcap",
+            "DA_NashorsTooth"
+          ],
+          "role": "サブキャリー"
         },
         {
           "champion_id": "DA_Gragas19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_Evenshroud"
+          ],
+          "role": "タンク／補助"
         },
         {
           "champion_id": "DA_Aurora19",
           "item_ids": [],
-          "role": ""
+          "role": "後衛"
         },
         {
           "champion_id": "DA_Graves19",
           "item_ids": [],
-          "role": ""
+          "role": "後衛"
         },
         {
           "champion_id": "DA_Ekko19",
           "item_ids": [],
-          "role": ""
+          "role": "前衛"
+        },
+        {
+          "champion_id": "DA_KSante19",
+          "item_ids": [],
+          "role": "前衛"
+        },
+        {
+          "champion_id": "DA_Kennen19",
+          "item_ids": [],
+          "role": "前衛"
         }
       ],
       "statistics": {
         "average_placement": 4.24,
         "top_four_rate": 0.555,
-        "first_rate": 0,
+        "first_rate": 0.133,
         "pick_rate": 0,
-        "sample_size": 0,
+        "sample_size": 54026,
         "set_id": "SET19",
         "patch": "19.2b",
         "rank_filter": "プラチナ以上",
         "region": "KR / NA1 / EUW1 / VN2 / TW2",
-        "source": "TFT Desk",
+        "source": "TFT Desk 19.2b",
         "updated_at": "2026-12-25"
-      }
+      },
+      "early_game": "Stage 2: キヤナ＋ケネンにリリア＋グラガス。別々のK/DAを3体並べ、イブリンを早期アンロック。",
+      "mid_game": "Lv6スローリロールでキヤナ★3・グラガス★3を狙う。競合が少なく、キヤナ／グラガスを早く引ける時に選択。",
+      "late_game": "キヤナ／イブリンを主力に、オーロラ／グレイブスを追加して4レネゲード＋6 K/DAへ。近接キャリーは敵主力側の側面に配置。",
+      "item_priority": "キヤナ: ナイト エッジ＋ハンド オブ ジャスティス（代替: インフィニティ エッジ／ストライカー フレイル）\nイブリン: ラバドン デスキャップ＋ナッシャー トゥース（代替: ストライカー フレイル／ショウジンの矛／ジュエル ガントレット）\nグラガス: イーブンシュラウド（代替: サンファイア ケープ／アイオニック スパーク／ワーモグ）"
     },
     {
       "id": "metatft_192b_04",
