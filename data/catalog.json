@@ -2,8 +2,9 @@
   "schema_version": 1,
   "set_id": "SET19",
   "patch": "19.2b",
+  "static_data_version": "16.24.1",
   "locale": "ja_JP",
-  "generated_at": "2026-12-25T10:43:25+00:00",
+  "generated_at": "2026-12-25T15:47:27+00:00",
   "source_attribution": "Static game data: Riot Games Data Dragon. No composition statistics included.",
   "items": [
     {
@@ -6001,6 +6002,5 @@
       "item_priority": "アリスター：プロテクターの誓い\nオーロラ：ジュエル ガントレット＋ショウジンの矛\nメル：AP余剰装備"
     }
   ],
-  "synergies": [],
-  "static_data_version": "16.24.1"
+  "synergies": []
 }
