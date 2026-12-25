@@ -289,17 +289,33 @@ std::vector<std::string> list_for(const tft::Catalog& data, const tft::AppState&
                 if (comp.name == right) b = &comp;
             }
             if (!a || !b) return left < right;
+
+            // Missing statistics must never outrank measured results just because
+            // their default numeric fields are zero.
+            const bool a_has_stats = a->statistics.sample_size > 0;
+            const bool b_has_stats = b->statistics.sample_size > 0;
+            if (a_has_stats != b_has_stats) return a_has_stats;
+            if (!a_has_stats) return left < right;
+
             switch (state.sort_mode) {
                 case tft::SortMode::AveragePlacement:
-                    return a->statistics.average_placement < b->statistics.average_placement;
+                    if (a->statistics.average_placement != b->statistics.average_placement)
+                        return a->statistics.average_placement < b->statistics.average_placement;
+                    break;
                 case tft::SortMode::TopFourRate:
-                    return a->statistics.top_four_rate > b->statistics.top_four_rate;
+                    if (a->statistics.top_four_rate != b->statistics.top_four_rate)
+                        return a->statistics.top_four_rate > b->statistics.top_four_rate;
+                    break;
                 case tft::SortMode::FirstPlaceRate:
-                    return a->statistics.first_rate > b->statistics.first_rate;
+                    if (a->statistics.first_rate != b->statistics.first_rate)
+                        return a->statistics.first_rate > b->statistics.first_rate;
+                    break;
                 case tft::SortMode::PickRate:
-                    return a->statistics.pick_rate > b->statistics.pick_rate;
+                    if (a->statistics.pick_rate != b->statistics.pick_rate)
+                        return a->statistics.pick_rate > b->statistics.pick_rate;
+                    break;
             }
-            return false;
+            return left < right;
         });
     }
     return result;
