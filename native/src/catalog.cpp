@@ -101,6 +101,10 @@ Catalog load_catalog_file(const std::string& path) {
                 comp.carry = value.value("carry", std::string{});
                 comp.summary = value.value("summary", std::string{});
                 comp.tier = value.value("tier", std::string{});
+                comp.early_game = value.value("early_game", std::string{});
+                comp.mid_game = value.value("mid_game", std::string{});
+                comp.late_game = value.value("late_game", std::string{});
+                comp.item_priority = value.value("item_priority", std::string{});
                 comp.traits = strings(value, "traits");
                 if (value.contains("level_progression") && value["level_progression"].is_array()) {
                     for (const auto& level_value : value["level_progression"]) {
