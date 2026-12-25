@@ -645,11 +645,15 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                         unit_y += 29;
                     }
                     const auto& stats = comp->statistics;
-                    drawText(renderer, x, 450, "平均 " + std::to_string(stats.average_placement) +
-                        " / TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) + "%", 10, kMuted);
-                    drawText(renderer, x, 468, "1位 " + std::to_string(static_cast<int>(stats.first_rate * 100)) +
-                        "% / 試合 " + std::to_string(stats.sample_size), 10, kMuted);
-                    drawText(renderer, x, 486, stats.patch + " / " + stats.rank_filter, 9, kMuted);
+                    if (stats.sample_size > 0) {
+                        drawText(renderer, x, 450, "平均 " + std::to_string(stats.average_placement) +
+                            " / TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) + "%", 10, kMuted);
+                        drawText(renderer, x, 468, "1位 " + std::to_string(static_cast<int>(stats.first_rate * 100)) +
+                            "% / 試合 " + std::to_string(stats.sample_size), 10, kMuted);
+                        drawText(renderer, x, 486, stats.patch + " / " + stats.rank_filter, 9, kMuted);
+                    } else {
+                        drawText(renderer, x, 460, "統計データ未収録", 11, kWarning);
+                    }
                     column++;
                 }
                 if (state.compare_composition_ids.size() < 2)
