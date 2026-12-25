@@ -595,8 +595,46 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
         }
         y += static_cast<int>((entries.size() + columns - 1) / columns) * row_step + 2;
     }
+    if (state.expanded_index >= 0) {
+        const tft::Composition* expanded = nullptr;
+        std::size_t index = 0;
+        for (const auto& comp : data.compositions) {
+            if (comp.tier.empty()) continue;
+            if (static_cast<int>(index) == state.expanded_index) { expanded = &comp; break; }
+            ++index;
+        }
+        if (expanded) {
+            rect(renderer, 18, 378, 924, 142, SDL_Color{20, 29, 44, 255});
+            rect(renderer, 18, 378, 924, 3, kAccent);
+            drawText(renderer, 32, 388, expanded->name + "  ▼ 詳細（同じカード／○で閉じる）", 16, kText);
+            drawText(renderer, 32, 415, "主軸： " + (expanded->carry.empty() ? "未収録" : expanded->carry), 13, kAccent);
+            drawTextWrapped(renderer, 32, 438,
+                expanded->summary.empty() ? "構成説明：未収録" : expanded->summary,
+                430, 12, kMuted, 2);
+            std::string units = "ユニット： ";
+            for (const auto& unit : expanded->units) {
+                const auto* champion = champion_by_id(data, unit.champion_id);
+                if (!champion) continue;
+                if (units.size() > 12) units += "、";
+                units += champion->name;
+            }
+            drawTextWrapped(renderer, 485, 415, units, 430, 12, kMuted, 2);
+            drawText(renderer, 485, 458, "特性： " + join_names(data, expanded->traits, 1), 12, kMuted);
+            std::string levels = "レベル： ";
+            for (const auto& level : expanded->level_progression) {
+                if (levels.size() > 10) levels += "  /  ";
+                levels += std::to_string(level.level) + "：";
+                for (const auto& id : level.champion_ids) {
+                    const auto* champion = champion_by_id(data, id);
+                    if (champion) levels += champion->name + " ";
+                }
+            }
+            if (expanded->level_progression.empty()) levels += "未収録";
+            drawTextWrapped(renderer, 32, 484, levels, 870, 11, kMuted, 2);
+        }
+    }
     drawText(renderer, 26, 526,
-        "十字キー・タッチ：構成選択   ×：終了     出典：TFT Desk  12/25更新",
+        "十字キー：選択   タッチ／○：詳細を開閉   ×：終了     出典：TFT Desk  12/25更新",
         11, kMuted);
 }
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
@@ -993,6 +1031,10 @@ int main(int, char**) {
                         state.selected_index -= 5;
                     if (count > 0 && key == SDLK_DOWN && state.selected_index + 5 < count)
                         state.selected_index += 5;
+                    if (key == SDLK_RETURN || key == SDLK_KP_ENTER) {
+                        state.expanded_index = state.expanded_index == static_cast<int>(state.selected_index)
+                            ? -1 : static_cast<int>(state.selected_index);
+                    }
                     if (key == SDLK_SELECT) state.running = false;
                 } else {
                     if (key == SDLK_q || key == SDLK_e) {
@@ -1035,6 +1077,8 @@ int main(int, char**) {
                         const int by = top + static_cast<int>(i / 5) * 42;
                         if (tx >= bx && tx < bx + 178 && ty >= by && ty < by + 40) {
                             state.selected_index = flat;
+                            state.expanded_index = state.expanded_index == static_cast<int>(flat)
+                                ? -1 : static_cast<int>(flat);
                             selected = true;
                             break;
                         }
