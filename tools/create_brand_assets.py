@@ -20,13 +20,20 @@ def vita_png(image,path):
 cover(source,(960,544)).save(folder/"splash.bmp",format="BMP")
 vita_png(cover(source,(960,544)),folder/"pic0.png")
 vita_png(cover(source,(280,158)),folder/"startup.png")
-icon=ImageEnhance.Brightness(cover(source,(128,128)).filter(ImageFilter.GaussianBlur(2.0))).enhance(.28)
+# A distinct speech-bubble badge: unlike the old cropped splash icon,
+# this is immediately recognizable as the app bubble on the Vita LiveArea.
+icon=Image.new("RGB",(128,128),(12,19,32))
 d=ImageDraw.Draw(icon)
-d.rounded_rectangle((3,3,124,124),radius=23,outline=(238,190,102),width=4)
-try: font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",68)
+d.rounded_rectangle((5,5,122,116),radius=28,fill=(29,43,63),outline=(246,190,91),width=5)
+d.polygon([(35,108),(28,126),(58,109)],fill=(246,190,91))
+d.ellipse((17,17,111,111),fill=(39,58,81),outline=(255,220,145),width=2)
+d.ellipse((27,27,101,101),outline=(111,173,219),width=2)
+try: font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",43)
 except OSError: font=ImageFont.load_default()
 t="TFT"; b=d.textbbox((0,0),t,font=font,stroke_width=1)
-x=(128-(b[2]-b[0]))//2; y=(128-(b[3]-b[1]))//2-2
-d.text((x,y),t,font=font,fill=(255,224,151),stroke_width=3,stroke_fill=(37,45,65))
+tx=(128-(b[2]-b[0]))//2; ty=(128-(b[3]-b[1]))//2-4
+d.text((tx,ty),t,font=font,fill=(255,229,173),stroke_width=2,stroke_fill=(13,24,39))
+for sx,sy in [(20,64),(105,60),(64,18)]:
+    d.ellipse((sx-2,sy-2,sx+2,sy+2),fill=(255,231,171))
 vita_png(icon,folder/"icon0.png")
 print("Generated indexed 8-bit Vita LiveArea PNGs.")
