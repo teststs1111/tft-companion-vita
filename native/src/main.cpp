@@ -98,7 +98,13 @@ void drawText(SDL_Renderer* renderer, int x, int y, const std::string& text,
         SDL_FreeSurface(surface);
         if (!cached.texture) return;
         SDL_SetTextureBlendMode(cached.texture, SDL_BLENDMODE_BLEND);
-        if (gTextCache.size() > 400) clear_text_cache();
+        // Avoid clearing every cached label at once: that caused visible
+        // frame-time spikes when browsing larger lists on Vita.
+        if (gTextCache.size() >= 1200) {
+            auto victim = gTextCache.begin();
+            if (victim->second.texture) SDL_DestroyTexture(victim->second.texture);
+            gTextCache.erase(victim);
+        }
         it = gTextCache.emplace(key, cached).first;
     }
     const SDL_Rect destination{x, y, it->second.width, it->second.height};
@@ -532,53 +538,61 @@ tft::Catalog load_preferred_catalog(bool& using_user_data) {
     return tft::load_catalog_file("app0:/data/catalog.json");
 }
 
-SDL_Texture* gSplashTexture = nullptr;
-
 void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Catalog& data) {
-    if (gSplashTexture) {
-        SDL_SetTextureAlphaMod(gSplashTexture, 105);
-        SDL_Rect full{0, 0, kWidth, kHeight};
-        SDL_RenderCopy(renderer, gSplashTexture, nullptr, &full);
-        rect(renderer, 0, 82, kWidth, kHeight - 82, SDL_Color{8, 13, 24, 150});
-    }
-    rect(renderer, 24, 94, 912, 55, SDL_Color{20, 27, 42, 225});
-    drawText(renderer, 48, 105, "TEAMFIGHT TACTICS", 28, SDL_Color{246, 190, 91, 255});
-    drawText(renderer, 690, 112, "COMPANION", 18, kText);
-    const std::vector<std::string> labels{
-        "構成一覧", "アイテム", "オーグメント",
-        "チャンピオン", "特性図鑑", "お気に入り", "構成比較"
-    };
-    const std::vector<SDL_Color> colors{
-        SDL_Color{83,156,230,255}, SDL_Color{237,177,73,255},
-        SDL_Color{178,119,235,255}, SDL_Color{87,190,145,255},
-        SDL_Color{225,112,126,255}, SDL_Color{91,173,235,255}, SDL_Color{100,164,220,255}
-    };
-    for (int i = 0; i < 7; ++i) {
-        const int x = 35 + (i % 3) * 300;
-        const int y = 166 + (i / 3) * 108;
-        rect(renderer, x, y, 275, 92, SDL_Color{27, 36, 53, 235});
-        rect(renderer, x, y, 8, 92, colors[static_cast<std::size_t>(i)]);
-        if (state.selected_index == static_cast<std::size_t>(i)) {
-            SDL_SetRenderDrawColor(renderer, 245, 248, 255, 255);
-            SDL_Rect outline{x - 3, y - 3, 281, 98};
-            SDL_RenderDrawRect(renderer, &outline);
-        }
-        drawText(renderer, x + 28, y + 34, labels[static_cast<std::size_t>(i)], 23, kText);
-    }
-    const std::string catalog_summary = "収録：チャンピオン " +
-        std::to_string(data.champions.size()) + " / 特性 " +
-        std::to_string(data.traits.size()) + " / アイテム " +
-        std::to_string(data.items.size()) + " / オーグメント " +
-        std::to_string(data.augments.size());
-    drawText(renderer, 32, 478, catalog_summary, 13, kMuted);
-    const std::string composition_summary = data.compositions.empty()
-        ? "構成・統計データ：未収録（実データ連携待ち）"
-        : "構成データ：" + std::to_string(data.compositions.size()) + "件";
-    drawText(renderer, 32, 497, composition_summary, 13,
-        data.compositions.empty() ? kWarning : kMuted);
-    drawText(renderer, 32, 520, "十字キー：選択   ○：決定   ×：戻る   START：終了/ホーム", 14, kMuted);
-}
+    drawText(renderer, 26, 91, "構成ティア表", 23, kAccent);
+    drawText(renderer, 710, 97, "Set 19  /  19.2b  /  Platinum+", 12, kMuted);
 
+    const std::vector<std::string> tiers{"S", "A", "B", "C", "D"};
+    const std::vector<SDL_Color> tier_colors{
+        SDL_Color{245, 190, 91, 255}, SDL_Color{91, 199, 151, 255},
+        SDL_Color{91, 173, 235, 255}, SDL_Color{178, 151, 188, 255},
+        SDL_Color{151, 166, 188, 255}
+    };
+    std::size_t flat_index = 0;
+    int y = 116;
+    for (std::size_t tier_index = 0; tier_index < tiers.size(); ++tier_index) {
+        std::vector<const tft::Composition*> entries;
+        for (const auto& comp : data.compositions)
+            if (comp.tier == tiers[tier_index]) entries.push_back(&comp);
+        if (entries.empty()) continue;
+
+        drawText(renderer, 26, y, tiers[tier_index] + " TIER", 13, tier_colors[tier_index]);
+        drawText(renderer, 112, y + 1, std::to_string(entries.size()) + "構成", 10, kMuted);
+        y += 18;
+        constexpr int columns = 5;
+        constexpr int card_width = 178;
+        constexpr int card_height = 40;
+        constexpr int row_step = 42;
+        for (std::size_t i = 0; i < entries.size(); ++i) {
+            const int column = static_cast<int>(i % columns);
+            const int row = static_cast<int>(i / columns);
+            const int x = 24 + column * 184;
+            const int cy = y + row * row_step;
+            rect(renderer, x, cy, card_width, card_height, SDL_Color{27, 36, 53, 255});
+            rect(renderer, x, cy, 4, card_height, tier_colors[tier_index]);
+            if (flat_index == state.selected_index) {
+                SDL_SetRenderDrawColor(renderer, 245, 248, 255, 255);
+                SDL_Rect outline{x - 1, cy - 1, card_width + 2, card_height + 2};
+                SDL_RenderDrawRect(renderer, &outline);
+            }
+            const auto& comp = *entries[i];
+            drawTextWrapped(renderer, x + 8, cy + 2, comp.name,
+                card_width - 12, 9, kText, 1);
+            drawTextWrapped(renderer, x + 8, cy + 13, comp.summary,
+                card_width - 12, 7, kMuted, 2);
+            const auto& stats = comp.statistics;
+            drawText(renderer, x + 8, cy + 32,
+                "平均 " + std::to_string(stats.average_placement) +
+                "  /  Top4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) + "%",
+                8, kAccent);
+            ++flat_index;
+        }
+        y += static_cast<int>((entries.size() + columns - 1) / columns) * row_step + 2;
+    }
+    drawText(renderer, 26, 526,
+        "十字キー：構成選択   ○：選択   ×：終了     出典：TFT Desk  12/25更新",
+        11, kMuted);
+}
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
     const auto entries = list_for(data, state);
     if (state.selected_index >= entries.size()) state.selected_index = 0;
@@ -878,13 +892,6 @@ int main(int, char**) {
         SDL_DestroyWindow(window); TTF_Quit(); SDL_Quit(); return 1;
     }
 
-    SDL_Surface* splash_surface = SDL_LoadBMP("app0:/data/splash.bmp");
-    if (splash_surface) {
-        gSplashTexture = SDL_CreateTextureFromSurface(renderer, splash_surface);
-        SDL_FreeSurface(splash_surface);
-        if (gSplashTexture) SDL_SetTextureBlendMode(gSplashTexture, SDL_BLENDMODE_BLEND);
-    }
-
     bool using_user_data = false;
     const tft::Catalog loaded_catalog = load_preferred_catalog(using_user_data);
     const bool has_static_data = !loaded_catalog.set_id.empty() &&
@@ -971,13 +978,15 @@ int main(int, char**) {
                 } else if (key == SDLK_SLASH) {
                     state.search_active = true; state.search_query.clear(); state.search_key_index = 0; SDL_StartTextInput();
                 } else if (state.page == tft::Page::Home) {
-                    if (key == SDLK_LEFT) state.selected_index = (state.selected_index + 6) % 7;
-                    if (key == SDLK_RIGHT) state.selected_index = (state.selected_index + 1) % 7;
-                    if (key == SDLK_UP) state.selected_index = state.selected_index >= 3 ? state.selected_index - 3 : (state.selected_index == 0 ? 6 : state.selected_index + 3);
-                    if (key == SDLK_DOWN) state.selected_index = state.selected_index + 3 < 7 ? state.selected_index + 3 : state.selected_index % 3;
-                    if (key == SDLK_RETURN || key == SDLK_KP_ENTER) {
-                        state.page = page_for_index(state.selected_index); state.selected_index = 0;
-                    }
+                    const std::size_t count = catalog.compositions.size();
+                    if (count > 0 && key == SDLK_LEFT && state.selected_index > 0)
+                        --state.selected_index;
+                    if (count > 0 && key == SDLK_RIGHT && state.selected_index + 1 < count)
+                        ++state.selected_index;
+                    if (count > 0 && key == SDLK_UP && state.selected_index >= 5)
+                        state.selected_index -= 5;
+                    if (count > 0 && key == SDLK_DOWN && state.selected_index + 5 < count)
+                        state.selected_index += 5;
                     if (key == SDLK_SELECT) state.running = false;
                 } else {
                     if (key == SDLK_q || key == SDLK_e) {
@@ -1004,15 +1013,28 @@ int main(int, char**) {
                 }
             }
             if (event.type == SDL_FINGERDOWN && state.page == tft::Page::Home) {
-                const int x = static_cast<int>(event.tfinger.x * kWidth);
-                const int y = static_cast<int>(event.tfinger.y * kHeight);
-                for (int i = 0; i < 7; ++i) {
-                    const int bx = 35 + (i % 3) * 300, by = 166 + (i / 3) * 108;
-                    if (x >= bx && x < bx + 275 && y >= by && y < by + 92) {
-                        state.selected_index = static_cast<std::size_t>(i);
-                        state.page = page_for_index(state.selected_index);
-                        state.selected_index = 0;
+                const int tx = static_cast<int>(event.tfinger.x * kWidth);
+                const int ty = static_cast<int>(event.tfinger.y * kHeight);
+                const std::vector<std::string> tiers{"S", "A", "B", "C", "D"};
+                std::size_t flat = 0;
+                int top = 116;
+                bool selected = false;
+                for (const auto& tier : tiers) {
+                    std::size_t count = 0;
+                    for (const auto& comp : catalog.compositions) if (comp.tier == tier) ++count;
+                    if (!count) continue;
+                    top += 18;
+                    for (std::size_t i = 0; i < count; ++i, ++flat) {
+                        const int bx = 24 + static_cast<int>(i % 5) * 184;
+                        const int by = top + static_cast<int>(i / 5) * 42;
+                        if (tx >= bx && tx < bx + 178 && ty >= by && ty < by + 40) {
+                            state.selected_index = flat;
+                            selected = true;
+                            break;
+                        }
                     }
+                    if (selected) break;
+                    top += static_cast<int>((count + 4) / 5) * 42 + 2;
                 }
             }
         }
@@ -1020,8 +1042,7 @@ int main(int, char**) {
         SDL_SetRenderDrawColor(renderer, kBackground.r, kBackground.g, kBackground.b, 255);
         SDL_RenderClear(renderer);
         draw_header(renderer, state, catalog, using_user_data);
-        if (state.page == tft::Page::Home) draw_home(renderer, state, catalog);
-        else draw_list(renderer, catalog, state);
+        draw_home(renderer, state, catalog);
         SDL_RenderPresent(renderer);
         SDL_Delay(16);
     }
@@ -1030,8 +1051,6 @@ int main(int, char**) {
     clear_text_cache();
     for (auto& controller : gControllers) SDL_GameControllerClose(controller.second);
     gControllers.clear();
-    if (gSplashTexture) SDL_DestroyTexture(gSplashTexture);
-    gSplashTexture = nullptr;
     for (auto& pair : gFonts) TTF_CloseFont(pair.second);
     gFonts.clear();
     SDL_DestroyRenderer(renderer);
