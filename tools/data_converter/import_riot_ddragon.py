@@ -155,7 +155,8 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
     return {
         "schema_version": 1,
         "set_id": f"SET{set_number}" if set_number else "CURRENT",
-        "patch": str(files["champions"].get("version") or version),
+        "patch": "unknown",
+        "static_data_version": version,
         "locale": locale,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source_attribution": "Static game data: Riot Games Data Dragon. No composition statistics included.",
@@ -169,13 +170,24 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
 
 
 def preserve_curated_data(catalog: dict[str, Any], existing: dict[str, Any]) -> dict[str, Any]:
-    """Keep manually curated compositions when refreshing Riot's static catalog."""
+    """Keep curated data and game-patch metadata during static-data refreshes."""
     for key in ("compositions", "synergies"):
         curated = existing.get(key)
         if isinstance(curated, list):
             catalog[key] = curated
-    return catalog
 
+    # Data Dragon version (e.g. 16.24.1) is not the TFT game patch.
+    compositions = catalog.get("compositions", [])
+    patches = {str(c.get("statistics", {}).get("patch")) for c in compositions
+               if isinstance(c, dict) and isinstance(c.get("statistics"), dict)
+               and c["statistics"].get("patch")}
+    set_ids = {str(c.get("statistics", {}).get("set_id")) for c in compositions
+               if isinstance(c, dict) and isinstance(c.get("statistics"), dict)
+               and c["statistics"].get("set_id")}
+    catalog["patch"] = next(iter(patches)) if len(patches) == 1 else "unknown"
+    if len(set_ids) == 1:
+        catalog["set_id"] = next(iter(set_ids))
+    return catalog
 
 def main() -> None:
     parser = argparse.ArgumentParser()
