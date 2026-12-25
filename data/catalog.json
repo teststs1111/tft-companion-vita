@@ -4961,26 +4961,34 @@
     {
       "id": "metatft_192b_07",
       "name": "ILLBEATS ドレイヴン / カイ＝サ",
-      "carry": "ドレイヴン",
-      "summary": "コア: ドレイヴン・ブラウム・カイ＝サ・スウェイン・ツイステッド・フェイト・ヴェイン",
+      "carry": "ドレイヴン / カイ＝サ",
+      "summary": "8体構成。ブラウムを単独前衛にし、ドレイヴンとカイ＝サを主力にするILLBEATS軸。",
       "tier": "A",
       "traits": [],
       "level_progression": [],
       "units": [
         {
           "champion_id": "DA_Draven19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin"
+          ],
+          "role": "メインキャリー"
         },
         {
           "champion_id": "DA_Braum19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_GargoyleStoneplate"
+          ],
+          "role": "メインタンク"
         },
         {
           "champion_id": "DA_Kaisa19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury"
+          ],
+          "role": "サブキャリー"
         },
         {
           "champion_id": "DA_Swain19",
@@ -4996,45 +5004,68 @@
           "champion_id": "DA_Vayne19",
           "item_ids": [],
           "role": ""
+        },
+        {
+          "champion_id": "DA_Illaoi19",
+          "item_ids": [],
+          "role": ""
+        },
+        {
+          "champion_id": "DA_Olaf19",
+          "item_ids": [],
+          "role": ""
         }
       ],
       "statistics": {
-        "average_placement": 4.3,
-        "top_four_rate": 0.528,
-        "first_rate": 0,
+        "average_placement": 4.32,
+        "top_four_rate": 0.525,
+        "first_rate": 0.156,
         "pick_rate": 0,
-        "sample_size": 0,
+        "sample_size": 43075,
         "set_id": "SET19",
         "patch": "19.2b",
         "rank_filter": "プラチナ以上",
         "region": "KR / NA1 / EUW1 / VN2 / TW2",
         "source": "TFT Desk",
         "updated_at": "2026-12-25"
-      }
+      },
+      "early_game": "Lv4〜5：イラオイ＋エリス前衛、サミーラ＋ユナラ後衛。前衛の耐久を確保してステージ2〜3を進める。",
+      "mid_game": "イラオイ・ブラウムの前衛にユーティリティを足し、ドレイヴン／カイ＝サの攻撃速度・クリティカル装備を準備。",
+      "late_game": "Lv7〜8で8体を整える。ブラウムを1列目、サブ前衛は2〜3列目へ分散。後衛横に触手を置きダイブを受ける。",
+      "item_priority": "ドレイヴン：インフィニティ エッジ＋ショウジンの矛\nブラウム：ガーゴイル ストーンプレート\nカイ＝サ：グインソー＋クラーケンの怒り"
     },
     {
       "id": "metatft_192b_08",
       "name": "ボディーガード ジャックス / セラフィーン",
-      "carry": "ジャックス",
-      "summary": "コア: ジャックス・セラフィーン・ナサス・ヴァイ・レオナ・カ・サンテ",
+      "carry": "ジャックス / セラフィーン",
+      "summary": "8体構成。ジャックスの近接火力とセラフィーンの範囲火力を軸に複数の★3を狙う。",
       "tier": "A",
       "traits": [],
       "level_progression": [],
       "units": [
         {
           "champion_id": "DA_Jax19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_TitansResolve",
+            "DA_SpearOfShojin"
+          ],
+          "role": "メインキャリー"
         },
         {
           "champion_id": "DA_Seraphine19_Indie",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff"
+          ],
+          "role": "サブキャリー"
         },
         {
           "champion_id": "DA_Nasus19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_SpiritVisage",
+            "DA_Crownguard"
+          ],
+          "role": "タンク"
         },
         {
           "champion_id": "DA_Vi19",
@@ -5050,45 +5081,66 @@
           "champion_id": "DA_KSante19",
           "item_ids": [],
           "role": ""
+        },
+        {
+          "champion_id": "DA_Lillia19",
+          "item_ids": [],
+          "role": ""
+        },
+        {
+          "champion_id": "DA_Kennen19",
+          "item_ids": [],
+          "role": ""
         }
       ],
       "statistics": {
         "average_placement": 4.44,
         "top_four_rate": 0.507,
-        "first_rate": 0,
+        "first_rate": 0.165,
         "pick_rate": 0,
-        "sample_size": 0,
+        "sample_size": 58701,
         "set_id": "SET19",
         "patch": "19.2b",
         "rank_filter": "プラチナ以上",
         "region": "KR / NA1 / EUW1 / VN2 / TW2",
         "source": "TFT Desk",
         "updated_at": "2026-12-25"
-      }
+      },
+      "early_game": "Lv4〜5：2-4前にリロール4回でセラフィーンを解放。ジャックス・ナサス・リリア・ケネンで前衛を作る。",
+      "mid_game": "ジャックス・ナサス・セラフィーンなど2コストのペアを集め、複数★3を狙う。セラフィーン合流前はニーコに仮装備。",
+      "late_game": "Lv7〜11で8体。ジャックスは敵キャリー側の前列サイド、ナサスとレオナで中央を受ける。セラフィーンは敵主力へ対角配置。",
+      "item_priority": "ジャックス：巨人の誓い＋ショウジンの矛\nセラフィーン：モレロノミコン＋ヴォイド スタッフ\nナサス：スピリット ビサージュ＋クラウンガード"
     },
     {
       "id": "metatft_192b_09",
       "name": "グォ・フォン ザヤ",
       "carry": "ザヤ",
-      "summary": "コア: ザヤ・ウーコン・リー・シン・ジャンナ・ミス・フォーチュン・ドクター・ムンド",
+      "summary": "9体構成のグォ・フォン軸。ザヤを主力にウーコン・リー・シンと高コストを揃える。",
       "tier": "A",
       "traits": [],
       "level_progression": [],
       "units": [
         {
           "champion_id": "DA_Xayah19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin"
+          ],
+          "role": "メインキャリー"
         },
         {
           "champion_id": "DA_Wukong19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_GargoyleStoneplate"
+          ],
+          "role": "タンク"
         },
         {
           "champion_id": "DA_LeeSin19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_Bloodthirster"
+          ],
+          "role": "サブキャリー"
         },
         {
           "champion_id": "DA_Janna19",
@@ -5104,38 +5156,9 @@
           "champion_id": "DA_DrMundo19",
           "item_ids": [],
           "role": ""
-        }
-      ],
-      "statistics": {
-        "average_placement": 4.3,
-        "top_four_rate": 0.52,
-        "first_rate": 0,
-        "pick_rate": 0,
-        "sample_size": 0,
-        "set_id": "SET19",
-        "patch": "19.2b",
-        "rank_filter": "プラチナ以上",
-        "region": "KR / NA1 / EUW1 / VN2 / TW2",
-        "source": "TFT Desk",
-        "updated_at": "2026-12-25"
-      }
-    },
-    {
-      "id": "metatft_192b_10",
-      "name": "プロディジー マルザハール",
-      "carry": "マルザハール",
-      "summary": "コア: マルザハール・アムム・アルーン・エコー・ブラウム・ラックス",
-      "tier": "A",
-      "traits": [],
-      "level_progression": [],
-      "units": [
-        {
-          "champion_id": "DA_Malzahar19",
-          "item_ids": [],
-          "role": ""
         },
         {
-          "champion_id": "DA_Amumu19",
+          "champion_id": "DA_Leona19",
           "item_ids": [],
           "role": ""
         },
@@ -5143,6 +5166,63 @@
           "champion_id": "DA_Alune19",
           "item_ids": [],
           "role": ""
+        },
+        {
+          "champion_id": "DA_KSante19",
+          "item_ids": [],
+          "role": ""
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.17,
+        "top_four_rate": 0.562,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 12434,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      },
+      "early_game": "Lv4〜5：リリア＋ニーコ前衛、サミーラ＋ナーにザヤ装備を預ける。序盤はHPと経済を守る。",
+      "mid_game": "グォ・フォンの主力ユニットを集め、連勝や経済・XPオーグメントを活かしてLv8〜9へ。",
+      "late_game": "Lv8〜10で高コストを追加。ウーコンを前衛に置き、ザヤを後衛火力にする。リー・シンは敵側に合わせて配置。",
+      "item_priority": "ザヤ：インフィニティ エッジ＋ショウジンの矛\nウーコン：ガーゴイル ストーンプレート\nリー・シン：ブラッドサースター"
+    },
+    {
+      "id": "metatft_192b_10",
+      "name": "プロディジー マルザハール",
+      "carry": "マルザハール",
+      "summary": "8体構成。マルザハールを主力、アムムを孤立タンクにしてアルーンを補助火力にする。",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Malzahar19",
+          "item_ids": [
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail"
+          ],
+          "role": "メインキャリー"
+        },
+        {
+          "champion_id": "DA_Amumu19",
+          "item_ids": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "role": "メインタンク"
+        },
+        {
+          "champion_id": "DA_Alune19",
+          "item_ids": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin"
+          ],
+          "role": "サブキャリー"
         },
         {
           "champion_id": "DA_Ekko19",
@@ -5155,24 +5235,38 @@
           "role": ""
         },
         {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": ""
+        },
+        {
           "champion_id": "DA_Lux19",
+          "item_ids": [],
+          "role": ""
+        },
+        {
+          "champion_id": "DA_Neeko19",
           "item_ids": [],
           "role": ""
         }
       ],
       "statistics": {
-        "average_placement": 4.43,
-        "top_four_rate": 0.516,
-        "first_rate": 0,
+        "average_placement": 4.54,
+        "top_four_rate": 0.493,
+        "first_rate": 0.099,
         "pick_rate": 0,
-        "sample_size": 0,
+        "sample_size": 6968,
         "set_id": "SET19",
         "patch": "19.2b",
         "rank_filter": "プラチナ以上",
         "region": "KR / NA1 / EUW1 / VN2 / TW2",
         "source": "TFT Desk",
         "updated_at": "2026-12-25"
-      }
+      },
+      "early_game": "序盤はアニー・グラガス・アッシュ・エリスなどの2★盤面でHPと利子を確保。最終構成に固執しない。",
+      "mid_game": "Lv7以降でマルザハール・アムム・アルーンを中心に盤面を組み、ブラウムとエコーで前衛を補強。",
+      "late_game": "Lv7〜10で8体。アムムを孤立前衛、マルザハールを後衛の安全な位置へ。アルーンとラックスで火力を補う。",
+      "item_priority": "マルザハール：ジュエル ガントレット＋ストライカー フレイル\nアムム：ガーゴイル＋スピリット ビサージュ\nアルーン：モレロノミコン＋ショウジンの矛"
     },
     {
       "id": "metatft_192b_11",
