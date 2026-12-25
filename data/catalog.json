@@ -4507,6 +4507,2251 @@
       "statistics_allowed": false
     }
   ],
-  "compositions": [],
+  "compositions": [
+    {
+      "id": "metatft_192b_01",
+      "name": "トリックショット ドレイヴン / カイ＝サ (2 フロントマン)",
+      "carry": "ドレイヴン",
+      "summary": "コア: ドレイヴン・カイ＝サ・ブラウム・ツイステッド・フェイト・ヴェイン・ヨリック",
+      "tier": "S",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Draven19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Kaisa19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Braum19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_TwistedFate19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Vayne19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 2.77,
+        "top_four_rate": 0.813,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_02",
+      "name": "K/DA バロンナッシャー",
+      "carry": "バロンナッシャー",
+      "summary": "コア: バロンナッシャー・ガレン・アーリ・ドクター・ムンド・レオナ・カ・サンテ",
+      "tier": "S",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_BaronNashor19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_19_Ahri",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_DrMundo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_KSante19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 2.97,
+        "top_four_rate": 0.758,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_03",
+      "name": "K/DA キヤナ / イブリン",
+      "carry": "キヤナ",
+      "summary": "コア: キヤナ・イブリン・グラガス・オーロラ・グレイブス・エコー",
+      "tier": "S",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Qiyana19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Evelynn19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Gragas19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Aurora19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Graves19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Ekko19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.24,
+        "top_four_rate": 0.555,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_04",
+      "name": "スレイヤー ヴィエゴ / ブライアー",
+      "carry": "アムム",
+      "summary": "コア: アムム・ヴィエゴ・ブライアー・ヤスオ・ヨネ・ガレン",
+      "tier": "S",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Amumu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Viego19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Briar19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yasuo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yone19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.24,
+        "top_four_rate": 0.545,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_05",
+      "name": "ジャガーノート アッシュ",
+      "carry": "アッシュ",
+      "summary": "コア: アッシュ・アニー・ルル・ザック・タリック・ヨリック",
+      "tier": "S",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Ashe19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Annie19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Lulu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Zac19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Taric19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.25,
+        "top_four_rate": 0.5660000000000001,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_06",
+      "name": "グォ・フォン セナ",
+      "carry": "アムム",
+      "summary": "コア: アムム・セナ・ザヤ・ヤスオ・エコー・ウーコン",
+      "tier": "S",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Amumu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Senna19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Xayah19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yasuo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Ekko19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Wukong19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 3.64,
+        "top_four_rate": 0.653,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_07",
+      "name": "ILLBEATS ドレイヴン / カイ＝サ",
+      "carry": "ドレイヴン",
+      "summary": "コア: ドレイヴン・ブラウム・カイ＝サ・スウェイン・ツイステッド・フェイト・ヴェイン",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Draven19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Braum19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Kaisa19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Swain19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_TwistedFate19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Vayne19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.3,
+        "top_four_rate": 0.528,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_08",
+      "name": "ボディーガード ジャックス / セラフィーン",
+      "carry": "ジャックス",
+      "summary": "コア: ジャックス・セラフィーン・ナサス・ヴァイ・レオナ・カ・サンテ",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Jax19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Seraphine19_Indie",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nasus19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Vi19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_KSante19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.44,
+        "top_four_rate": 0.507,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_09",
+      "name": "グォ・フォン ザヤ",
+      "carry": "ザヤ",
+      "summary": "コア: ザヤ・ウーコン・リー・シン・ジャンナ・ミス・フォーチュン・ドクター・ムンド",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Xayah19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Wukong19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_LeeSin19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Janna19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_MissFortune19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_DrMundo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.3,
+        "top_four_rate": 0.52,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_10",
+      "name": "プロディジー マルザハール",
+      "carry": "マルザハール",
+      "summary": "コア: マルザハール・アムム・アルーン・エコー・ブラウム・ラックス",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Malzahar19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Amumu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Alune19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Ekko19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Braum19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Lux19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.43,
+        "top_four_rate": 0.516,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_11",
+      "name": "Ionic Spark オーロラ",
+      "carry": "オーロラ",
+      "summary": "コア: オーロラ・シヴァーナ・グウェン・パイク・ヌヌ＆ウィルンプ・スウェイン",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Aurora19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Shyvana19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Gwen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Pyke19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nunu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Swain19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 3.96,
+        "top_four_rate": 0.597,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_12",
+      "name": "プロディジー Baron (3 マネージャー)",
+      "carry": "バロンナッシャー",
+      "summary": "コア: バロンナッシャー・マルザハール・アルーン・ドクター・ムンド・レオナ・エコー",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_BaronNashor19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Malzahar19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Alune19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_DrMundo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Ekko19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 3.98,
+        "top_four_rate": 0.591,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_13",
+      "name": "コレオグラファー ファスト9 (2 R&B)",
+      "carry": "アーリ",
+      "summary": "コア: アーリ・ニダリー・ガレン・ブラッドミア・メル・ドクター・ムンド",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_19_Ahri",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nidalee19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Vladimir19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Mel19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_DrMundo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.27,
+        "top_four_rate": 0.531,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_14",
+      "name": "ジャガーノート ヴェイン",
+      "carry": "ヴェイン",
+      "summary": "コア: ヴェイン・ザック・グレイブス・ヨリック・ツイステッド・フェイト・パイク",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Vayne19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Zac19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Graves19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_TwistedFate19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Pyke19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.39,
+        "top_four_rate": 0.54,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_15",
+      "name": "トリックショット ヴェイン",
+      "carry": "ヴェイン",
+      "summary": "コア: ヴェイン・ザック・ヨリック・ツイステッド・フェイト・ドレイヴン・レル",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Vayne19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Zac19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_TwistedFate19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Draven19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Rell19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.31,
+        "top_four_rate": 0.541,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_16",
+      "name": "Ionic Spark ジンクス (4 グォ・フォン)",
+      "carry": "ジンクス",
+      "summary": "コア: ジンクス・ザヤ・ウーコン・シヴァーナ・リー・シン・グウェン",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Jinx19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Xayah19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Wukong19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Shyvana19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_LeeSin19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Gwen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.25,
+        "top_four_rate": 0.544,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_17",
+      "name": "コレオグラファー ファスト9 (2 フロントマン)",
+      "carry": "アーリ",
+      "summary": "コア: アーリ・ガレン・ニダリー・ドクター・ムンド・ヌヌ＆ウィルンプ・レオナ",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_19_Ahri",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nidalee19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_DrMundo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nunu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.31,
+        "top_four_rate": 0.512,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_18",
+      "name": "反逆者 オーロラ",
+      "carry": "オーロラ",
+      "summary": "コア: オーロラ・グレイブス・キヤナ・レオナ・イブリン・パイク",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Aurora19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Graves19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Qiyana19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Evelynn19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Pyke19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.32,
+        "top_four_rate": 0.541,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_19",
+      "name": "ロック オーロラ",
+      "carry": "アリスター",
+      "summary": "コア: アリスター・オーロラ・メル・バード・ロック・パイク",
+      "tier": "A",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Alistar19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Aurora19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Mel19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Bard19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Locke19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Pyke19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.54,
+        "top_four_rate": 0.511,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_20",
+      "name": "K/DA カイ＝サ / ドレイヴン",
+      "carry": "ドレイヴン",
+      "summary": "コア: ドレイヴン・カイ＝サ・ブラウム・ヨリック・ツイステッド・フェイト・グラガス",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Draven19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Kaisa19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Braum19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_TwistedFate19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Gragas19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.61,
+        "top_four_rate": 0.47100000000000003,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_21",
+      "name": "ジャガーノート ユーミ",
+      "carry": "ザック",
+      "summary": "コア: ザック・ユーミ・タリヤ・メル・ヨリック・ヴァイ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Zac19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yuumi19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Taliyah19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Mel19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Vi19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.4,
+        "top_four_rate": 0.518,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_22",
+      "name": "Ionic Spark ジンクス (2 ボディーガード)",
+      "carry": "ジンクス",
+      "summary": "コア: ジンクス・シヴァーナ・グウェン・オーロラ・ミス・フォーチュン・レオナ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Jinx19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Shyvana19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Gwen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Aurora19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_MissFortune19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.44,
+        "top_four_rate": 0.505,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_23",
+      "name": "マネージャー ファスト9",
+      "carry": "アフェリオス",
+      "summary": "コア: アフェリオス・ガレン・ドクター・ムンド・ニダリー・ツイステッド・フェイト・レオナ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Aphelios19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_DrMundo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nidalee19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_TwistedFate19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.44,
+        "top_four_rate": 0.49,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_24",
+      "name": "アルカニスト バード",
+      "carry": "バード",
+      "summary": "コア: バード・アムム・メル・ガリオ・スウェイン・カ・サンテ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Bard19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Amumu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Mel19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Galio19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Swain19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_KSante19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.63,
+        "top_four_rate": 0.47600000000000003,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_25",
+      "name": "Pentakill モルデカイザー",
+      "carry": "モルデカイザー",
+      "summary": "コア: モルデカイザー・ヨリック・メル・ガレン・ニダリー・レル",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Mordekaiser19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Mel19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nidalee19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Rell19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.47,
+        "top_four_rate": 0.499,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_26",
+      "name": "K/DA アフェリオス",
+      "carry": "アフェリオス",
+      "summary": "コア: アフェリオス・ガレン・ラカン・ドクター・ムンド・レオナ・アーリ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Aphelios19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Rakan19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_DrMundo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_19_Ahri",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.47,
+        "top_four_rate": 0.47600000000000003,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_27",
+      "name": "ジャズ バード / ルシアン",
+      "carry": "ガリオ",
+      "summary": "コア: ガリオ・バード・ルシアン・スウェイン・メル・エズリアル",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Galio19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Bard19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Lucian19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Swain19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Mel19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Ezreal19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.66,
+        "top_four_rate": 0.462,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_28",
+      "name": "True Damage セナ",
+      "carry": "セナ",
+      "summary": "コア: セナ・アムム・ヤスオ・アカリ・ザヤ・エコー",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Senna19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Amumu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yasuo19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_AkaliKDA19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Xayah19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Ekko19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.71,
+        "top_four_rate": 0.45299999999999996,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_29",
+      "name": "4 フロントマン レナータ・グラスク",
+      "carry": "レネクトン",
+      "summary": "コア: レネクトン・レナータ・グラスク・イラオイ・スレッシュ・シンドラ・ブラウム",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Renekton19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_RenataGlasc19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Illaoi19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Thresh19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Syndra19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Braum19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.86,
+        "top_four_rate": 0.447,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_30",
+      "name": "6 フロントマン レナータ・グラスク",
+      "carry": "レネクトン",
+      "summary": "コア: レネクトン・レナータ・グラスク・メル・イラオイ・ヌヌ＆ウィルンプ・シヴァーナ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Renekton19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_RenataGlasc19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Mel19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Illaoi19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nunu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Shyvana19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 5.01,
+        "top_four_rate": 0.44,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_31",
+      "name": "フロントマン ジン",
+      "carry": "スレッシュ",
+      "summary": "コア: スレッシュ・ジン・ブラッドミア・ユーミ・ヌヌ＆ウィルンプ・カ・サンテ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Thresh19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Jhin19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Vladimir19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yuumi19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Nunu19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_KSante19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.48,
+        "top_four_rate": 0.509,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_32",
+      "name": "K/DA アーリ",
+      "carry": "アーリ",
+      "summary": "コア: アーリ・ガレン・アルーン・レオナ・ヨネ・マルザハール",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_19_Ahri",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Garen19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Alune19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Leona19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yone19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Malzahar19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.62,
+        "top_four_rate": 0.48100000000000004,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_33",
+      "name": "反逆者 グレイブス",
+      "carry": "グレイブス",
+      "summary": "コア: グレイブス・ザック・オーロラ・パイク・ヨリック・ヴァイ",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Graves19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Zac19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Aurora19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Pyke19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Vi19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.69,
+        "top_four_rate": 0.465,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    },
+    {
+      "id": "metatft_192b_34",
+      "name": "ジャガーノート カーサス",
+      "carry": "カーサス",
+      "summary": "コア: カーサス・セラフィーン・アニー・ヨリック・ザック・ブラウム",
+      "tier": "B",
+      "traits": [],
+      "level_progression": [],
+      "units": [
+        {
+          "champion_id": "DA_Karthus19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Seraphine19_Indie",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Annie19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Yorick19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Zac19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        },
+        {
+          "champion_id": "DA_Braum19",
+          "item_ids": [],
+          "role": "",
+          "board_x": -1,
+          "board_y": -1
+        }
+      ],
+      "statistics": {
+        "average_placement": 4.83,
+        "top_four_rate": 0.44299999999999995,
+        "first_rate": 0,
+        "pick_rate": 0,
+        "sample_size": 0,
+        "set_id": "SET19",
+        "patch": "19.2b",
+        "rank_filter": "プラチナ以上",
+        "region": "KR / NA1 / EUW1 / VN2 / TW2",
+        "source": "TFT Desk",
+        "updated_at": "2026-12-25"
+      }
+    }
+  ],
   "synergies": []
 }
