@@ -25,7 +25,8 @@ class RiotDataDragonImportTests(unittest.TestCase):
             }},
         }
         result = MODULE.normalize("16.23.1", "ja_JP", files)
-        self.assertEqual(result["patch"], "16.23.1")
+        self.assertEqual(result["patch"], "unknown")
+        self.assertEqual(result["static_data_version"], "16.23.1")
         self.assertEqual(result["set_id"], "SET19")
         self.assertEqual(result["champions"][0]["cost"], 4)
         self.assertEqual(result["champions"][0]["name"], "アーリ")
@@ -42,6 +43,14 @@ class RiotDataDragonImportTests(unittest.TestCase):
         result = MODULE.preserve_curated_data(imported, curated)
         self.assertEqual(result["compositions"], curated["compositions"])
         self.assertEqual(result["synergies"], curated["synergies"])
+
+    def test_preserves_game_patch_separately_from_data_dragon_version(self):
+        curated = {"compositions": [{"id": "manual_comp", "statistics": {"patch": "19.2b", "set_id": "SET19"}}], "synergies": []}
+        imported = {"patch": "unknown", "static_data_version": "16.24.1", "set_id": "SET19", "compositions": [], "synergies": []}
+        result = MODULE.preserve_curated_data(imported, curated)
+        self.assertEqual(result["patch"], "19.2b")
+        self.assertEqual(result["static_data_version"], "16.24.1")
+        self.assertEqual(result["set_id"], "SET19")
 
     def test_rejects_incomplete_export(self):
         files = {key: {"data": {}} for key in ("champions", "traits", "items", "augments")}
