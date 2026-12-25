@@ -70,6 +70,7 @@ struct Composition {
     std::string name;
     std::string carry;
     std::string summary;
+    std::string tier;
     std::vector<CompositionUnit> units;
     std::vector<std::string> traits;
     std::vector<CompositionLevel> level_progression;
