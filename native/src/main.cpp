@@ -579,10 +579,13 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
                 SDL_RenderDrawRect(renderer, &outline);
             }
             const auto& comp = *entries[i];
-            drawTextWrapped(renderer, x + 8, cy + 2, comp.name,
-                card_width - 12, 9, kText, 1);
-            drawTextWrapped(renderer, x + 8, cy + 13, comp.summary,
-                card_width - 12, 7, kMuted, 2);
+            SDL_Rect title_clip{x + 7, cy + 1, card_width - 10, 11};
+            SDL_RenderSetClipRect(renderer, &title_clip);
+            drawText(renderer, x + 8, cy + 2, comp.name, 9, kText);
+            SDL_Rect core_clip{x + 7, cy + 13, card_width - 10, 9};
+            SDL_RenderSetClipRect(renderer, &core_clip);
+            drawText(renderer, x + 8, cy + 13, comp.summary, 6, kMuted);
+            SDL_RenderSetClipRect(renderer, nullptr);
             const auto& stats = comp.statistics;
             drawText(renderer, x + 8, cy + 32,
                 "平均 " + std::to_string(stats.average_placement) +
