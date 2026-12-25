@@ -168,6 +168,15 @@ def normalize(version: str, locale: str, files: dict[str, dict[str, Any]]) -> di
     }
 
 
+def preserve_curated_data(catalog: dict[str, Any], existing: dict[str, Any]) -> dict[str, Any]:
+    """Keep manually curated compositions when refreshing Riot's static catalog."""
+    for key in ("compositions", "synergies"):
+        curated = existing.get(key)
+        if isinstance(curated, list):
+            catalog[key] = curated
+    return catalog
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="latest")
@@ -191,6 +200,11 @@ def main() -> None:
             files = fetch_bundle(version, args.locale)
             catalog = normalize(version, args.locale, files)
             output = Path(args.output)
+            if output.exists():
+                existing = json.loads(output.read_text(encoding="utf-8"))
+                if not isinstance(existing, dict):
+                    raise ValueError("Existing catalog is not a JSON object; refusing to discard curated data")
+                catalog = preserve_curated_data(catalog, existing)
             output.parent.mkdir(parents=True, exist_ok=True)
             temporary = output.with_suffix(output.suffix + ".tmp")
             temporary.write_text(

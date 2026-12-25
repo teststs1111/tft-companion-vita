@@ -33,6 +33,16 @@ class RiotDataDragonImportTests(unittest.TestCase):
         self.assertEqual(result["augments"][0]["description"], "説明")
         self.assertEqual(result["compositions"], [])
 
+    def test_preserves_curated_compositions_and_synergies(self):
+        curated = {
+            "compositions": [{"id": "manual_comp", "tier": "S"}],
+            "synergies": [{"composition_id": "manual_comp", "augment_id": "manual_augment"}],
+        }
+        imported = {"compositions": [], "synergies": []}
+        result = MODULE.preserve_curated_data(imported, curated)
+        self.assertEqual(result["compositions"], curated["compositions"])
+        self.assertEqual(result["synergies"], curated["synergies"])
+
     def test_rejects_incomplete_export(self):
         files = {key: {"data": {}} for key in ("champions", "traits", "items", "augments")}
         with self.assertRaises(ValueError):
