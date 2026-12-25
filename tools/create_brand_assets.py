@@ -15,8 +15,18 @@ def vita_png(image,path):
     tmp=path.with_suffix(".quant.png")
     subprocess.run(["pngquant","--force","--speed","1","--quality","45-90","--output",str(tmp),"--",str(path)],check=True)
     tmp.replace(path)
+    # pngquant may choose a 4-bit palette for simple artwork. Vita LiveArea
+    # assets in this project are deliberately normalized to indexed 8-bit.
+    with Image.open(path) as quantized:
+        normalized = quantized.convert("P")
+        normalized.save(tmp, format="PNG", optimize=True, bits=8)
+    tmp.replace(path)
     with Image.open(path) as check:
-        if check.mode!="P" or check.size!=image.size: raise SystemExit(f"Invalid Vita PNG: {path.name} {check.mode} {check.size}")
+        with path.open("rb") as stream:
+            header = stream.read(26)
+        bit_depth, color_type = header[24], header[25]
+        if check.mode!="P" or check.size!=image.size or bit_depth!=8 or color_type!=3:
+            raise SystemExit(f"Invalid Vita PNG: {path.name} {check.mode} {check.size} depth={bit_depth} type={color_type}")
 cover(source,(960,544)).save(folder/"splash.bmp",format="BMP")
 vita_png(cover(source,(960,544)),folder/"pic0.png")
 vita_png(cover(source,(280,158)),folder/"startup.png")
