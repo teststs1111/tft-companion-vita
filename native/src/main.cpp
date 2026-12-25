@@ -596,7 +596,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
         y += static_cast<int>((entries.size() + columns - 1) / columns) * row_step + 2;
     }
     drawText(renderer, 26, 526,
-        "十字キー：構成選択   ○：選択   ×：終了     出典：TFT Desk  12/25更新",
+        "十字キー・タッチ：構成選択   ×：終了     出典：TFT Desk  12/25更新",
         11, kMuted);
 }
 void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& state) {
