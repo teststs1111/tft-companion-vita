@@ -1,6 +1,6 @@
 # Data packages
 
-`catalog.json` is the app's normalized Japanese static catalog. It is refreshed automatically from Riot Data Dragon's current TFT exports by `.github/workflows/refresh-data.yml`.
+`catalog.json` is the app's normalized Japanese catalog. The top-level patch is the TFT game patch for curated composition data; static_data_version is the separate Riot Data Dragon export version (for example, 16.24.1). Do not display or compare the Data Dragon version as a TFT balance patch. It is refreshed automatically from Riot Data Dragon's current TFT exports by `.github/workflows/refresh-data.yml`.
 
 Current package scope:
 - Current-set champion names and costs; ability text and trait links are imported when present in the upstream export.
