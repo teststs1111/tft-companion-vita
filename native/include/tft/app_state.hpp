@@ -26,6 +26,7 @@ struct AppState {
     std::size_t selected_index = 0;
     SortMode sort_mode = SortMode::AveragePlacement;
     std::size_t detail_index = 0;
+    int expanded_index = -1;
     std::vector<std::string> favorite_composition_ids;
     std::vector<std::string> compare_composition_ids;
     std::string search_query;
