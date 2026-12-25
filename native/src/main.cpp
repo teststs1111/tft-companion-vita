@@ -604,33 +604,48 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
             ++index;
         }
         if (expanded) {
-            rect(renderer, 18, 378, 924, 142, SDL_Color{20, 29, 44, 255});
-            rect(renderer, 18, 378, 924, 3, kAccent);
-            drawText(renderer, 32, 388, expanded->name + "  ▼ 詳細（同じカード／○で閉じる）", 16, kText);
-            drawText(renderer, 32, 415, "主軸： " + (expanded->carry.empty() ? "未収録" : expanded->carry), 13, kAccent);
-            drawTextWrapped(renderer, 32, 438,
-                expanded->summary.empty() ? "構成説明：未収録" : expanded->summary,
-                430, 12, kMuted, 2);
-            std::string units = "ユニット： ";
-            for (const auto& unit : expanded->units) {
-                const auto* champion = champion_by_id(data, unit.champion_id);
-                if (!champion) continue;
-                if (units.size() > 12) units += "、";
-                units += champion->name;
-            }
-            drawTextWrapped(renderer, 485, 415, units, 430, 12, kMuted, 2);
-            drawText(renderer, 485, 458, "特性： " + join_names(data, expanded->traits, 1), 12, kMuted);
-            std::string levels = "レベル： ";
-            for (const auto& level : expanded->level_progression) {
-                if (levels.size() > 10) levels += "  /  ";
-                levels += std::to_string(level.level) + "：";
-                for (const auto& id : level.champion_ids) {
-                    const auto* champion = champion_by_id(data, id);
-                    if (champion) levels += champion->name + " ";
+            rect(renderer, 18, 374, 924, 148, SDL_Color{20, 29, 44, 255});
+            rect(renderer, 18, 374, 924, 3, kAccent);
+            drawText(renderer, 30, 381, expanded->name + "  ▼ 詳細（同じカード／○で閉じる）", 14, kText);
+            const std::string early = expanded->early_game.empty()
+                ? "未収録：強い盤面を優先し、連勝／連敗方針を決める" : expanded->early_game;
+            const std::string mid = expanded->mid_game.empty()
+                ? "未収録：主力と前衛を強化し、必要なタイミングで盤面を安定" : expanded->mid_game;
+            const std::string late = expanded->late_game.empty()
+                ? "未収録：最終構成へ移行し、キャリーとタンクを完成させる" : expanded->late_game;
+            const std::string items = expanded->item_priority.empty()
+                ? "構成別素材優先度：未収録（主力装備とタンク装備を基準に選択）"
+                : "素材優先度： " + expanded->item_priority;
+            drawText(renderer, 30, 402, "序盤  " + early, 10, kText);
+            drawText(renderer, 30, 422, "中盤  " + mid, 10, kText);
+            drawText(renderer, 30, 442, "終盤  " + late, 10, kText);
+            drawTextWrapped(renderer, 30, 463, items, 555, 10, kAccent, 2);
+            drawText(renderer, 30, 501,
+                "主軸：" + (expanded->carry.empty() ? "未収録" : expanded->carry) +
+                "  /  ユニット：" + std::to_string(expanded->units.size()) + "体", 10, kMuted);
+            drawText(renderer, 650, 399, "自陣配置例（7×4）", 10, kAccent);
+            constexpr int bx = 650, by = 416, cw = 40, ch = 24;
+            bool has_position = false;
+            for (const auto& unit : expanded->units)
+                if (unit.board_x >= 0 && unit.board_x < 7 &&
+                    unit.board_y >= 0 && unit.board_y < 4) has_position = true;
+            for (int row = 0; row < 4; ++row)
+                for (int col = 0; col < 7; ++col)
+                    rect(renderer, bx + col * cw, by + row * ch, cw - 2, ch - 2,
+                         SDL_Color{24, 33, 49, 255});
+            if (has_position) {
+                for (const auto& unit : expanded->units) {
+                    if (unit.board_x < 0 || unit.board_x >= 7 ||
+                        unit.board_y < 0 || unit.board_y >= 4) continue;
+                    const auto* champion = champion_by_id(data, unit.champion_id);
+                    const std::string name = champion ? champion->name : unit.champion_id;
+                    const int px = bx + unit.board_x * cw + 2;
+                    const int py = by + unit.board_y * ch + 2;
+                    rect(renderer, px, py, cw - 6, ch - 6, SDL_Color{54, 77, 105, 255});
+                    drawText(renderer, px + 1, py + 2, name, 7, kText);
                 }
-            }
-            if (expanded->level_progression.empty()) levels += "未収録";
-            drawTextWrapped(renderer, 32, 484, levels, 870, 11, kMuted, 2);
+            } else drawText(renderer, bx + 12, by + 32, "配置データ未収録", 10, kMuted);
+            drawText(renderer, 650, 516, "配置は自陣側のみ表示", 8, kMuted);
         }
     }
     drawText(renderer, 26, 526,
