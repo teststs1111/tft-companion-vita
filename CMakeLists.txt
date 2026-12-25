@@ -73,7 +73,7 @@ configure_file(
 vita_create_self(eboot.bin tft_companion UNSAFE)
 
 vita_create_vpk(tft-companion.vpk
-    "TFTC00001"
+    "TFTC00002"
     eboot.bin
     VERSION "01.00"
     NAME "TFT Companion"
