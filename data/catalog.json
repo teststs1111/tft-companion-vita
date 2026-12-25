@@ -4519,48 +4519,74 @@
       "units": [
         {
           "champion_id": "DA_Draven19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin"
+          ],
+          "role": "メインキャリー"
         },
         {
           "champion_id": "DA_Kaisa19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_GuinsoosRageblade"
+          ],
+          "role": "サブキャリー"
         },
         {
           "champion_id": "DA_Braum19",
-          "item_ids": [],
-          "role": ""
+          "item_ids": [
+            "DA_GargoyleStoneplate"
+          ],
+          "role": "メインタンク"
         },
         {
           "champion_id": "DA_TwistedFate19",
           "item_ids": [],
-          "role": ""
+          "role": "サポート／デコイ"
         },
         {
           "champion_id": "DA_Vayne19",
           "item_ids": [],
-          "role": ""
+          "role": "追加火力"
         },
         {
           "champion_id": "DA_Yorick19",
           "item_ids": [],
-          "role": ""
+          "role": "前衛"
+        },
+        {
+          "champion_id": "DA_Rell19",
+          "item_ids": [],
+          "role": "前衛"
+        },
+        {
+          "champion_id": "DA_Illaoi19",
+          "item_ids": [],
+          "role": "前衛"
+        },
+        {
+          "champion_id": "DA_Nunu19",
+          "item_ids": [],
+          "role": "前衛"
         }
       ],
       "statistics": {
         "average_placement": 2.77,
         "top_four_rate": 0.813,
-        "first_rate": 0,
+        "first_rate": 0.338,
         "pick_rate": 0,
-        "sample_size": 0,
+        "sample_size": 539,
         "set_id": "SET19",
         "patch": "19.2b",
         "rank_filter": "プラチナ以上",
         "region": "KR / NA1 / EUW1 / VN2 / TW2",
-        "source": "TFT Desk",
+        "source": "TFT Desk 19.2b",
         "updated_at": "2026-12-25"
-      }
+      },
+      "early_game": "Lv4–5: サミーラ＋ナーを軸に、オラフ＋タリック前衛。ドレイヴン用装備はサミーラへ仮装備。代替は2★前衛＋仮装備キャリーで連勝と利子を確保。",
+      "mid_game": "Stage 3序盤: ドレイヴン、サミーラ、ナー★2などでトリックショット盤面を早めに構築。物理・攻撃速度素材を優先し、連勝とLv9到達見込みを確認。",
+      "late_game": "Lv9–10: ドレイヴン★3・カイ＝サ★3・ブラウム★3を主軸に、ツイステッド・フェイト／ヴェイン／ヨリック／レル／イラオイ／ヌヌを加えた9体。",
+      "item_priority": "ドレイヴン: インフィニティ エッジ＋ショウジンの矛（代替: ラスト ウィスパー／デスブレード／ストライカー フレイル）。カイ＝サ: グインソー レイジブレード（代替: クラーケンの怒り／ラスト ウィスパー／インフィニティ エッジ）。ブラウム: ガーゴイル ストーンプレート（代替: スピリット ビサージュ／ワーモグ アーマー／クラウンガード）。"
     },
     {
       "id": "metatft_192b_02",
