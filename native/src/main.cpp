@@ -690,7 +690,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
         rect(renderer, x, 183, 168, 3, accent);
         drawText(renderer, x + 10, 193, label, 9, accent);
         drawTextWrapped(renderer, x + 10, 211,
-            value.empty() ? "NO DATA" : value, 148, 8,
+            value.empty() ? "NO DATA" : value, 148, 9,
             value.empty() ? kMuted : kText, 4);
     };
     stage_card(392, "01  EARLY GAME", comp->early_game, SDL_Color{91, 205, 173, 255});
@@ -700,7 +700,7 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
     drawText(renderer, 392, 286, "ITEM PRIORITY", 9, kAccent);
     drawTextWrapped(renderer, 392, 303,
         comp->item_priority.empty() ? "NO DATA" : comp->item_priority,
-        520, 8, comp->item_priority.empty() ? kMuted : kText, 3);
+        520, 9, comp->item_priority.empty() ? kMuted : kText, 3);
 
     drawText(renderer, 392, 354, "FINAL TEAM", 9, kAccent);
     drawText(renderer, 535, 354, "BOARD POSITION  ·  NO DATA", 8, kMuted);
@@ -716,21 +716,22 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
         rect(renderer, x, y, 170, 37, SDL_Color{25, 39, 58, 255});
         draw_image(renderer, "app0:/data/champions/" + unit.champion_id + ".bmp",
             x + 3, y + 3, 31, 31);
-        SDL_Rect name_clip{x + 38, y + 4, 88, 13};
+        SDL_Rect name_clip{x + 38, y + 4, 84, 13};
         SDL_RenderSetClipRect(renderer, &name_clip);
         drawText(renderer, x + 39, y + 4, name, 8, kText);
         SDL_RenderSetClipRect(renderer, nullptr);
-        SDL_Rect role_clip{x + 38, y + 20, 88, 12};
+        SDL_Rect role_clip{x + 38, y + 20, 84, 12};
         SDL_RenderSetClipRect(renderer, &role_clip);
         drawText(renderer, x + 39, y + 20,
             unit.role.empty() ? "ROLE  NO DATA" : unit.role, 7, kMuted);
         SDL_RenderSetClipRect(renderer, nullptr);
-        int item_x = x + 130;
+        // Reserve a dedicated strip for all three item slots.
+        int item_x = x + 126;
         for (const auto& item_id : unit.item_ids) {
-            if (item_x > x + 154) break;
+            if (item_x + 12 > x + 167) break;
             draw_image(renderer, "app0:/data/items/" + item_id + ".bmp",
-                item_x, y + 4, 14, 14);
-            item_x += 15;
+                item_x, y + 5, 12, 12);
+            item_x += 13;
         }
     }
     drawText(renderer, 392, 510, "座標未確認のため配置は表示しません", 8, kMuted);
