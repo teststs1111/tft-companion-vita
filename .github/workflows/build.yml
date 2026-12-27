@@ -40,12 +40,22 @@ jobs:
           apt-get update -qq
           apt-get install -y python3-pil fonts-dejavu-core pngquant
           mkdir -p assets/tft
-          curl -fL --retry 3 --retry-delay 2 "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d63adacd93e313c1e61bbeb2eb37d8c4ca85848d-1920x1080.jpg?accountingTag=TFT%3Fw%3D1200&crop=center&fit=crop&fm=jpg&h=1080&w=1920" -o assets/tft/riot-tft-brand.jpg
+          test -s assets/tft/uploaded-background.webp
+          test -s assets/tft/uploaded-icon.webp
           python3 tools/create_brand_assets.py
           test -s assets/tft/splash.bmp
           test -s assets/tft/icon0.png
           test -s assets/tft/pic0.png
+          test -s assets/tft/uploaded-icon.webp
+          test -s assets/tft/uploaded-background.webp
           test -s assets/tft/startup.png
+
+      - name: Download TFT champion and item art
+        run: |
+          mkdir -p assets/tft/champions assets/tft/items
+          curl -fL --retry 3 --retry-delay 2 "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-champion.json" -o assets/tft/tft-champion.json
+          curl -fL --retry 3 --retry-delay 2 "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-item.json" -o assets/tft/tft-item.json
+          python3 tools/create_game_assets.py
 
       - name: Configure
         run: >-

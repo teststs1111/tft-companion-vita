@@ -72,6 +72,18 @@ configure_file(
 
 vita_create_self(eboot.bin tft_companion UNSAFE)
 
+file(GLOB TFT_CHAMPION_BMPS "${CMAKE_SOURCE_DIR}/assets/tft/champions/*.bmp")
+file(GLOB TFT_ITEM_BMPS "${CMAKE_SOURCE_DIR}/assets/tft/items/*.bmp")
+set(TFT_GAME_ASSET_ARGS)
+foreach(asset IN LISTS TFT_CHAMPION_BMPS)
+    get_filename_component(asset_name "${asset}" NAME)
+    list(APPEND TFT_GAME_ASSET_ARGS FILE "${asset}" "data/champions/${asset_name}")
+endforeach()
+foreach(asset IN LISTS TFT_ITEM_BMPS)
+    get_filename_component(asset_name "${asset}" NAME)
+    list(APPEND TFT_GAME_ASSET_ARGS FILE "${asset}" "data/items/${asset_name}")
+endforeach()
+
 vita_create_vpk(tft-companion.vpk
     "TFTC00002"
     eboot.bin
@@ -84,4 +96,5 @@ vita_create_vpk(tft-companion.vpk
     FILE "${CMAKE_BINARY_DIR}/data/splash.bmp" "data/splash.bmp"
     FILE "${CMAKE_BINARY_DIR}/data/fonts/NotoSansJP-Regular.otf" "data/fonts/NotoSansJP-Regular.otf"
     FILE "${CMAKE_BINARY_DIR}/data/fonts/OFL.txt" "data/fonts/OFL.txt"
+    ${TFT_GAME_ASSET_ARGS}
 )
