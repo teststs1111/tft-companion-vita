@@ -653,19 +653,34 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
         return;
     }
 
-    drawText(renderer, 392, 108, comp->name, 15, kText);
-    drawText(renderer, 392, 133,
+    const tft::Champion* featured_carry = nullptr;
+    for (const auto& unit : comp->units) {
+        const auto* candidate = champion_by_id(data, unit.champion_id);
+        if (candidate && (candidate->name == comp->carry ||
+            unit.role.find("メインキャリー") != std::string::npos)) {
+            featured_carry = candidate;
+            if (candidate->name == comp->carry) break;
+        }
+    }
+    if (featured_carry) draw_image(renderer,
+        "app0:/data/champions/" + featured_carry->id + ".bmp", 392, 105, 42, 42);
+    else rect(renderer, 392, 105, 42, 42, SDL_Color{45, 61, 81, 255});
+    SDL_Rect comp_title_clip{442, 106, 468, 20};
+    SDL_RenderSetClipRect(renderer, &comp_title_clip);
+    drawText(renderer, 442, 108, comp->name, 14, kText);
+    SDL_RenderSetClipRect(renderer, nullptr);
+    drawText(renderer, 442, 131,
         "CARRY  " + (comp->carry.empty() ? "NO DATA" : comp->carry) +
         "     UNITS  " + std::to_string(comp->units.size()), 9, kMuted);
     const auto& stats = comp->statistics;
     if (stats.sample_size > 0) {
-        drawText(renderer, 392, 151,
+        drawText(renderer, 442, 151,
             "AVG " + std::to_string(stats.average_placement) +
             "    TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) +
             "%    WIN " + std::to_string(static_cast<int>(stats.first_rate * 100)) +
             "%    " + std::to_string(stats.sample_size) + " GAMES", 9, kAccent);
     } else {
-        drawText(renderer, 392, 151, "STATISTICS  NO DATA", 9, kMuted);
+        drawText(renderer, 442, 151, "STATISTICS  NO DATA", 9, kMuted);
     }
     rect(renderer, 392, 172, 530, 1, SDL_Color{58, 78, 101, 255});
 
@@ -689,35 +704,33 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
 
     drawText(renderer, 392, 354, "FINAL TEAM", 9, kAccent);
     drawText(renderer, 535, 354, "BOARD POSITION  ·  NO DATA", 8, kMuted);
-    const int roster_y = 373;
-    for (std::size_t i = 0; i < comp->units.size() && i < 10; ++i) {
+    const int roster_y = 378;
+    for (std::size_t i = 0; i < comp->units.size() && i < 9; ++i) {
         const auto& unit = comp->units[i];
         const auto* champion = champion_by_id(data, unit.champion_id);
         const std::string name = champion ? champion->name : unit.champion_id;
-        const std::string gear = unit.item_ids.empty() ? "" : join_names(data, unit.item_ids, 0);
-        const int col = static_cast<int>(i % 2);
-        const int row = static_cast<int>(i / 2);
-        const int x = 392 + col * 264;
-        const int y = roster_y + row * 27;
-        rect(renderer, x, y, 252, 23, SDL_Color{25, 39, 58, 255});
+        const int col = static_cast<int>(i % 3);
+        const int row = static_cast<int>(i / 3);
+        const int x = 392 + col * 178;
+        const int y = roster_y + row * 42;
+        rect(renderer, x, y, 170, 37, SDL_Color{25, 39, 58, 255});
         draw_image(renderer, "app0:/data/champions/" + unit.champion_id + ".bmp",
-            x + 2, y + 1, 21, 21);
-        SDL_Rect name_clip{x + 27, y + 4, 112, 14};
+            x + 3, y + 3, 31, 31);
+        SDL_Rect name_clip{x + 38, y + 4, 88, 13};
         SDL_RenderSetClipRect(renderer, &name_clip);
-        drawText(renderer, x + 28, y + 4, name, 8, kText);
+        drawText(renderer, x + 39, y + 4, name, 8, kText);
         SDL_RenderSetClipRect(renderer, nullptr);
-        int item_x = x + 145;
+        SDL_Rect role_clip{x + 38, y + 20, 88, 12};
+        SDL_RenderSetClipRect(renderer, &role_clip);
+        drawText(renderer, x + 39, y + 20,
+            unit.role.empty() ? "ROLE  NO DATA" : unit.role, 7, kMuted);
+        SDL_RenderSetClipRect(renderer, nullptr);
+        int item_x = x + 130;
         for (const auto& item_id : unit.item_ids) {
-            if (item_x > x + 229) break;
+            if (item_x > x + 154) break;
             draw_image(renderer, "app0:/data/items/" + item_id + ".bmp",
-                item_x, y + 3, 17, 17);
-            item_x += 19;
-        }
-        if (!gear.empty() && item_x == x + 145) {
-            SDL_Rect item_clip{x + 145, y + 4, 100, 14};
-            SDL_RenderSetClipRect(renderer, &item_clip);
-            drawText(renderer, x + 146, y + 4, gear, 7, kAccent);
-            SDL_RenderSetClipRect(renderer, nullptr);
+                item_x, y + 4, 14, 14);
+            item_x += 15;
         }
     }
     drawText(renderer, 392, 510, "座標未確認のため配置は表示しません", 8, kMuted);
@@ -1030,6 +1043,9 @@ int main(int, char**) {
     const tft::Catalog catalog = has_static_data ? loaded_catalog : tft::make_demo_catalog();
     tft::AppState state;
     tft::load_user_state(state);
+    // Open the first composition guide on first launch so the landing screen
+    // immediately demonstrates the full TFTips-style information layout.
+    if (state.expanded_index < 0) state.expanded_index = 0;
     SDL_Event event{};
     bool needs_redraw = true;
 
