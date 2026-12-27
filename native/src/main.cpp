@@ -37,6 +37,7 @@ struct CachedText {
 };
 std::map<int, TTF_Font*> gFonts;
 std::map<std::string, CachedText> gTextCache;
+std::map<std::string, SDL_Texture*> gImageCache;
 std::map<SDL_JoystickID, SDL_GameController*> gControllers;
 
 void open_controller(int device_index) {
@@ -148,6 +149,25 @@ int drawTextWrapped(SDL_Renderer* renderer, int x, int y, const std::string& tex
     }
     if (rendered_lines < max_lines) flush_line();
     return rendered_lines * line_height;
+}
+
+void draw_image(SDL_Renderer* renderer, const std::string& path,
+                int x, int y, int width, int height) {
+    SDL_Texture* texture = nullptr;
+    const auto found = gImageCache.find(path);
+    if (found != gImageCache.end()) {
+        texture = found->second;
+    } else {
+        SDL_Surface* surface = SDL_LoadBMP(path.c_str());
+        if (!surface) return;
+        texture = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+        if (!texture) return;
+        SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
+        gImageCache.emplace(path, texture);
+    }
+    const SDL_Rect destination{x, y, width, height};
+    SDL_RenderCopy(renderer, texture, nullptr, &destination);
 }
 
 void rect(SDL_Renderer* renderer, int x, int y, int w, int h, SDL_Color color) {
@@ -596,16 +616,24 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
             SDL_Rect outline{28, y, 322, 44};
             SDL_RenderDrawRect(renderer, &outline);
         }
-        rect(renderer, 39, y + 8, 28, 28, SDL_Color{63, 85, 110, 255});
-        drawText(renderer, 45, y + 13, item.tier, 12, tier_color);
-        SDL_Rect title_clip{75, y + 5, 264, 15};
+        rect(renderer, 39, y + 8, 24, 28, SDL_Color{63, 85, 110, 255});
+        drawText(renderer, 44, y + 15, item.tier, 10, tier_color);
+        const tft::Champion* carry = nullptr;
+        for (const auto& unit : item.units) {
+            const auto* candidate = champion_by_id(data, unit.champion_id);
+            if (candidate && candidate->name == item.carry) { carry = candidate; break; }
+        }
+        if (carry) draw_image(renderer, "app0:/data/champions/" + carry->id + ".bmp",
+            68, y + 5, 34, 34);
+        else rect(renderer, 68, y + 5, 34, 34, SDL_Color{45, 61, 81, 255});
+        SDL_Rect title_clip{108, y + 5, 231, 15};
         SDL_RenderSetClipRect(renderer, &title_clip);
-        drawText(renderer, 76, y + 5, item.name, 9, kText);
+        drawText(renderer, 109, y + 5, item.name, 9, kText);
         SDL_RenderSetClipRect(renderer, nullptr);
-        drawText(renderer, 76, y + 24,
+        drawText(renderer, 109, y + 24,
             item.carry.empty() ? item.summary : item.carry, 8, kMuted);
         if (item.statistics.sample_size > 0) {
-            drawText(renderer, 238, y + 24,
+            drawText(renderer, 254, y + 24,
                 "TOP4 " + std::to_string(static_cast<int>(item.statistics.top_four_rate * 100)) + "%",
                 7, kAccent);
         }
@@ -672,16 +700,25 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
         const int x = 392 + col * 264;
         const int y = roster_y + row * 27;
         rect(renderer, x, y, 252, 23, SDL_Color{25, 39, 58, 255});
-        rect(renderer, x + 5, y + 4, 15, 15, SDL_Color{68, 91, 119, 255});
-        drawText(renderer, x + 9, y + 6, std::to_string(i + 1), 7, kText);
-        SDL_Rect name_clip{x + 27, y + 4, 110, 14};
+        draw_image(renderer, "app0:/data/champions/" + unit.champion_id + ".bmp",
+            x + 2, y + 1, 21, 21);
+        SDL_Rect name_clip{x + 27, y + 4, 112, 14};
         SDL_RenderSetClipRect(renderer, &name_clip);
         drawText(renderer, x + 28, y + 4, name, 8, kText);
         SDL_RenderSetClipRect(renderer, nullptr);
-        SDL_Rect item_clip{x + 143, y + 4, 103, 14};
-        SDL_RenderSetClipRect(renderer, &item_clip);
-        drawText(renderer, x + 144, y + 4, gear, 7, kAccent);
-        SDL_RenderSetClipRect(renderer, nullptr);
+        int item_x = x + 145;
+        for (const auto& item_id : unit.item_ids) {
+            if (item_x > x + 229) break;
+            draw_image(renderer, "app0:/data/items/" + item_id + ".bmp",
+                item_x, y + 3, 17, 17);
+            item_x += 19;
+        }
+        if (!gear.empty() && item_x == x + 145) {
+            SDL_Rect item_clip{x + 145, y + 4, 100, 14};
+            SDL_RenderSetClipRect(renderer, &item_clip);
+            drawText(renderer, x + 146, y + 4, gear, 7, kAccent);
+            SDL_RenderSetClipRect(renderer, nullptr);
+        }
     }
     drawText(renderer, 392, 510, "座標未確認のため配置は表示しません", 8, kMuted);
 }
@@ -1150,6 +1187,8 @@ int main(int, char**) {
 
     tft::save_user_state(state);
     clear_text_cache();
+    for (auto& image : gImageCache) SDL_DestroyTexture(image.second);
+    gImageCache.clear();
     for (auto& controller : gControllers) SDL_GameControllerClose(controller.second);
     gControllers.clear();
     for (auto& pair : gFonts) TTF_CloseFont(pair.second);
