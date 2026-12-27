@@ -50,6 +50,13 @@ jobs:
           test -s assets/tft/uploaded-background.webp
           test -s assets/tft/startup.png
 
+      - name: Download TFT champion and item art
+        run: |
+          mkdir -p assets/tft/champions assets/tft/items
+          curl -fL --retry 3 --retry-delay 2 "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-champion.json" -o assets/tft/tft-champion.json
+          curl -fL --retry 3 --retry-delay 2 "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/tft-item.json" -o assets/tft/tft-item.json
+          python3 tools/create_game_assets.py
+
       - name: Configure
         run: >-
           cmake -S . -B build
