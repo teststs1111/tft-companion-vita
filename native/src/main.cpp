@@ -609,8 +609,9 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
     const tft::Composition* expanded = nullptr;
     std::size_t index = 0;
     for (const auto& comp : data.compositions) {
+        if (state.expanded_index < 0) break;
         if (comp.tier != "S" && comp.tier != "A") continue;
-        if (static_cast<int>(index) == state.selected_index) {
+        if (static_cast<int>(index) == state.expanded_index) {
             expanded = &comp;
             break;
         }
@@ -648,33 +649,37 @@ void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Ca
 
         drawText(renderer, 690, 374, "FINAL BOARD  /  7×4", 9, kAccent);
         constexpr int bx = 690, by = 392, cw = 34, ch = 20;
-        for (int row = 0; row < 4; ++row)
-            for (int col = 0; col < 7; ++col)
-                rect(renderer, bx + col * cw, by + row * ch, cw - 2, ch - 2,
-                     SDL_Color{27, 42, 61, 255});
         bool has_position = false;
-        for (const auto& unit : expanded->units) {
-            if (unit.board_x < 0 || unit.board_x >= 7 ||
-                unit.board_y < 0 || unit.board_y >= 4) continue;
-            has_position = true;
-            const auto* champion = champion_by_id(data, unit.champion_id);
-            const std::string name = champion ? champion->name : unit.champion_id;
-            const int px = bx + unit.board_x * cw + 1, py = by + unit.board_y * ch + 1;
-            rect(renderer, px, py, cw - 4, ch - 4, SDL_Color{62, 91, 119, 255});
-            drawText(renderer, px + 1, py + 3, name, 6, kText);
-        }
-        if (!has_position)
-            drawText(renderer, 770, 433, "NO DATA", 10, SDL_Color{132, 153, 178, 255});
-        drawText(renderer, 690, 480, "座標未確認の配置は表示しない", 7, kMuted);
-        int roster_y = 494;
-        for (std::size_t i = 0; i < expanded->units.size() && i < 2; ++i) {
-            const auto& unit = expanded->units[i];
-            const auto* champion = champion_by_id(data, unit.champion_id);
-            const std::string unit_name = champion ? champion->name : unit.champion_id;
-            drawText(renderer, 690, roster_y,
-                unit_name + (unit.item_ids.empty() ? "" : "  " + join_names(data, unit.item_ids, 0)),
-                7, kText);
-            roster_y += 10;
+        for (const auto& unit : expanded->units)
+            if (unit.board_x >= 0 && unit.board_x < 7 &&
+                unit.board_y >= 0 && unit.board_y < 4) has_position = true;
+        if (has_position) {
+            for (int row = 0; row < 4; ++row)
+                for (int col = 0; col < 7; ++col)
+                    rect(renderer, bx + col * cw, by + row * ch, cw - 2, ch - 2,
+                         SDL_Color{27, 42, 61, 255});
+            for (const auto& unit : expanded->units) {
+                if (unit.board_x < 0 || unit.board_x >= 7 ||
+                    unit.board_y < 0 || unit.board_y >= 4) continue;
+                const auto* champion = champion_by_id(data, unit.champion_id);
+                const std::string name = champion ? champion->name : unit.champion_id;
+                const int px = bx + unit.board_x * cw + 1, py = by + unit.board_y * ch + 1;
+                rect(renderer, px, py, cw - 4, ch - 4, SDL_Color{62, 91, 119, 255});
+                drawText(renderer, px + 1, py + 3, name, 6, kText);
+            }
+            drawText(renderer, 690, 480, "座標確認済みの駒のみ表示", 7, kMuted);
+        } else {
+            drawText(renderer, 690, 393, "NO BOARD COORDINATES", 8, SDL_Color{132, 153, 178, 255});
+            drawText(renderer, 690, 410, "UNIT ROSTER", 8, kAccent);
+            int roster_y = 424;
+            for (std::size_t i = 0; i < expanded->units.size() && i < 9; ++i) {
+                const auto& unit = expanded->units[i];
+                const auto* champion = champion_by_id(data, unit.champion_id);
+                const std::string unit_name = champion ? champion->name : unit.champion_id;
+                const std::string gear = unit.item_ids.empty() ? "" : "  " + join_names(data, unit.item_ids, 0);
+                drawText(renderer, 690, roster_y, unit_name + gear, 7, kText);
+                roster_y += 10;
+            }
         }
     } else {
         drawText(renderer, 26, 506, "編成を選択すると、詳細・進行手順・装備・盤面がここに表示されます", 9, kMuted);
