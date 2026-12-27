@@ -545,141 +545,140 @@ tft::Catalog load_preferred_catalog(bool& using_user_data) {
 }
 
 void draw_home(SDL_Renderer* renderer, const tft::AppState& state, const tft::Catalog& data) {
-    const std::vector<std::string> tiers{"S", "A", "B", "C", "D"};
+    const std::vector<std::string> tiers{"S", "A"};
     const std::vector<SDL_Color> tier_colors{
-        SDL_Color{245, 194, 102, 255}, SDL_Color{91, 205, 173, 255},
-        SDL_Color{104, 166, 226, 255}, SDL_Color{178, 151, 188, 255},
-        SDL_Color{151, 166, 188, 255}
+        SDL_Color{245, 194, 102, 255}, SDL_Color{91, 205, 173, 255}
     };
-
-    drawText(renderer, 26, 91, "構成ランキング", 20, kText);
-    drawText(renderer, 220, 96, "SET 19  ·  PATCH 19.2b", 10, kMuted);
-    drawText(renderer, 766, 96, "S 6  /  A 13  ·  全19構成", 10, kAccent);
+    drawText(renderer, 24, 91, "COMP TIER LIST", 18, kText);
+    drawText(renderer, 222, 96, data.set_id + "  /  PATCH " + data.patch, 9, kMuted);
+    std::size_t s_count = 0, a_count = 0;
+    for (const auto& comp : data.compositions) {
+        if (comp.tier == "S") ++s_count;
+        if (comp.tier == "A") ++a_count;
+    }
+    drawText(renderer, 748, 96, "S " + std::to_string(s_count) +
+        "   A " + std::to_string(a_count), 10, kAccent);
 
     std::size_t flat_index = 0;
     int y = 105;
-    constexpr int columns = 4;
-    constexpr int card_width = 224;
-    constexpr int card_height = 34;
-    constexpr int column_step = 228;
-    constexpr int row_step = 37;
-
+    constexpr int columns = 4, card_width = 224, card_height = 31;
+    constexpr int column_step = 228, row_step = 34;
     for (std::size_t tier_index = 0; tier_index < tiers.size(); ++tier_index) {
         std::vector<const tft::Composition*> entries;
         for (const auto& comp : data.compositions)
             if (comp.tier == tiers[tier_index]) entries.push_back(&comp);
         if (entries.empty()) continue;
-
-        drawText(renderer, 25, y, tiers[tier_index], 12, tier_colors[tier_index]);
+        drawText(renderer, 25, y, tiers[tier_index], 11, tier_colors[tier_index]);
         drawText(renderer, 45, y + 1, "TIER", 8, kMuted);
         drawText(renderer, 83, y + 1, std::to_string(entries.size()) + " BUILDS", 8, kMuted);
-        y += 15;
-
+        y += 13;
         for (std::size_t i = 0; i < entries.size(); ++i, ++flat_index) {
             const int column = static_cast<int>(i % columns);
             const int row = static_cast<int>(i / columns);
-            const int x = 24 + column * column_step;
-            const int cy = y + row * row_step;
+            const int x = 24 + column * column_step, cy = y + row * row_step;
             const bool selected = flat_index == state.selected_index;
             rect(renderer, x, cy, card_width, card_height,
-                 selected ? SDL_Color{42, 61, 83, 255} : SDL_Color{22, 33, 51, 255});
+                 selected ? SDL_Color{43, 62, 84, 255} : SDL_Color{22, 33, 51, 255});
             rect(renderer, x, cy, 4, card_height, tier_colors[tier_index]);
             if (selected) {
                 SDL_SetRenderDrawColor(renderer, 246, 205, 125, 255);
                 SDL_Rect outline{x, cy, card_width, card_height};
                 SDL_RenderDrawRect(renderer, &outline);
             }
-
             const auto& comp = *entries[i];
-            SDL_Rect title_clip{x + 10, cy + 3, card_width - 18, 13};
+            rect(renderer, x + 9, cy + 6, 19, 19, SDL_Color{57, 79, 105, 255});
+            drawText(renderer, x + 14, cy + 9,
+                comp.carry.empty() ? "?" : comp.carry.substr(0, 1), 9, kText);
+            SDL_Rect title_clip{x + 34, cy + 2, 174, 13};
             SDL_RenderSetClipRect(renderer, &title_clip);
-            drawText(renderer, x + 11, cy + 3, comp.name, 10, kText);
-            SDL_Rect carry_clip{x + 10, cy + 19, 132, 11};
-            SDL_RenderSetClipRect(renderer, &carry_clip);
-            drawText(renderer, x + 11, cy + 19,
-                     comp.carry.empty() ? comp.summary : comp.carry, 8, kMuted);
+            drawText(renderer, x + 35, cy + 2, comp.name, 9, kText);
             SDL_RenderSetClipRect(renderer, nullptr);
-
             const auto& stats = comp.statistics;
             const std::string metric = stats.sample_size > 0
-                ? "TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) + "%"
+                ? "TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) +
+                  "%  AVG " + std::to_string(stats.average_placement)
                 : "NO STATS";
-            drawText(renderer, x + 151, cy + 19, metric, 8,
-                     stats.sample_size > 0 ? kAccent : kMuted);
+            drawText(renderer, x + 35, cy + 17,
+                comp.carry.empty() ? comp.summary : comp.carry, 7, kMuted);
+            drawText(renderer, x + 150, cy + 17, metric, 7,
+                stats.sample_size > 0 ? kAccent : kMuted);
         }
-        y += static_cast<int>((entries.size() + columns - 1) / columns) * row_step + 2;
+        y += static_cast<int>((entries.size() + columns - 1) / columns) * row_step + 1;
     }
 
-    if (state.expanded_index >= 0) {
-        const tft::Composition* expanded = nullptr;
-        std::size_t index = 0;
-        for (const auto& comp : data.compositions) {
-            if (comp.tier.empty()) continue;
-            if (static_cast<int>(index) == state.expanded_index) {
-                expanded = &comp;
-                break;
-            }
-            ++index;
+    const tft::Composition* expanded = nullptr;
+    std::size_t index = 0;
+    for (const auto& comp : data.compositions) {
+        if (comp.tier != "S" && comp.tier != "A") continue;
+        if (static_cast<int>(index) == state.selected_index) {
+            expanded = &comp;
+            break;
         }
-        if (expanded) {
-            rect(renderer, 18, 365, 924, 157, SDL_Color{18, 29, 46, 255});
-            rect(renderer, 18, 365, 924, 2, kAccent);
-            drawText(renderer, 30, 374, expanded->name, 13, kText);
-            drawText(renderer, 30, 391, "同じカード／○で閉じる", 8, kMuted);
+        ++index;
+    }
+    if (expanded) {
+        rect(renderer, 18, 346, 924, 174, SDL_Color{18, 29, 46, 255});
+        rect(renderer, 18, 346, 924, 2, kAccent);
+        drawText(renderer, 30, 354, expanded->name, 13, kText);
+        drawText(renderer, 30, 374,
+            "CARRY  " + (expanded->carry.empty() ? "NO DATA" : expanded->carry) +
+            "    UNITS  " + std::to_string(expanded->units.size()), 8, kMuted);
+        const auto& stats = expanded->statistics;
+        if (stats.sample_size > 0) {
+            drawText(renderer, 30, 390,
+                "AVG " + std::to_string(stats.average_placement) +
+                "   TOP4 " + std::to_string(static_cast<int>(stats.top_four_rate * 100)) +
+                "%   WIN " + std::to_string(static_cast<int>(stats.first_rate * 100)) +
+                "%   SAMPLE " + std::to_string(stats.sample_size), 8, kAccent);
+        } else drawText(renderer, 30, 390, "STATISTICS  NO DATA", 8, kMuted);
 
-            const auto guide = [&](int gy, const std::string& label,
-                                   const std::string& value) {
-                drawText(renderer, 30, gy, label, 8, kMuted);
-                if (value.empty()) {
-                    drawText(renderer, 95, gy, "NO DATA", 8, SDL_Color{132, 153, 178, 255});
-                } else {
-                    drawTextWrapped(renderer, 95, gy - 1, value, 535, 9, kText, 1);
-                }
-            };
-            guide(410, "EARLY", expanded->early_game);
-            guide(428, "MID", expanded->mid_game);
-            guide(446, "LATE", expanded->late_game);
-            drawText(renderer, 30, 465, "ITEMS", 8, kMuted);
-            if (expanded->item_priority.empty())
-                drawText(renderer, 95, 464, "NO DATA", 8, SDL_Color{132, 153, 178, 255});
-            else
-                drawTextWrapped(renderer, 95, 463, expanded->item_priority, 535, 9, kAccent, 2);
-            drawText(renderer, 30, 504,
-                "CARRY  " + (expanded->carry.empty() ? "NO DATA" : expanded->carry) +
-                "    UNITS  " + std::to_string(expanded->units.size()), 8, kMuted);
+        const auto guide = [&](int gy, const std::string& label, const std::string& value) {
+            drawText(renderer, 30, gy, label, 8, kAccent);
+            drawTextWrapped(renderer, 92, gy - 1,
+                value.empty() ? "NO DATA" : value, 555, 8,
+                value.empty() ? kMuted : kText, 1);
+        };
+        guide(408, "EARLY", expanded->early_game);
+        guide(425, "MID", expanded->mid_game);
+        guide(442, "LATE", expanded->late_game);
+        drawText(renderer, 30, 460, "ITEMS", 8, kAccent);
+        drawTextWrapped(renderer, 92, 459,
+            expanded->item_priority.empty() ? "NO DATA" : expanded->item_priority,
+            555, 8, expanded->item_priority.empty() ? kMuted : kText, 3);
 
-            drawText(renderer, 690, 390, "BOARD  ·  自陣 7×4", 9, kAccent);
-            constexpr int bx = 690, by = 407, cw = 34, ch = 19;
-            bool has_position = false;
-            for (const auto& unit : expanded->units)
-                if (unit.board_x >= 0 && unit.board_x < 7 &&
-                    unit.board_y >= 0 && unit.board_y < 4) has_position = true;
-            for (int row = 0; row < 4; ++row) {
-                for (int col = 0; col < 7; ++col) {
-                    rect(renderer, bx + col * cw, by + row * ch, cw - 2, ch - 2,
-                         SDL_Color{27, 42, 61, 255});
-                }
-            }
-            if (has_position) {
-                for (const auto& unit : expanded->units) {
-                    if (unit.board_x < 0 || unit.board_x >= 7 ||
-                        unit.board_y < 0 || unit.board_y >= 4) continue;
-                    const auto* champion = champion_by_id(data, unit.champion_id);
-                    const std::string name = champion ? champion->name : unit.champion_id;
-                    const int px = bx + unit.board_x * cw + 1;
-                    const int py = by + unit.board_y * ch + 1;
-                    rect(renderer, px, py, cw - 4, ch - 4, SDL_Color{62, 91, 119, 255});
-                    drawText(renderer, px + 1, py + 3, name, 6, kText);
-                }
-            } else {
-                drawText(renderer, 768, 440, "NO DATA", 9, SDL_Color{132, 153, 178, 255});
-            }
-            drawText(renderer, 690, 489, "配置座標が確認できた駒のみ表示", 7, kMuted);
+        drawText(renderer, 690, 374, "FINAL BOARD  /  7×4", 9, kAccent);
+        constexpr int bx = 690, by = 392, cw = 34, ch = 20;
+        for (int row = 0; row < 4; ++row)
+            for (int col = 0; col < 7; ++col)
+                rect(renderer, bx + col * cw, by + row * ch, cw - 2, ch - 2,
+                     SDL_Color{27, 42, 61, 255});
+        bool has_position = false;
+        for (const auto& unit : expanded->units) {
+            if (unit.board_x < 0 || unit.board_x >= 7 ||
+                unit.board_y < 0 || unit.board_y >= 4) continue;
+            has_position = true;
+            const auto* champion = champion_by_id(data, unit.champion_id);
+            const std::string name = champion ? champion->name : unit.champion_id;
+            const int px = bx + unit.board_x * cw + 1, py = by + unit.board_y * ch + 1;
+            rect(renderer, px, py, cw - 4, ch - 4, SDL_Color{62, 91, 119, 255});
+            drawText(renderer, px + 1, py + 3, name, 6, kText);
+        }
+        if (!has_position)
+            drawText(renderer, 770, 433, "NO DATA", 10, SDL_Color{132, 153, 178, 255});
+        drawText(renderer, 690, 480, "座標未確認の配置は表示しない", 7, kMuted);
+        int roster_y = 494;
+        for (std::size_t i = 0; i < expanded->units.size() && i < 2; ++i) {
+            const auto& unit = expanded->units[i];
+            const auto* champion = champion_by_id(data, unit.champion_id);
+            const std::string unit_name = champion ? champion->name : unit.champion_id;
+            drawText(renderer, 690, roster_y,
+                unit_name + (unit.item_ids.empty() ? "" : "  " + join_names(data, unit.item_ids, 0)),
+                7, kText);
+            roster_y += 10;
         }
     } else {
-        drawText(renderer, 26, 506, "構成カードを選択すると、序盤・中盤・終盤・装備・配置を下に表示", 9, kMuted);
+        drawText(renderer, 26, 506, "編成を選択すると、詳細・進行手順・装備・盤面がここに表示されます", 9, kMuted);
     }
-
     drawText(renderer, 26, 530,
         "十字キー：選択   タッチ／○：詳細開閉   ×：終了", 9, kMuted);
 }
@@ -787,10 +786,10 @@ void draw_list(SDL_Renderer* renderer, const tft::Catalog& data, tft::AppState& 
                     }
                     for (std::size_t i = 0; i < comp->units.size(); ++i) {
                         const auto& unit = comp->units[i];
-                        const int column = unit.board_x >= 0 && unit.board_x < 7
-                            ? unit.board_x : static_cast<int>(i % 7);
-                        const int row = unit.board_y >= 0 && unit.board_y < 4
-                            ? unit.board_y : static_cast<int>((i / 7) % 4);
+                        if (unit.board_x < 0 || unit.board_x >= 7 ||
+                            unit.board_y < 0 || unit.board_y >= 4) continue;
+                        const int column = unit.board_x;
+                        const int row = unit.board_y;
                         const auto* champion = champion_by_id(data, unit.champion_id);
                         const std::string name = champion ? champion->name : unit.champion_id;
                         const int px = board_x + column * cell_w + 3;
@@ -1119,11 +1118,11 @@ int main(int, char**) {
                     std::size_t count = 0;
                     for (const auto& comp : catalog.compositions) if (comp.tier == tier) ++count;
                     if (!count) continue;
-                    top += 15;
+                    top += 13;
                     for (std::size_t i = 0; i < count; ++i, ++flat) {
                         const int bx = 24 + static_cast<int>(i % 4) * 228;
-                        const int by = top + static_cast<int>(i / 4) * 37;
-                        if (tx >= bx && tx < bx + 224 && ty >= by && ty < by + 34) {
+                        const int by = top + static_cast<int>(i / 4) * 34;
+                        if (tx >= bx && tx < bx + 224 && ty >= by && ty < by + 31) {
                             state.selected_index = flat;
                             state.expanded_index = state.expanded_index == static_cast<int>(flat)
                                 ? -1 : static_cast<int>(flat);
@@ -1132,7 +1131,7 @@ int main(int, char**) {
                         }
                     }
                     if (selected) break;
-                    top += static_cast<int>((count + 3) / 4) * 37 + 2;
+                    top += static_cast<int>((count + 3) / 4) * 34 + 1;
                 }
             }
         }

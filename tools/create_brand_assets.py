@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 import subprocess
 root=Path(__file__).resolve().parents[1]
 folder=root/"assets"/"tft"
-source=Image.open(folder/"riot-tft-brand.jpg").convert("RGB")
+source=Image.open(folder/"uploaded-background.webp").convert("RGB")
 icon_source=Image.open(folder/"uploaded-icon.webp").convert("RGBA")
 def cover(im,size):
     w,h=size; scale=max(w/im.width,h/im.height)
